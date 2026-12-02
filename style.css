@@ -45,3 +45,15 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
 /* 1.5: vistas del mismo catálogo */
 .issueViews{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.issueViews button{flex:1;white-space:normal;min-width:0;font-size:.84rem;padding:10px 7px;background:var(--surface);color:var(--blueInk);border:1px solid var(--line)}.issueViews button[aria-pressed=true]{background:var(--blue);color:var(--onBlue);border-color:var(--blue);box-shadow:inset 0 -3px 0 #f03843}.issueViews button span{font-size:.75em;display:inline-block;margin-left:3px;opacity:.85}#viewDescription{margin:0 0 12px}body .issueViews button:not(.secondary):not(.danger):not(.iconBtn){background:var(--surface);color:var(--blueInk)}body .issueViews button[aria-pressed=true]:not(.secondary):not(.danger):not(.iconBtn){background:var(--blue);color:var(--onBlue)}
+
+/* Unified collection map and issue details */
+#seriesMap .collectionMap{margin:10px 0;border-top:1px solid var(--line)}
+#seriesMap .mapCounts{display:block;font-size:.8rem;font-weight:400;color:var(--muted);margin:4px 0 0 16px}
+#seriesMap .mapIntro{margin:14px 0 8px}
+#seriesMap summary{overflow-wrap:anywhere}
+#seriesMap .readTick{font-size:.72em;margin-left:4px}
+.issueDetailRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;margin:14px 0}
+.issueDetailRows div{min-width:0;border-bottom:1px solid var(--line);padding:5px 0}
+.issueDetailRows dt{font-size:.78rem;color:var(--muted)}
+.issueDetailRows dd{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#issueDetailTitle{overflow-wrap:anywhere}

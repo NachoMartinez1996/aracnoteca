@@ -66,3 +66,6 @@ El archivo fichas.json comienza vacío. Puede contener fichas bibliográficas co
 
 ## Versión 1.8
 - Orden predeterminado por año de inicio de la serie (ascendente), con desempate alfabético y números originales ordenados dentro de cada etapa. Se aplica a la lista y al mapa de colección; siguen disponibles el orden alfabético, por año de publicación y por Legacy. No modifica datos almacenados ni supone una cronología narrativa.
+
+## Versión 1.9
+- Mapa como única vista de historietas, con números azules que abren una ficha modal. Permite editar, marcar lectura o quitar con confirmación. El mapa conserva filtros, huecos y los cuatro criterios de orden (año de publicación/Legacy agrupan por períodos y series). Una marca ✓ distingue las leídas. Sin cambios en IndexedDB ni en las identidades.
