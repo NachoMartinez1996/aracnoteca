@@ -63,3 +63,6 @@ El archivo fichas.json comienza vacío. Puede contener fichas bibliográficas co
 ## Versión 1.7
 - Selector de series preconfiguradas por etapa editorial, año de inicio y Tierra, agrupadas por familia. Mantiene los atajos anteriores y permite editar todos los campos manualmente. Las sugerencias no agregan ejemplares ni historietas por sí solas.
 - Ultimate Marvel Team-Up (2001) se registra habitualmente en Tierra-1610 y se considera serie arácnida en esta biblioteca; no pertenece al contador Legacy de Ultimate Spider-Man. Los cruces y otras series se mantienen independientes. La categoría manual tiene prioridad. Se conserva el esquema de IndexedDB y las claves de identidad anteriores.
+
+## Versión 1.8
+- Orden predeterminado por año de inicio de la serie (ascendente), con desempate alfabético y números originales ordenados dentro de cada etapa. Se aplica a la lista y al mapa de colección; siguen disponibles el orden alfabético, por año de publicación y por Legacy. No modifica datos almacenados ni supone una cronología narrativa.
