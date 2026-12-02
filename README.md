@@ -69,3 +69,8 @@ El archivo fichas.json comienza vacío. Puede contener fichas bibliográficas co
 
 ## Versión 1.9
 - Mapa como única vista de historietas, con números azules que abren una ficha modal. Permite editar, marcar lectura o quitar con confirmación. El mapa conserva filtros, huecos y los cuatro criterios de orden (año de publicación/Legacy agrupan por períodos y series). Una marca ✓ distingue las leídas. Sin cambios en IndexedDB ni en las identidades.
+
+## Versión 1.10
+- Un único botón Desplegar todo / Plegar todo, sincronizado con los desplegables individuales y los filtros.
+- Identificación Legacy separa el año de inicio del volumen y la fecha de portada. ASM #529–534: abril–septiembre de 2006 (Grand Comics Database, serie 1999: https://www.comics.org/series/11288/details/timeline/). El tramo #500–700 corresponde al volumen iniciado en 1999, con numeración histórica recuperada; no se modifican claves ni registros existentes.
+- Explicación de contadores independientes: Civil War se registra por su número original, no por el Legacy de Amazing o Ultimate.

@@ -57,3 +57,6 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .issueDetailRows dt{font-size:.78rem;color:var(--muted)}
 .issueDetailRows dd{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 #issueDetailTitle{overflow-wrap:anywhere}
+
+/* 1.10: el resultado separa explícitamente la fecha de portada y el año de inicio. */
+#reverseInfo{white-space:pre-line;line-height:1.7}#toggleIssues{min-height:44px}
