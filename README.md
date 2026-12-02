@@ -59,3 +59,7 @@ El archivo fichas.json comienza vacío. Puede contener fichas bibliográficas co
 ## Versión 1.6
 - Selector de contador Legacy independiente: Amazing Spider-Man y Ultimate Spider-Man (2000). Ultimate incorpora el recuento editorial de 2017 hasta LGY #168 (no el tramo posterior ni la serie de 2024). Referencia: https://www.howtolovecomics.com/2023/09/13/marvel-legacy-numbering/ .
 - Búsqueda `LGY ultimate #1` / `LGY asm #1`, filtro por contador y huecos separados. Las identidades y el esquema IndexedDB existentes se conservan; las equivalencias Ultimate se calculan al mostrar los registros. El #½ puede registrarse por número original, sin Legacy.
+
+## Versión 1.7
+- Selector de series preconfiguradas por etapa editorial, año de inicio y Tierra, agrupadas por familia. Mantiene los atajos anteriores y permite editar todos los campos manualmente. Las sugerencias no agregan ejemplares ni historietas por sí solas.
+- Ultimate Marvel Team-Up (2001) se registra habitualmente en Tierra-1610 y se considera serie arácnida en esta biblioteca; no pertenece al contador Legacy de Ultimate Spider-Man. Los cruces y otras series se mantienen independientes. La categoría manual tiene prioridad. Se conserva el esquema de IndexedDB y las claves de identidad anteriores.
