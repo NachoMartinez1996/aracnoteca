@@ -50,3 +50,8 @@ El archivo fichas.json comienza vacío. Puede contener fichas bibliográficas co
 - Historietas es la pantalla inicial y el único catálogo de cómics. Se elimina la gestión visible de ejemplares. Los datos previos se consolidan por identidad de historieta; se conserva el archivo de ediciones antiguas en los respaldos, pero no se vuelve a usar para reconstruir la colección una vez migrada.
 - Las fichas en texto aceptan bloques HISTORIETA sin EJEMPLAR; las fichas y respaldos antiguos siguen siendo compatibles. Se pueden editar o quitar historietas directamente.
 - Videojuegos: título, plataforma, año, Tierra, progreso y notas; no se presupone que el usuario posea ningún título. Incluidos en respaldo local.
+
+## Versión 1.5
+- Historietas tiene tres vistas: Series arácnidas, Apariciones en otras series/eventos y Todas. Un único registro y estado de lectura por número. La categoría se infiere del título de serie, no certifica presencia de Spider-Man, y es corregible desde Editar.
+- Atajos de registro para Daredevil, Avengers y Civil War; se admiten otras series y años manualmente. Las apariciones no muestran huecos de la serie ajena.
+- Las fichas de texto admiten encabezado APARICIÓN o campo `Tipo: Aparición` / `Tipo: Serie arácnida`. Los respaldos incluyen la categoría explícita si existe; los antiguos se clasifican al mostrar, sin cambiar su identidad. No se precargan números ni se alteran los registros de propiedad.

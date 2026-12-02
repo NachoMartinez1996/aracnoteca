@@ -42,3 +42,6 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
 /* 1.4: colección de historietas como inicio y videojuegos */
 #gameStats{grid-template-columns:repeat(3,minmax(0,1fr))}#gameList .issueCard{margin-bottom:10px}#issueEditor .formGrid label{min-width:0}@media(max-width:520px){#gameStats .stat{padding:8px}#gameStats .stat span{font-size:.69rem}}
+
+/* 1.5: vistas del mismo catálogo */
+.issueViews{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.issueViews button{flex:1;white-space:normal;min-width:0;font-size:.84rem;padding:10px 7px;background:var(--surface);color:var(--blueInk);border:1px solid var(--line)}.issueViews button[aria-pressed=true]{background:var(--blue);color:var(--onBlue);border-color:var(--blue);box-shadow:inset 0 -3px 0 #f03843}.issueViews button span{font-size:.75em;display:inline-block;margin-left:3px;opacity:.85}#viewDescription{margin:0 0 12px}body .issueViews button:not(.secondary):not(.danger):not(.iconBtn){background:var(--surface);color:var(--blueInk)}body .issueViews button[aria-pressed=true]:not(.secondary):not(.danger):not(.iconBtn){background:var(--blue);color:var(--onBlue)}
