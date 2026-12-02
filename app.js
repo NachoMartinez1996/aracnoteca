@@ -30,9 +30,159 @@ function bookKey(b){return [norm(b.title),norm(b.publisher),norm(b.country),norm
 const template={schemaVersion:1,catalogMode:'issues',manualIssues:[{series:'Amazing Spider-Man',seriesYear:'2015',number:'1',earth:'616',title:'',translatedTitle:'',year:'2015',legacy:'757',arc:'',writer:'',artist:'',inker:'',colorist:'',notes:''}],games:[]};
 let state={schemaVersion:1,catalogMode:'issues',books:[],manualIssues:[],games:[],films:[],read:{}},db=null,editing=null,cover='',coverJob=Promise.resolve(),installPrompt=null,toastTimer;
 function toast(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3200);}
+
+const emptyLibrary=()=>({schemaVersion:1,catalogMode:'issues',books:[],manualIssues:[],games:[],films:[],read:{}});
+function syncData(s){const d=emptyLibrary();for(const k of ['books','manualIssues','games','films'])d[k]=Array.isArray(s?.[k])?s[k]:[];d.read=s?.read&&typeof s.read==='object'?s.read:{};return d;}
+function canonical(v){if(v===undefined)return 'undefined';if(v===null||typeof v!=='object')return JSON.stringify(v);if(Array.isArray(v))return '['+v.map(canonical).join(',')+']';return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}';}
+const sameSync=(a,b)=>canonical(a)===canonical(b);
+function mergeSyncValue(base,local,remote){
+ if(sameSync(local,base))return remote;
+ if(sameSync(remote,base)||sameSync(local,remote))return local;
+ if(local===undefined||remote===undefined)return undefined; // Concurrent deletion takes precedence.
+ if(local&&remote&&typeof local==='object'&&typeof remote==='object'&&!Array.isArray(local)&&!Array.isArray(remote)){
+  const out={};for(const k of new Set([...Object.keys(base||{}),...Object.keys(local),...Object.keys(remote)])){
+   const v=mergeSyncValue(base?.[k],local[k],remote[k]);if(v!==undefined)Object.defineProperty(out,k,{value:v,writable:true,enumerable:true,configurable:true});
+  }return out;
+ }
+ return local; // Both edited the same field: the committing device wins.
+}
+function syncRecordMap(rows,key){return new Map(rows.map(r=>[key(r),r]));}
+function mergeSyncLibrary(base,local,remote){
+ base=syncData(base);local=syncData(local);remote=syncData(remote);const out=emptyLibrary();
+ for(const [field,key] of [['manualIssues',issueKey],['games',gameKey],['films',filmKey],['books',b=>b.id||bookKey(b)]]){
+  const b=syncRecordMap(base[field],key),l=syncRecordMap(local[field],key),r=syncRecordMap(remote[field],key);
+  for(const k of new Set([...r.keys(),...l.keys(),...b.keys()])){
+   const v=mergeSyncValue(b.get(k),l.get(k),r.get(k));if(v!==undefined)out[field].push(v);
+  }
+ }
+ for(const k of new Set([...Object.keys(base.read),...Object.keys(local.read),...Object.keys(remote.read)])){
+  const v=mergeSyncValue(base.read[k],local.read[k],remote.read[k]);if(v===true||v===false)Object.defineProperty(out.read,k,{value:v,enumerable:true,writable:true,configurable:true});
+ }
+ const valid=new Set(out.manualIssues.map(issueKey));for(const k of Object.keys(out.read))if(!valid.has(k))delete out.read[k];
+ return out;
+}
+// First explicit transfer: prefer existing account values, fill missing values, do not infer deletions.
+function adoptGuestLibrary(account,guest){
+ const a=syncData(account),g=syncData(guest);
+ return {...a,books:mergeArchive(a.books,g.books),manualIssues:mergeManual(a.manualIssues,g.manualIssues),games:mergeGames(a.games,g.games),films:mergeFilms(a.films,g.films),read:{...g.read,...a.read}};
+}
+
 function openDB(){return new Promise((resolve,reject)=>{let req=indexedDB.open('aracnoteca',1);req.onupgradeneeded=()=>req.result.createObjectStore('data');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
-function load(){return new Promise((resolve,reject)=>{let r=db.transaction('data').objectStore('data').get('library');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
-async function save(next){if(!db)throw Error('Almacenamiento local no disponible.');await new Promise((resolve,reject)=>{let t=db.transaction('data','readwrite');t.objectStore('data').put(next,'library');t.oncomplete=resolve;t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error||Error('Guardado cancelado'));});state=next;render();}
+
+const firebaseConfig={apiKey:"AIzaSyD6iTS0S5e3VumMcikY_wIzQGUafmme2uc",authDomain:"aracnoteca-a1af9.firebaseapp.com",projectId:"aracnoteca-a1af9",storageBucket:"aracnoteca-a1af9.firebasestorage.app",messagingSenderId:"172041044551",appId:"1:172041044551:web:885d954da56f98f0a9e762"};
+let activeUid=null,profileBase=emptyLibrary(),profileAdopt=null,profileRevision=0,cloudUser=null,cloudSdk=null,cloudAuth=null,cloudDb=null,cloudLoading=null,cloudBusy=false,cloudAgain=false,cloudTimer=null,cloudError='',cloudReady=false,localQueue=Promise.resolve(),profileSwitching=false,cloudUnsubscribe=null;
+function localTask(fn){const p=localQueue.then(fn);localQueue=p.catch(()=>{});return p;}
+function dbGet(key){return new Promise((resolve,reject)=>{const r=db.transaction('data').objectStore('data').get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+function dbWrite(entries){return new Promise((resolve,reject)=>{const t=db.transaction('data','readwrite'),s=t.objectStore('data');for(const [key,value] of entries)s.put(value,key);t.oncomplete=resolve;t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error||Error('Guardado cancelado'));});}
+const profileKey=uid=>'cloud-profile:'+uid;
+function cloudUI(message){
+ const uid=activeUid,connected=!!(uid&&cloudUser?.uid===uid),pending=uid&&(!sameSync(syncData(state),profileBase)||profileAdopt!==null);
+ $('cloudAccount').textContent=uid?(connected?(cloudUser.email||'Cuenta de Google'):'Perfil de Google guardado en este dispositivo'):'Biblioteca local (sin cuenta)';
+ $('cloudStatus').textContent=message||(cloudError?'Sincronización: '+cloudError:!uid?'Tus datos se guardan solo en este dispositivo.':!navigator.onLine?'Sin conexión · datos guardados localmente':!connected?'Sesión todavía no verificada · datos locales disponibles':cloudBusy?'Sincronizando…':pending?'Cambios locales pendientes de sincronizar':!cloudReady?'Esperando la primera sincronización':'Sincronización al día');
+ $('cloudLogin').disabled=profileSwitching||!navigator.onLine||!!uid||!db;
+ $('cloudLogout').disabled=profileSwitching||!uid||!cloudAuth||!navigator.onLine;
+ $('cloudSync').disabled=profileSwitching||!connected||!navigator.onLine||cloudBusy;
+ $('cloudAdopt').disabled=profileSwitching||!connected||!navigator.onLine||cloudBusy||!cloudReady;
+}
+function profileRecord(){return {library:syncData(state),base:profileBase,adopt:profileAdopt,revision:profileRevision};}
+async function loadLocalProfile(uid){
+ const rec=uid?await dbGet(profileKey(uid)):null;
+ const guest=uid?null:await dbGet('library');
+ return {library:migrateCatalog(rec?.library||guest||emptyLibrary()),base:syncData(rec?.base),adopt:rec?.adopt?syncData(rec.adopt):null,revision:Number(rec?.revision)||0,exists:!!rec};
+}
+async function restoreLocalProfile(){
+ const selected=await dbGet('cloud-active');activeUid=typeof selected==='string'&&selected?selected:null;
+ const p=await loadLocalProfile(activeUid);state=p.library;profileBase=p.base;profileAdopt=p.adopt;profileRevision=p.revision;
+}
+async function switchProfile(uid,offerGuest=false){
+ profileSwitching=true;cloudUI();if(cloudUnsubscribe){cloudUnsubscribe();cloudUnsubscribe=null;}
+ try{await localTask(async()=>{
+  if(activeUid===uid)return;
+  // The guest library and each authenticated library are distinct IndexedDB records.
+  const p=await loadLocalProfile(uid);let adopt=p.adopt;
+  if(uid&&!p.exists&&offerGuest){const guest=syncData(await dbGet('library'));const count=guest.manualIssues.length+guest.games.length+guest.films.length+guest.books.length;
+   if(count&&confirm('¿Incorporar la biblioteca local ('+count+' registros) a esta cuenta de Google? Se conserva una copia local independiente.'))adopt=guest;
+  }
+  const entries=[['cloud-active',uid]];
+  if(uid)entries.push([profileKey(uid),{library:syncData(p.library),base:p.base,adopt,revision:p.revision}]);
+  await dbWrite(entries);activeUid=uid;state=p.library;profileBase=p.base;profileAdopt=adopt;profileRevision=p.revision;cloudReady=false;cloudError='';
+  // Any open editing dialog belongs to the old profile.
+  for(const d of document.querySelectorAll('dialog[open]'))d.close();
+  render();
+ });}finally{profileSwitching=false;cloudUI();}
+}
+function scheduleCloud(delay=700){if(!activeUid||cloudUser?.uid!==activeUid)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>syncCloud(),delay);}
+async function syncCloud(){
+ if(cloudBusy){cloudAgain=true;return;}
+ const uid=activeUid;if(!db||!uid||cloudUser?.uid!==uid||!navigator.onLine||profileSwitching||!cloudSdk)return;
+ cloudBusy=true;cloudError='';cloudUI();
+ try{
+  const snap=await localTask(()=>({uid:activeUid,library:syncData(state),base:profileBase,adopt:profileAdopt,revision:profileRevision}));
+  if(snap.uid!==uid)return;
+  const ref=cloudSdk.doc(cloudDb,'users',uid,'library','snapshot');
+  const result=await cloudSdk.runTransaction(cloudDb,async tx=>{
+   const doc=await tx.get(ref),data=doc.exists()?doc.data():null;
+   if(data&&data.schemaVersion!==1)throw Error('Versión de nube incompatible.');
+   const remote=data?decodeImport(data.library):emptyLibrary();
+   // Never replace cloud data with an empty profile on a new device.
+   let merged=mergeSyncLibrary(snap.base,snap.library,remote);
+   if(snap.adopt)merged=adoptGuestLibrary(merged,snap.adopt);
+   const revision=Number(data?.revision)||0;
+   if(!data||!sameSync(syncData(remote),merged)){
+    if(new TextEncoder().encode(JSON.stringify(merged)).length>850000)throw Error('La biblioteca supera el límite de esta versión. Exportá un respaldo; los datos locales siguen intactos.');
+    tx.set(ref,{schemaVersion:1,revision:revision+1,library:merged,updatedAt:cloudSdk.serverTimestamp()});
+    return {library:merged,revision:revision+1};
+   }
+   return {library:merged,revision};
+  });
+  await localTask(async()=>{
+   // Ignore late responses from an old account; that profile stays intact on disk.
+   if(activeUid!==uid||cloudUser?.uid!==uid)return;
+   const latest=syncData(state),merged=mergeSyncLibrary(snap.library,latest,result.library);
+   const adopt=profileAdopt===snap.adopt?null:profileAdopt;
+   await dbWrite([[profileKey(uid),{library:merged,base:result.library,adopt,revision:result.revision}]]);
+   state={...state,...merged};profileBase=result.library;profileAdopt=adopt;profileRevision=result.revision;cloudReady=true;render();
+   if(!sameSync(merged,result.library)||adopt)cloudAgain=true;
+  });
+ }catch(e){cloudError=e.code==='permission-denied'?'Firestore rechazó el acceso. Publicá las reglas de seguridad de Aracnoteca.':(e.message||'No se pudo sincronizar');}
+ finally{cloudBusy=false;cloudUI();if(cloudAgain){cloudAgain=false;scheduleCloud(1000);}}
+}
+async function ensureCloud(){
+ if(cloudSdk)return;if(cloudLoading)return cloudLoading;if(!navigator.onLine)throw Error('Necesitás conexión para iniciar sesión.');
+ cloudLoading=(async()=>{
+  const version='12.11.0',url='https://www.gstatic.com/firebasejs/'+version+'/';
+  const [app,auth,fs]=await Promise.all([import(url+'firebase-app.js'),import(url+'firebase-auth.js'),import(url+'firebase-firestore.js')]);
+  const instance=app.initializeApp(firebaseConfig);cloudAuth=auth.getAuth(instance);cloudDb=fs.initializeFirestore(instance,{localCache:fs.memoryLocalCache()});cloudSdk={...auth,...fs};
+  auth.onAuthStateChanged(cloudAuth,async user=>{
+   cloudUser=user;cloudError='';
+   try{
+    if(user){await switchProfile(user.uid,true);scheduleCloud(0);
+     // Listen only for a server revision change; do not use SDK cache as authority.
+     if(cloudUnsubscribe)cloudUnsubscribe();
+     cloudUnsubscribe=fs.onSnapshot(fs.doc(cloudDb,'users',user.uid,'library','snapshot'),snap=>{
+      if(activeUid===user.uid&&cloudUser?.uid===user.uid&&!snap.metadata.hasPendingWrites&&!snap.metadata.fromCache&&Number(snap.data()?.revision||0)!==profileRevision)scheduleCloud(250);
+     },()=>{});
+    }else if(activeUid){await switchProfile(null);}
+   }catch(e){cloudError=e.message;}finally{cloudUI();}
+  },e=>{cloudError=e.message;cloudUI();});
+ })().catch(e=>{cloudLoading=null;throw e;});return cloudLoading;
+}
+function initCloud(){
+ cloudUI();
+ $('cloudLogin').onclick=async()=>{if(profileSwitching)return;try{await ensureCloud();await cloudSdk.signInWithPopup(cloudAuth,new cloudSdk.GoogleAuthProvider());}catch(e){cloudError=e.message;cloudUI();}};
+ $('cloudLogout').onclick=async()=>{if(!activeUid||!cloudAuth)return;if((!sameSync(syncData(state),profileBase)||profileAdopt)&&!confirm('Hay cambios locales pendientes. Se conservarán en el perfil de esta cuenta y se sincronizarán al volver a entrar. ¿Cerrar sesión?'))return;try{await cloudSdk.signOut(cloudAuth);await switchProfile(null);}catch(e){cloudError=e.message;cloudUI();}};
+ $('cloudSync').onclick=()=>syncCloud();
+ $('cloudAdopt').onclick=async()=>{if(!activeUid||cloudUser?.uid!==activeUid||!cloudReady||cloudBusy)return;if(!confirm('¿Incorporar los registros de la biblioteca sin cuenta? Se completarán los datos faltantes sin reemplazar los de la cuenta.'))return;
+ try{await localTask(async()=>{if(activeUid!==cloudUser?.uid)throw Error('La cuenta cambió.');const guest=syncData(await dbGet('library'));const next=profileRecord();next.adopt=guest;await dbWrite([[profileKey(activeUid),next]]);profileAdopt=guest;});scheduleCloud(0);cloudUI();}catch(e){cloudError=e.message;cloudUI();}
+ };
+ window.addEventListener('online',()=>{cloudUI();ensureCloud().then(()=>scheduleCloud(0)).catch(e=>{cloudError=e.message;cloudUI();});});
+ window.addEventListener('offline',()=>cloudUI());
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&navigator.onLine){ensureCloud().then(()=>scheduleCloud(0)).catch(()=>{});}});
+ if(navigator.onLine)ensureCloud().catch(e=>{cloudError=e.message;cloudUI();});
+}
+
+
+async function save(next){if(!db)throw Error('Almacenamiento local no disponible.');const uid=activeUid,previous=syncData(state);await localTask(async()=>{if(profileSwitching||uid!==activeUid)throw Error('La cuenta cambió. Volvé a abrir la ficha.');const merged=mergeSyncLibrary(previous,syncData(next),syncData(state));const library={...next,...merged};if(uid)await dbWrite([[profileKey(uid),{library:merged,base:profileBase,adopt:profileAdopt,revision:profileRevision}]]);else await dbWrite([['library',library]]);state=library;render();});cloudUI();scheduleCloud();}
 function asText(v){return typeof v==='string'||typeof v==='number'?String(v).trim():'';}
 function cleanIssue(i){if(!i||typeof i!=='object')throw Error('Historieta inválida.');let o={};for(const [f] of issueFields)o[f]=asText(i[f]);o.number=o.number.replace(/^#/,'');if(/^(?:½|1\s*\/\s*2|0\.5)$/.test(o.number))o.number='½';o.category=norm(o.category);if(['aparicion','invitado','crossover','evento'].includes(o.category))o.category='guest';if(['serie aracnida','principal','propia'].includes(o.category))o.category='main';if(!['main','guest'].includes(o.category))o.category='';o.earth=o.earth.replace(/^tierra[ -]*/i,'');if(!o.series||!/^\d{4}$/.test(o.seriesYear)||!o.number)throw Error('Cada historieta necesita serie, año de inicio y número.');if(o.onSaleDate&&!validSaleDate(o.onSaleDate))throw Error('Fecha de salida a la venta inválida. Usá AAAA-MM-DD.');if(o.legacy&&!/^\d+$/.test(o.legacy))throw Error('Legacy debe ser un entero positivo.');if(o.legacy&&Number(o.legacy)<1)throw Error('Legacy debe ser positivo.');let a=autoUltimate(o)??autoLegacy(o);if(a!==null&&o.legacy&&Number(o.legacy)!==a)throw Error(`Legacy inconsistente en ${o.series} #${o.number}: corresponde a #${a}.`);return o;}
 function cleanBook(b){if(!b||typeof b!=='object')throw Error('Ejemplar inválido.');let o={};for(const f of bookFields)o[f]=asText(b[f]);if(!o.title)throw Error('Falta el título del ejemplar.');if(!Array.isArray(b.issues??[]))throw Error('issues debe ser una lista.');o.issues=(b.issues??[]).map(cleanIssue);o.id=asText(b.id)||uid();o.createdAt=asText(b.createdAt)||new Date().toISOString();o.cover=typeof b.cover==='string'&&/^data:image\/(jpeg|png|webp);base64,[a-z0-9+/=]+$/i.test(b.cover)&&b.cover.length<3000000?b.cover:'';return o;}
@@ -432,7 +582,7 @@ $('toggleIssues').onclick=()=>{let groups=[...document.querySelectorAll('#series
 $('reverseGo').onclick=reverse;$('reverse').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();reverse();}});$('reverseAdd').onclick=async()=>{let i=reverse();if(!i||grouped().some(g=>g.key===issueKey(i)))return;let btn=$('reverseAdd');btn.disabled=true;try{await save({...state,manualIssues:mergeManual(state.manualIssues??[],[cleanIssue(i)])});toast('Historieta registrada.');}catch(e){toast(e.message);}finally{reverse();}};
 $('reverseFind').onclick=()=>{let i=reverse();if(!i)return;document.querySelector('nav button[data-page="issues"]').click();$('issueEarth').value='';$('issueFilter').value='';selectIssueView('all');$('issueLegacyFilter').value=$('legacyType').value;$('issueSearch').value='LGY '+$('legacyType').value+' #'+i.legacy;renderIssues();};
 }
-async function init(){initPaste();initQuick();initSearch();initGames();initFilms();initIssueEditor();for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{for(const c of document.querySelectorAll('nav button'))c.classList.toggle('active',c===b);for(const s of document.querySelectorAll('.page'))s.hidden=s.id!==b.dataset.page;};initIssueDetails();initBulkEditor();for(const id of ['issueSearch','issueFilter','issueEarth','issueOrder','issueLegacyFilter'])$(id).addEventListener('input',renderIssues);function setLegacyType(){let t=$('legacyType').value,rs=legacyRanges(t);$('legacySeries').innerHTML=rs.map((r,i)=>`<option value="${i}">${esc(rangeDisplay(r))} (#${r[1]}–${r[2]})</option>`).join('');$('legacySeries').value='0';$('legacyNumber').value=rs[0][1];$('legacyTable').innerHTML='<table><thead><tr><th>Serie</th><th>Original</th><th>Legacy</th></tr></thead><tbody>'+rs.map(r=>`<tr><td>${esc(rangeDisplay(r))}</td><td>${r[1]}–${r[2]}</td><td>${r[1]+r[3]}–${r[2]+r[3]}</td></tr>`).join('')+'</tbody></table>';convert();reverse();}$('legacyType').onchange=setLegacyType;$('legacySeries').onchange=()=>{$('legacyNumber').value=legacyRanges($('legacyType').value)[Number($('legacySeries').value)][1];convert();};$('legacyNumber').oninput=convert;$('reverse').oninput=reverse;setLegacyType();$('template').textContent=JSON.stringify(template,null,2);$('copyTemplate').onclick=()=>copy(JSON.stringify(template,null,2));$('export').onclick=()=>{let blob=new Blob([JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`aracnoteca-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};$('importFile').onchange=async()=>{let f=$('importFile').files[0];if(f)try{$('importText').value=await f.text();}catch(e){$('importStatus').textContent=e.message;}};$('merge').onclick=()=>importData(false);$('replace').onclick=()=>importData(true);$('persist').onclick=async()=>{try{let ok=await navigator.storage?.persist?.();$('storageStatus').textContent=ok?'Almacenamiento persistente concedido. Conservá respaldos igualmente.':'El navegador no concedió persistencia. Conservá respaldos externos.';}catch(e){$('storageStatus').textContent=e.message;}};try{db=await openDB();let data=await load();if(data){state=migrateCatalog(data);if(data.catalogMode!=='issues')await save(state);}render();}catch(e){render();toast('No se pudo abrir IndexedDB. No se guardarán cambios.');}$('offlineStatus').textContent=navigator.onLine?'Modo local · en línea':'Sin conexión';for(let ev of ['online','offline'])window.addEventListener(ev,()=>$('offlineStatus').textContent=navigator.onLine?'Modo local · en línea':'Sin conexión');if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Service worker:',e));}
+async function init(){initPaste();initQuick();initSearch();initGames();initFilms();initIssueEditor();for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{for(const c of document.querySelectorAll('nav button'))c.classList.toggle('active',c===b);for(const s of document.querySelectorAll('.page'))s.hidden=s.id!==b.dataset.page;};initIssueDetails();initBulkEditor();for(const id of ['issueSearch','issueFilter','issueEarth','issueOrder','issueLegacyFilter'])$(id).addEventListener('input',renderIssues);function setLegacyType(){let t=$('legacyType').value,rs=legacyRanges(t);$('legacySeries').innerHTML=rs.map((r,i)=>`<option value="${i}">${esc(rangeDisplay(r))} (#${r[1]}–${r[2]})</option>`).join('');$('legacySeries').value='0';$('legacyNumber').value=rs[0][1];$('legacyTable').innerHTML='<table><thead><tr><th>Serie</th><th>Original</th><th>Legacy</th></tr></thead><tbody>'+rs.map(r=>`<tr><td>${esc(rangeDisplay(r))}</td><td>${r[1]}–${r[2]}</td><td>${r[1]+r[3]}–${r[2]+r[3]}</td></tr>`).join('')+'</tbody></table>';convert();reverse();}$('legacyType').onchange=setLegacyType;$('legacySeries').onchange=()=>{$('legacyNumber').value=legacyRanges($('legacyType').value)[Number($('legacySeries').value)][1];convert();};$('legacyNumber').oninput=convert;$('reverse').oninput=reverse;setLegacyType();$('template').textContent=JSON.stringify(template,null,2);$('copyTemplate').onclick=()=>copy(JSON.stringify(template,null,2));$('export').onclick=()=>{let blob=new Blob([JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`aracnoteca-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};$('importFile').onchange=async()=>{let f=$('importFile').files[0];if(f)try{$('importText').value=await f.text();}catch(e){$('importStatus').textContent=e.message;}};$('merge').onclick=()=>importData(false);$('replace').onclick=()=>importData(true);$('persist').onclick=async()=>{try{let ok=await navigator.storage?.persist?.();$('storageStatus').textContent=ok?'Almacenamiento persistente concedido. Conservá respaldos igualmente.':'El navegador no concedió persistencia. Conservá respaldos externos.';}catch(e){$('storageStatus').textContent=e.message;}};try{db=await openDB();await restoreLocalProfile();render();initCloud();}catch(e){render();toast('No se pudo abrir IndexedDB. No se guardarán cambios.');}$('offlineStatus').textContent=navigator.onLine?'Modo local · en línea':'Sin conexión';for(let ev of ['online','offline'])window.addEventListener(ev,()=>$('offlineStatus').textContent=navigator.onLine?'Modo local · en línea':'Sin conexión');if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Service worker:',e));}
 
 const plainBookLabels={'titulo':'title','editorial':'publisher','pais':'country','ano de edicion':'year','numero de edicion':'editionNumber','isbn':'isbn','paginas':'pages','traduccion':'translator','formato':'format','observaciones':'notes'};
 const plainIssueLabels={'serie':'series','ano de inicio':'seriesYear','numero':'number','tierra':'earth','titulo original':'title','titulo traducido':'translatedTitle','ano de publicacion':'year','fecha de salida a la venta':'onSaleDate','fuente de la fecha':'onSaleSource','legacy':'legacy','saga':'arc','guion':'writer','dibujo':'artist','tintas':'inker','color':'colorist','observaciones':'notes','observaciones narrativas':'narrativeNotes','tipo':'category','tipo de historieta':'category','categoria':'category'};

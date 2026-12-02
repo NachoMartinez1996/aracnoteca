@@ -76,3 +76,6 @@ nav{overflow-x:auto;justify-content:flex-start}nav button{flex:1 0 auto;min-widt
 
 /* 1.16: long personal and narrative notes */
 .issueDetailRows .wideNote{grid-column:1/-1}.issueDetailRows .wideNote dd{line-height:1.5}#issueEditFields .wide{grid-column:1/-1}#issueEditFields textarea{width:100%;resize:vertical}
+
+/* Optional cloud account */
+#cloudAccount{font-weight:700;overflow-wrap:anywhere}#cloudStatus{overflow-wrap:anywhere}#cloudPanel .actions{flex-wrap:wrap}#cloudAdopt{margin-top:8px}
