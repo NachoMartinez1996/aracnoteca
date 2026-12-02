@@ -73,3 +73,6 @@ nav{overflow-x:auto;justify-content:flex-start}nav button{flex:1 0 auto;min-widt
 
 /* 1.15: reading navigation */
 .issueDetailNavigation{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin:10px 0}.issueDetailNavigation button{min-height:44px;padding:8px 6px;white-space:normal}.issueDetailNavigation span{text-align:center;font-size:.82rem;font-variant-numeric:tabular-nums}
+
+/* 1.16: long personal and narrative notes */
+.issueDetailRows .wideNote{grid-column:1/-1}.issueDetailRows .wideNote dd{line-height:1.5}#issueEditFields .wide{grid-column:1/-1}#issueEditFields textarea{width:100%;resize:vertical}
