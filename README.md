@@ -1,4 +1,4 @@
-# Aracnoteca 1.0
+# Aracnoteca 1.1
 
 Catálogo personal de historietas de Spider-Man. PWA estática, sin dependencias externas, diseñada para GitHub Pages.
 
@@ -26,3 +26,9 @@ Conversor directo e inverso, rango #1–999, basado en el recuento editorial; no
 ## Actualizaciones
 
 Los datos se conservan mientras no cambie el origen ni el nombre de la base IndexedDB. Incrementá la versión del `CACHE` de `sw.js` al actualizar archivos del sitio. El nombre y esquema de la base no se deben cambiar sin migración. Antes de actualizar, exportá un respaldo.
+
+## Pegar ficha (v1.1)
+Biblioteca → Pegar ficha. Copiá el modelo de texto y pedí a ChatGPT que lo complete. Pegá el texto, revisá la vista previa e ingresalo a la biblioteca. Repetí el encabezado HISTORIETA por cada número original y EJEMPLAR por cada tomo. No es necesario usar JSON ni descargar archivos. El respaldo JSON sigue disponible.
+
+## Fichas desde GitHub
+El archivo fichas.json comienza vacío. Puede contener fichas bibliográficas con el mismo esquema JSON de intercambio. Desde Respaldo → Buscar fichas del repositorio se consulta online y, con confirmación, se incorporan solo ejemplares nuevos. No se modifican fichas existentes ni estados de lectura. No es una sincronización: los datos privados permanecen en IndexedDB. Si GitHub Pages es público, fichas.json también lo es; no publicar datos privados, portadas personales o estados de lectura.
