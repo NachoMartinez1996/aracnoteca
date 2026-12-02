@@ -67,3 +67,6 @@ button:disabled{opacity:.55;cursor:not-allowed}
 /* 1.13: film catalogue; keep every navigation item reachable on narrow screens. */
 nav{overflow-x:auto;justify-content:flex-start}nav button{flex:1 0 auto;min-width:max-content;padding-inline:9px}#filmStats{grid-template-columns:repeat(3,minmax(0,1fr))}#filmList .issueCard{margin-bottom:10px}#filmList .issueCard>div:first-child{min-width:0;overflow-wrap:anywhere}#filmEditorTitle{overflow-wrap:anywhere}#filmForm .formGrid label{min-width:0}#filmSearch{flex:1 1 100%;min-width:0}
 @media(max-width:520px){nav button{font-size:.79rem;padding-inline:6px}#filmStats .stat{padding:8px}#filmStats .stat span{font-size:.69rem}}
+
+/* 1.14: day-by-day original US on-sale timeline */
+.saleDateList{display:grid;gap:7px;margin-top:10px}.saleIssue{text-align:left;width:100%;white-space:normal;overflow-wrap:anywhere}.saleIssue strong,.saleIssue small{display:block}.saleIssue small{font-weight:400;margin-top:4px;color:var(--muted)}

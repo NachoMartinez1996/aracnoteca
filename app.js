@@ -6,7 +6,7 @@ const ultimateRanges=[['Ultimate Spider-Man (2000)',1,53,0,2000],['Ultimate Six 
 const legacyNames={asm:'Amazing Spider-Man',ultimate:'Ultimate Spider-Man (2000)'};
 const legacyRanges=type=>type==='ultimate'?ultimateRanges:ranges;
 const legacyLimit=type=>type==='ultimate'?168:1004;
-const issueFields=[['series','Serie original*'],['seriesYear','Año de inicio*'],['number','Número original*'],['earth','Tierra'],['title','Título original'],['translatedTitle','Título en este ejemplar'],['year','Año de publicación'],['legacy','Número Legacy (opcional)'],['arc','Saga'],['writer','Guion'],['artist','Dibujo'],['inker','Tintas'],['colorist','Color'],['notes','Observaciones'],['category','Tipo de historieta']];
+const issueFields=[['series','Serie original*'],['seriesYear','Año de inicio*'],['number','Número original*'],['earth','Tierra'],['title','Título original'],['translatedTitle','Título en este ejemplar'],['year','Año de publicación'],['onSaleDate','Salida a la venta en EE. UU. (AAAA-MM-DD)'],['onSaleSource','Fuente de la fecha'],['legacy','Número Legacy (opcional)'],['arc','Saga'],['writer','Guion'],['artist','Dibujo'],['inker','Tintas'],['colorist','Color'],['notes','Observaciones'],['category','Tipo de historieta']];
 const bookFields=['title','publisher','country','year','editionNumber','isbn','pages','translator','format','notes'];
 function seriesName(s){return norm(s).replace(/^the /,'').replace(/\s*[-–]\s*/g,'-');}
 // Classification is a catalogue convention, not a claim of a verified appearance.
@@ -24,7 +24,7 @@ const asmCoverDates={529:[2006,4],530:[2006,5],531:[2006,6],532:[2006,7],533:[20
 function referenceCoverDate(i){let n=autoLegacy(i);return n!==null&&Object.hasOwn(asmCoverDates,n)?asmCoverDates[n]:null;}
 function coverDateLabel(date){return date?['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][date[1]-1]+' de '+date[0]:'';}
 function fromLegacy(raw,type='asm'){let v=String(raw??'').trim().replace(/^(?:lgy|legacy)\s*/i,'').replace(/^#\s*/,'');if(!/^\d+$/.test(v))return null;let n=Number(v),r=legacyRanges(type).find(r=>n>=r[1]+r[3]&&n<=r[2]+r[3]);if(!r)return null;let series=r[0].split(' (')[0];let seriesYear=r[1]===500?1999:r[4];let i={series,seriesYear:String(seriesYear),number:String(n-r[3]),earth:type==='ultimate'?'1610':r[1]===1&&r[3]===751?'18119':'616',legacy:String(n)};let date=type==='asm'?referenceCoverDate(i):null;if(date)i.year=String(date[0]);return i;}
-function matchesIssue(i,raw){let q=norm(raw);if(!q)return true;let legacy=q.match(/^(?:lgy|legacy)\s*(?:(asm|amazing|ultimate)\s*)?#?\s*(\d+)$/);if(legacy)return (!legacy[1]||legacyType(i)===(legacy[1]==='ultimate'?'ultimate':'asm'))&&issueLegacy(i)===Number(legacy[2]);let issue=q.match(/^#?\s*(\d+(?:\.\d+|[a-z]+)?)$/);if(issue)return norm(i.number)===issue[1]||issueLegacy(i)===Number(issue[1]);let hay=norm([issueLabel(i),i.number,i.year,i.earth,'Tierra-'+i.earth,i.title,i.translatedTitle,i.arc,i.writer,i.artist,i.inker,i.colorist,i.notes,issueCategory(i)==='guest'?'aparicion invitado crossover evento':'serie aracnida',issueLegacy(i)!==null?legacyLabel(i)+' Legacy '+issueLegacy(i):''].join(' '));return q.split(/\s+/).every(t=>hay.includes(t));}
+function matchesIssue(i,raw){let q=norm(raw);if(!q)return true;let legacy=q.match(/^(?:lgy|legacy)\s*(?:(asm|amazing|ultimate)\s*)?#?\s*(\d+)$/);if(legacy)return (!legacy[1]||legacyType(i)===(legacy[1]==='ultimate'?'ultimate':'asm'))&&issueLegacy(i)===Number(legacy[2]);let issue=q.match(/^#?\s*(\d+(?:\.\d+|[a-z]+)?)$/);if(issue)return norm(i.number)===issue[1]||issueLegacy(i)===Number(issue[1]);let hay=norm([issueLabel(i),i.number,i.year,saleDate(i),saleDate(i)?saleDateLabel(saleDate(i)):'',i.earth,'Tierra-'+i.earth,i.title,i.translatedTitle,i.arc,i.writer,i.artist,i.inker,i.colorist,i.notes,issueCategory(i)==='guest'?'aparicion invitado crossover evento':'serie aracnida',issueLegacy(i)!==null?legacyLabel(i)+' Legacy '+issueLegacy(i):''].join(' '));return q.split(/\s+/).every(t=>hay.includes(t));}
 function issueKey(i){let l=autoLegacy(i);if(l!==null)return `asm-lgy:${l}`;return `${seriesName(i.series)}|${Number(i.seriesYear)}|${norm(i.number).replace(/^#/,'').replace(/^0+(?=\d)/,'')}`;}
 function bookKey(b){return [norm(b.title),norm(b.publisher),norm(b.country),norm(b.year),norm(b.editionNumber),norm(b.isbn)].join('|');}
 const template={schemaVersion:1,catalogMode:'issues',manualIssues:[{series:'Amazing Spider-Man',seriesYear:'2015',number:'1',earth:'616',title:'',translatedTitle:'',year:'2015',legacy:'757',arc:'',writer:'',artist:'',inker:'',colorist:'',notes:''}],games:[]};
@@ -34,7 +34,7 @@ function openDB(){return new Promise((resolve,reject)=>{let req=indexedDB.open('
 function load(){return new Promise((resolve,reject)=>{let r=db.transaction('data').objectStore('data').get('library');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
 async function save(next){if(!db)throw Error('Almacenamiento local no disponible.');await new Promise((resolve,reject)=>{let t=db.transaction('data','readwrite');t.objectStore('data').put(next,'library');t.oncomplete=resolve;t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error||Error('Guardado cancelado'));});state=next;render();}
 function asText(v){return typeof v==='string'||typeof v==='number'?String(v).trim():'';}
-function cleanIssue(i){if(!i||typeof i!=='object')throw Error('Historieta inválida.');let o={};for(const [f] of issueFields)o[f]=asText(i[f]);o.number=o.number.replace(/^#/,'');if(/^(?:½|1\s*\/\s*2|0\.5)$/.test(o.number))o.number='½';o.category=norm(o.category);if(['aparicion','invitado','crossover','evento'].includes(o.category))o.category='guest';if(['serie aracnida','principal','propia'].includes(o.category))o.category='main';if(!['main','guest'].includes(o.category))o.category='';o.earth=o.earth.replace(/^tierra[ -]*/i,'');if(!o.series||!/^\d{4}$/.test(o.seriesYear)||!o.number)throw Error('Cada historieta necesita serie, año de inicio y número.');if(o.legacy&&!/^\d+$/.test(o.legacy))throw Error('Legacy debe ser un entero positivo.');if(o.legacy&&Number(o.legacy)<1)throw Error('Legacy debe ser positivo.');let a=autoUltimate(o)??autoLegacy(o);if(a!==null&&o.legacy&&Number(o.legacy)!==a)throw Error(`Legacy inconsistente en ${o.series} #${o.number}: corresponde a #${a}.`);return o;}
+function cleanIssue(i){if(!i||typeof i!=='object')throw Error('Historieta inválida.');let o={};for(const [f] of issueFields)o[f]=asText(i[f]);o.number=o.number.replace(/^#/,'');if(/^(?:½|1\s*\/\s*2|0\.5)$/.test(o.number))o.number='½';o.category=norm(o.category);if(['aparicion','invitado','crossover','evento'].includes(o.category))o.category='guest';if(['serie aracnida','principal','propia'].includes(o.category))o.category='main';if(!['main','guest'].includes(o.category))o.category='';o.earth=o.earth.replace(/^tierra[ -]*/i,'');if(!o.series||!/^\d{4}$/.test(o.seriesYear)||!o.number)throw Error('Cada historieta necesita serie, año de inicio y número.');if(o.onSaleDate&&!validSaleDate(o.onSaleDate))throw Error('Fecha de salida a la venta inválida. Usá AAAA-MM-DD.');if(o.legacy&&!/^\d+$/.test(o.legacy))throw Error('Legacy debe ser un entero positivo.');if(o.legacy&&Number(o.legacy)<1)throw Error('Legacy debe ser positivo.');let a=autoUltimate(o)??autoLegacy(o);if(a!==null&&o.legacy&&Number(o.legacy)!==a)throw Error(`Legacy inconsistente en ${o.series} #${o.number}: corresponde a #${a}.`);return o;}
 function cleanBook(b){if(!b||typeof b!=='object')throw Error('Ejemplar inválido.');let o={};for(const f of bookFields)o[f]=asText(b[f]);if(!o.title)throw Error('Falta el título del ejemplar.');if(!Array.isArray(b.issues??[]))throw Error('issues debe ser una lista.');o.issues=(b.issues??[]).map(cleanIssue);o.id=asText(b.id)||uid();o.createdAt=asText(b.createdAt)||new Date().toISOString();o.cover=typeof b.cover==='string'&&/^data:image\/(jpeg|png|webp);base64,[a-z0-9+/=]+$/i.test(b.cover)&&b.cover.length<3000000?b.cover:'';return o;}
 function grouped(){return mergeManual([],state.manualIssues??[]).map(i=>({key:issueKey(i),issue:i}));}
 function migrateCatalog(data){let books=Array.isArray(data.books)?data.books:[],manual=Array.isArray(data.manualIssues)?data.manualIssues:[];let issues=data.catalogMode==='issues'?manual:mergeManual(books.flatMap(b=>Array.isArray(b.issues)?b.issues:[]),manual);return {...data,schemaVersion:1,catalogMode:'issues',books,manualIssues:mergeManual([],issues),games:Array.isArray(data.games)?data.games:[],films:Array.isArray(data.films)?data.films:[],read:data.read&&typeof data.read==='object'?data.read:{}};}
@@ -69,6 +69,141 @@ function missingOriginalRanges(i,lo,hi){
  if(cursor<=hi)out.push([cursor,hi]);
  return out;
 }
+
+// First US on-sale dates, distinct from the cover year. Reference facts; never create owned issues.
+// Sources: Grand Comics Database and Marvel Database; no plot details.
+// Each row contains series, starting year, first issue, exact dates, source.
+const saleDateGroups=[
+ [
+  "Amazing Spider-Man",
+  1963,
+  1,
+  "1962-12-10 1963-02-12 1963-04-09 1963-06-11 1963-07-09 1963-08-08 1963-09-10 1963-10-08 1963-11-12 1963-12-09 1964-01-10 1964-02-11 1964-03-10 1964-04-09 1964-05-12 1964-06-09 1964-07-09 1964-08-11 1964-09-08 1964-10-08 1964-11-10 1964-12-10 1965-01-12 1965-02-11 1965-03-11 1965-04-08 1965-05-11 1965-06-08 1965-07-08 1965-08-10 1965-09-09 1965-10-12 1965-11-11 1965-12-09 1966-01-11 1966-02-10 1966-03-10 1966-04-12 1966-05-10 1966-06-09 1966-07-07 1966-08-09 1966-09-08 1966-10-11 1966-11-10 1966-12-06 1967-01-10 1967-02-14 1967-03-14 1967-04-11 1967-05-09 1967-06-08 1967-07-11",
+  "https://www.comics.org/series/1570/details/"
+ ],
+ [
+  "Amazing Spider-Man",
+  1999,
+  30,
+  "2001-04-11 2001-05-09 2001-06-13 2001-07-11 2001-08-08 2001-09-12",
+  "https://www.comics.org/series/11288/details/timeline/"
+ ],
+ [
+  "Amazing Spider-Man",
+  1999,
+  529,
+  "2006-02-22 2006-03-22 2006-04-26 2006-05-31 2006-06-28",
+  "https://www.comics.org/series/11288/details/timeline/"
+ ],
+ [
+  "Ultimate Spider-Man",
+  2000,
+  1,
+  "2000-09-06 2000-10-04 2000-11-01 2000-12-06 2001-01-03 2001-02-07 2001-03-07 2001-04-04 2001-04-25 2001-06-06 2001-07-04 2001-08-01 2001-09-05",
+  "https://www.comics.org/series/7825/details/timeline/"
+ ],
+ [
+  "Daredevil/Spider-Man",
+  2001,
+  1,
+  "2000-11-08 2000-12-20 2001-01-10 2001-02-21",
+  "https://my.comics.org/series/20675/details/"
+ ],
+ [
+  "Spider-Man/Daredevil",
+  2002,
+  1,
+  "2002-08-07",
+  "https://www.comics.org/issue/113207/"
+ ],
+ [
+  "Ultimate Marvel Team-Up",
+  2001,
+  2,
+  "2001-03-28 2001-05-02 2001-05-31 2001-06-27 2001-07-25",
+  "https://www.comics.org/series/8115/details/"
+ ],
+ [
+  "Ultimate Marvel Team-Up",
+  2001,
+  8,
+  "2001-11-07",
+  "https://www.comics.org/series/8115/details/"
+ ],
+ [
+  "Marvel Knights Spider-Man",
+  2004,
+  1,
+  "2004-04-14 2004-05-12 2004-06-09 2004-07-14 2004-08-11 2004-09-09",
+  "https://marvel.fandom.com/wiki/Marvel_Knights:_Spider-Man_Vol_1"
+ ],
+ [
+  "Marvel Adventures: Spider-Man",
+  2005,
+  5,
+  "2005-07-07 2005-08-03 2005-09-08 2005-10-05",
+  "https://www.comics.org/series/23629/details/timeline/"
+ ],
+ [
+  "Civil War",
+  2006,
+  1,
+  "2006-05-03 2006-06-14",
+  "https://www.comics.org/series/17672/details/"
+ ],
+ [
+  "Amazing Spider-Man",
+  2015,
+  1,
+  "2015-10-07",
+  "https://www.comics.org/series/92892/details/"
+ ],
+ [
+  "Daredevil",
+  1964,
+  16,
+  "1966-03-03 1966-04-05",
+  "https://www.comics.org/character/6122/series/1636/issues/"
+ ],
+ [
+  "Amazing Fantasy",
+  1961,
+  15,
+  "1962-06-05",
+  "https://www.comics.org/issue/17099/"
+ ],
+ [
+  "Strange Tales Annual",
+  1962,
+  2,
+  "1963-06-11",
+  "https://www.comics.org/issue/17362/"
+ ],
+ [
+  "Amazing Spider-Man Annual",
+  1964,
+  1,
+  "1964-06-11 1965-06-01 1966-08-02 1967-08-01",
+  "https://www.comics.org/series/1635/details/timeline/"
+ ]
+];
+function validSaleDate(v){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(String(v??'')))return false;
+ const d=new Date(v+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===v;
+}
+function saleReferenceKey(i){return [seriesName(i.series).replace(/\s*([/:])\s*/g,'$1').replace(/^marvel knights:/,'marvel knights ').replace(/^marvel adventures:/,'marvel adventures'),Number(i.seriesYear),String(i.number).replace(/^#/,'').replace(/^0+(?=\d)/,'')].join('|');}
+const saleDateReference=new Map();
+for(const [series,seriesYear,first,dates,source] of saleDateGroups)dates.split(' ').forEach((date,j)=>{
+ const i={series,seriesYear,number:String(first+j)};if(validSaleDate(date))saleDateReference.set(saleReferenceKey(i),{date,source});
+});
+function saleInfo(i){
+ if(validSaleDate(i.onSaleDate))return {date:i.onSaleDate,source:i.onSaleSource||'Registro manual'};
+ return saleDateReference.get(saleReferenceKey(i))||null;
+}
+function saleDate(i){return saleInfo(i)?.date||'';}
+function saleDateLabel(date){return validSaleDate(date)?date.slice(8,10)+'/'+date.slice(5,7)+'/'+date.slice(0,4):'Sin fecha exacta comprobada';}
+function compareSaleDates(a,b){return (saleDate(a.issue)||'9999-99-99').localeCompare(saleDate(b.issue)||'9999-99-99')||compareIssueSeries(a,b);}
+
 function renderIssues(){
 let all=grouped(),gs=all.filter(g=>issueViewMatches(g.issue)),q=norm($('issueSearch').value),f=$('issueFilter').value,earth=$('issueEarth').value,order=$('issueOrder').value;
 $('mainCount').textContent=all.filter(g=>issueCategory(g.issue)==='main').length;$('guestCount').textContent=all.filter(g=>issueCategory(g.issue)==='guest').length;$('allCount').textContent=all.length;$('viewDescription').textContent=issueView==='guest'?'Historietas de otras colecciones o eventos en las que registraste a Spider-Man. No hace falta completar la serie ajena.':issueView==='main'?'Las aventuras de las series arácnidas.':'Todas tus historietas, sin duplicados, incluidas las apariciones.';$('legacyGapsPanel').hidden=issueView==='guest';
@@ -77,7 +212,7 @@ $('issueEarth').innerHTML='<option value="">Todas las Tierras</option>'+earths.m
 let lt=$('issueLegacyFilter').value;let list=gs.filter(g=>(!lt||(lt==='none'?legacyType(g.issue)===null:legacyType(g.issue)===lt))&&(!$('issueEarth').value||g.issue.earth===$('issueEarth').value)&&(!q||matchesIssue(g.issue,q))&&(!f||f==='read'&&state.read[g.key]||f==='unread'&&!state.read[g.key]));
 const bySeries=compareIssueSeries,bySeriesChronological=compareIssueSeriesChronological;
 const byYear=(a,b)=>(Number(a.issue.year)||9999)-(Number(b.issue.year)||9999)||bySeries(a,b);
-list.sort(order==='timeline'?byYear:order==='legacy'?(a,b)=>(legacyType(a.issue)||'z').localeCompare(legacyType(b.issue)||'z')||(issueLegacy(a.issue)??Infinity)-(issueLegacy(b.issue)??Infinity)||bySeries(a,b):order==='series'?bySeries:bySeriesChronological);
+list.sort(order==='saleDate'?compareSaleDates:order==='timeline'?byYear:order==='legacy'?(a,b)=>(legacyType(a.issue)||'z').localeCompare(legacyType(b.issue)||'z')||(issueLegacy(a.issue)??Infinity)-(issueLegacy(b.issue)??Infinity)||bySeries(a,b):order==='series'?bySeries:bySeriesChronological);
 $('issueStats').innerHTML=[[gs.length,'Historietas únicas'],[new Set(gs.map(g=>seriesName(g.issue.series)+'|'+g.issue.seriesYear)).size,'Series'],[earths.length,'Tierras'],[gs.filter(g=>state.read[g.key]).length,'Leídas']].map(([v,t])=>'<div class="stat"><strong>'+v+'</strong><span>'+t+'</span></div>').join('');
 $('issueMatches').textContent=list.length+' de '+gs.length+' historietas · búsqueda automática';let oldOpen=new Set([...document.querySelectorAll('#seriesMap details[open]')].map(d=>d.dataset.group));
 const seriesKey=bulkSeriesKey;
@@ -88,7 +223,14 @@ function strip(items,showGaps){let sorted=[...items].sort(bySeries),prev=null,ht
 function countLabel(items){let n=items.length,r=items.filter(g=>state.read[g.key]).length;return n+' '+(n===1?'historieta':'historietas')+' · '+r+' '+(r===1?'leída':'leídas');}
 function seriesBlock(items,prefix='',nested=false){let i=items[0].issue,key='map:'+prefix+seriesKey(i);return '<details class="'+(nested?'seriesBlock':'panel collectionMap')+'" data-group="'+esc(key)+'"'+(oldOpen.has(key)||q?' open':'')+'><summary>'+esc(seriesHeading(i))+'<small class="mapCounts">'+esc(countLabel(items))+'</small></summary><div class="actions seriesEditActions"><button type="button" class="secondary" data-edit-series="'+esc(seriesKey(i))+'">Editar varios números</button></div><div class="numberStrip">'+strip(items,!prefix&&!q&&!f&&!lt)+'</div></details>';}
 let html='';
-if(order==='timeline'||order==='legacy'){
+if(order==='saleDate'){
+ const dated=list.filter(g=>saleDate(g.issue)).length;
+ html='<p class="muted">'+dated+' de '+list.length+' historietas con fecha exacta de venta comprobada. Las demás aparecen al final; no se usa la fecha de portada como sustituto. Las publicaciones del mismo día se agrupan sin presuponer un orden de llegada.</p>';
+ for(const [date,items] of groups(list,i=>saleDate(i))){
+  const label=saleDateLabel(date),key='sale:'+date;
+  html+='<details class="panel collectionMap" data-group="'+esc(key)+'" open><summary>'+esc(label)+'<small class="mapCounts">'+esc(countLabel(items))+'</small></summary><div class="saleDateList">'+items.map(g=>'<button type="button" class="secondary saleIssue" data-issue="'+esc(g.key)+'"><strong>'+esc(issueLabel(g.issue))+(state.read[g.key]?' ✓':'')+'</strong><small>'+esc((g.issue.earth?'Tierra-'+g.issue.earth+' · ':'')+(g.issue.title||''))+'</small></button>').join('')+'</div></details>';
+ }
+}else if(order==='timeline'||order==='legacy'){
  const heading=i=>order==='timeline'?(i.year||'Año de publicación sin registrar'):(issueLegacy(i)===null?'Sin numeración Legacy':legacyNames[legacyType(i)]+' · LGY #'+(Math.floor((issueLegacy(i)-1)/100)*100+1)+'–'+(Math.floor((issueLegacy(i)-1)/100)*100+100));
  for(const [label,items] of groups(list,heading)){let key='period:'+order+':'+label;html+='<details class="panel collectionMap" data-group="'+esc(key)+'"'+(oldOpen.has(key)||q?' open':'')+'><summary>'+esc(label)+'<small class="mapCounts">'+esc(countLabel(items))+'</small></summary>'+[...groups(items,seriesKey).values()].map(part=>seriesBlock(part,key+':',true)).join('')+'</details>';}
 }else html=[...groups(list,seriesKey).values()].map(items=>seriesBlock(items)).join('');
@@ -216,10 +358,10 @@ function initBulkEditor(){
  };
 }
 let detailKey=null,detailBusy=false;
-function issueDetailMarkup(g){let i=g.issue;let rows=[['Tierra',i.earth?'Tierra-'+i.earth:''],['Legacy',legacyLabel(i)],['Tipo',issueCategory(i)==='guest'?'Aparición':'Serie arácnida'],['Título original',i.title],['Título en este ejemplar',i.translatedTitle],['Año de publicación',i.year],['Saga',i.arc],['Guion',i.writer],['Dibujo',i.artist],['Tintas',i.inker],['Color',i.colorist],['Observaciones',i.notes]];return '<dl class="issueDetailRows">'+rows.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value||'Sin registrar')+'</dd></div>').join('')+'</dl>';}
+function issueDetailMarkup(g){let i=g.issue;let rows=[['Tierra',i.earth?'Tierra-'+i.earth:''],['Legacy',legacyLabel(i)],['Tipo',issueCategory(i)==='guest'?'Aparición':'Serie arácnida'],['Título original',i.title],['Título en este ejemplar',i.translatedTitle],['Año de publicación',i.year],['Salida a la venta en EE. UU.',saleDateLabel(saleDate(i))],['Fuente de la fecha',saleInfo(i)?.source||''],['Saga',i.arc],['Guion',i.writer],['Dibujo',i.artist],['Tintas',i.inker],['Color',i.colorist],['Observaciones',i.notes]];return '<dl class="issueDetailRows">'+rows.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value||'Sin registrar')+'</dd></div>').join('')+'</dl>';}
 function openIssueDetails(key){let g=grouped().find(x=>x.key===key);if(!g)return;detailKey=key;$('issueDetailTitle').textContent=issueLabel(g.issue);$('issueDetailBody').innerHTML=issueDetailMarkup(g);$('issueDetailRead').textContent=state.read[key]?'Marcar pendiente':'Marcar leída';$('issueDetailStatus').textContent=state.read[key]?'✓ Leída':'Pendiente de lectura';$('issueDetailMessage').textContent='';if(!$('issueDetails').open)$('issueDetails').showModal();}
 function initIssueDetails(){$('seriesMap').onclick=e=>{let edit=e.target.closest('[data-edit-series]');if(edit){openBulkEditor(edit.dataset.editSeries);return;}let b=e.target.closest('[data-issue]');if(b)openIssueDetails(b.dataset.issue);};$('issueDetailClose').onclick=$('issueDetailDone').onclick=()=>{if(!detailBusy)$('issueDetails').close();};$('issueDetails').addEventListener('cancel',e=>{if(detailBusy)e.preventDefault();});$('issueDetailEdit').onclick=()=>{if(detailBusy)return;let g=grouped().find(x=>x.key===detailKey);if(g){$('issueDetails').close();openIssueEditor(g);}};async function change(remove){if(detailBusy||!detailKey)return;let key=detailKey;if(!grouped().some(g=>g.key===key))return;if(remove&&!confirm('¿Quitar esta historieta de tu colección?'))return;detailBusy=true;for(let id of ['issueDetailRead','issueDetailEdit','issueDetailRemove'])$(id).disabled=true;try{let read={...state.read};if(remove){delete read[key];await save({...state,manualIssues:(state.manualIssues??[]).filter(i=>issueKey(i)!==key),read});$('issueDetails').close();toast('Historieta eliminada.');}else{read[key]=!read[key];await save({...state,read});openIssueDetails(key);}}catch(e){$('issueDetailMessage').textContent=e.message;}finally{detailBusy=false;for(let id of ['issueDetailRead','issueDetailEdit','issueDetailRemove'])$(id).disabled=false;}}$('issueDetailRead').onclick=()=>change(false);$('issueDetailRemove').onclick=()=>change(true);}
-function openIssueEditor(g){editingIssue=g.key;$('issueEditFields').innerHTML=issueFields.map(([f,l])=>f==='category'?'<label>'+esc(l)+'<select name="category"><option value="">Automático según la serie</option><option value="main" '+(g.issue.category==='main'?'selected':'')+'>Serie arácnida</option><option value="guest" '+(g.issue.category==='guest'?'selected':'')+'>Aparición en otra serie o evento</option></select></label>':'<label>'+esc(l)+'<input name="'+f+'" value="'+esc(g.issue[f]??'')+'" '+(['series','seriesYear','number'].includes(f)?'required':'')+' '+(f==='earth'?'list="knownEarths"':f==='series'?'list="knownSeries"':'')+'></label>').join('');$('issueEditStatus').textContent='';$('issueEditor').showModal();}
+function openIssueEditor(g){editingIssue=g.key;$('issueEditFields').innerHTML=issueFields.map(([f,l])=>f==='category'?'<label>'+esc(l)+'<select name="category"><option value="">Automático según la serie</option><option value="main" '+(g.issue.category==='main'?'selected':'')+'>Serie arácnida</option><option value="guest" '+(g.issue.category==='guest'?'selected':'')+'>Aparición en otra serie o evento</option></select></label>':'<label>'+esc(l)+'<input name="'+f+'" value="'+esc(f==='onSaleDate'?saleDate(g.issue):f==='onSaleSource'?(saleInfo(g.issue)?.source||''):(g.issue[f]??''))+'" '+(['series','seriesYear','number'].includes(f)?'required':'')+' '+(f==='earth'?'list="knownEarths"':f==='series'?'list="knownSeries"':'')+'></label>').join('');$('issueEditStatus').textContent='';$('issueEditor').showModal();}
 function initIssueEditor(){let form=$('issueEditForm');$('issueEditClose').onclick=$('issueEditCancel').onclick=()=>$('issueEditor').close();form.onsubmit=async e=>{e.preventDefault();let btn=form.querySelector('[type=submit]');btn.disabled=true;try{let i=cleanIssue(Object.fromEntries(issueFields.map(([f])=>[f,form.elements[f].value]))),k=issueKey(i);if(k!==editingIssue&&grouped().some(g=>g.key===k))throw Error('Esa historieta ya está registrada.');let read={...state.read};if(k!==editingIssue){if(read[editingIssue]===true)read[k]=true;delete read[editingIssue];}await save({...state,manualIssues:mergeManual((state.manualIssues??[]).filter(x=>issueKey(x)!==editingIssue),[i]),read});$('issueEditor').close();if(!issueViewMatches(i))selectIssueView(issueCategory(i));toast('Historieta actualizada.');}catch(err){$('issueEditStatus').textContent=err.message;}finally{btn.disabled=false;}};}
 function decodeImport(data){if(!data||typeof data!=='object')throw Error('Respaldo inválido.');if(data.schemaVersion!==undefined&&data.schemaVersion!==1)throw Error('Versión de esquema incompatible.');let source=Array.isArray(data)?(data.every(x=>x&&x.series)?{manualIssues:data}:{books:data}):data.series?{manualIssues:[data]}:data.title&&!data.books&&!data.films?{books:[data]}:data;if(!['books','manualIssues','games','films','issues'].some(k=>Array.isArray(source[k])))throw Error('No se encontraron historietas, videojuegos ni películas.');let books=(source.books??[]).map(cleanBook),manual=(source.manualIssues??source.issues??[]).map(cleanIssue),games=(source.games??[]).map(cleanGame),films=(source.films??[]).map(cleanFilm),read={};if(source.read&&typeof source.read==='object')for(const [k,v] of Object.entries(source.read))if(v===true||v===false)read[k]=v;return migrateCatalog({...source,books,manualIssues:manual,games,films:mergeFilms([],films),read});}
 function mergeArchive(base,incoming){let books=[...base];for(const b of incoming)if(!books.some(a=>a.id===b.id||bookKey(a)===bookKey(b)))books.push(b);return books;}
@@ -235,7 +377,7 @@ $('reverseFind').onclick=()=>{let i=reverse();if(!i)return;document.querySelecto
 async function init(){initPaste();initQuick();initSearch();initGames();initFilms();initIssueEditor();for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{for(const c of document.querySelectorAll('nav button'))c.classList.toggle('active',c===b);for(const s of document.querySelectorAll('.page'))s.hidden=s.id!==b.dataset.page;};initIssueDetails();initBulkEditor();for(const id of ['issueSearch','issueFilter','issueEarth','issueOrder','issueLegacyFilter'])$(id).addEventListener('input',renderIssues);function setLegacyType(){let t=$('legacyType').value,rs=legacyRanges(t);$('legacySeries').innerHTML=rs.map((r,i)=>`<option value="${i}">${esc(rangeDisplay(r))} (#${r[1]}–${r[2]})</option>`).join('');$('legacySeries').value='0';$('legacyNumber').value=rs[0][1];$('legacyTable').innerHTML='<table><thead><tr><th>Serie</th><th>Original</th><th>Legacy</th></tr></thead><tbody>'+rs.map(r=>`<tr><td>${esc(rangeDisplay(r))}</td><td>${r[1]}–${r[2]}</td><td>${r[1]+r[3]}–${r[2]+r[3]}</td></tr>`).join('')+'</tbody></table>';convert();reverse();}$('legacyType').onchange=setLegacyType;$('legacySeries').onchange=()=>{$('legacyNumber').value=legacyRanges($('legacyType').value)[Number($('legacySeries').value)][1];convert();};$('legacyNumber').oninput=convert;$('reverse').oninput=reverse;setLegacyType();$('template').textContent=JSON.stringify(template,null,2);$('copyTemplate').onclick=()=>copy(JSON.stringify(template,null,2));$('export').onclick=()=>{let blob=new Blob([JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`aracnoteca-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};$('importFile').onchange=async()=>{let f=$('importFile').files[0];if(f)try{$('importText').value=await f.text();}catch(e){$('importStatus').textContent=e.message;}};$('merge').onclick=()=>importData(false);$('replace').onclick=()=>importData(true);$('persist').onclick=async()=>{try{let ok=await navigator.storage?.persist?.();$('storageStatus').textContent=ok?'Almacenamiento persistente concedido. Conservá respaldos igualmente.':'El navegador no concedió persistencia. Conservá respaldos externos.';}catch(e){$('storageStatus').textContent=e.message;}};try{db=await openDB();let data=await load();if(data){state=migrateCatalog(data);if(data.catalogMode!=='issues')await save(state);}render();}catch(e){render();toast('No se pudo abrir IndexedDB. No se guardarán cambios.');}$('offlineStatus').textContent=navigator.onLine?'Modo local · en línea':'Sin conexión';for(let ev of ['online','offline'])window.addEventListener(ev,()=>$('offlineStatus').textContent=navigator.onLine?'Modo local · en línea':'Sin conexión');if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Service worker:',e));}
 
 const plainBookLabels={'titulo':'title','editorial':'publisher','pais':'country','ano de edicion':'year','numero de edicion':'editionNumber','isbn':'isbn','paginas':'pages','traduccion':'translator','formato':'format','observaciones':'notes'};
-const plainIssueLabels={'serie':'series','ano de inicio':'seriesYear','numero':'number','tierra':'earth','titulo original':'title','titulo traducido':'translatedTitle','ano de publicacion':'year','legacy':'legacy','saga':'arc','guion':'writer','dibujo':'artist','tintas':'inker','color':'colorist','observaciones':'notes','tipo':'category','tipo de historieta':'category','categoria':'category'};
+const plainIssueLabels={'serie':'series','ano de inicio':'seriesYear','numero':'number','tierra':'earth','titulo original':'title','titulo traducido':'translatedTitle','ano de publicacion':'year','fecha de salida a la venta':'onSaleDate','fuente de la fecha':'onSaleSource','legacy':'legacy','saga':'arc','guion':'writer','dibujo':'artist','tintas':'inker','color':'colorist','observaciones':'notes','tipo':'category','tipo de historieta':'category','categoria':'category'};
 const plainModel=`HISTORIETA
 Serie: Amazing Spider-Man
 Año de inicio: 2015
