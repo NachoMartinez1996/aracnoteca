@@ -39,3 +39,9 @@ El archivo fichas.json comienza vacío. Puede contener fichas bibliográficas co
 - Mapa de números por serie y Tierra, huecos visibles y orden por serie, año de publicación o Legacy. No se infieren fechas de publicación a partir del año de inicio.
 - Los registros directos se incluyen en el respaldo JSON. El esquema de IndexedDB y la clave de almacenamiento se conservan.
 - Paleta roja y azul, modo claro y oscuro.
+
+## Versión 1.3
+- Secciones de historietas plegables por serie/Tierra, año o bloques Legacy de 100; mapa plegable, búsqueda automática y botones explícitos.
+- Identificación y registro directo por Legacy offline hasta #1004; equivalencia editorial, no catálogo exhaustivo de contenidos. Renew Your Vows 2015 corresponde a Tierra-18119.
+- Anuales como serie independiente (Amazing Spider-Man Annual, 1964), sin Legacy de la serie regular. Atajos para Marvel Adventures (20051) y Ultimate Spider-Man (2000, 1610); Tierra libre.
+- Fuentes para la tabla: ComicBinding, How to Love Comics y catálogo PRH Marvel (#1004, 25/11/2026). No se altera IndexedDB.

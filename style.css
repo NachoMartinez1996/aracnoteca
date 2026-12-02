@@ -36,3 +36,6 @@ button:disabled{opacity:.55;cursor:not-allowed}
 @media(prefers-color-scheme:dark){:root{--bg:#071a38;--surface:#102b52;--ink:#f2f6ff;--muted:#b5c9e9;--line:#345789;--red:#ff9ba5;--blue:#1d5cb4;--blueInk:#a9d0ff;--soft:#193c6a;--action:#c51c30;--shadow:none}}
 
 .numberStrip button.ownedNumber:not(.secondary):not(.danger){background:var(--blue);color:var(--onBlue)}
+
+/* 1.3: búsqueda explícita y catálogo plegable */
+.searchBox{display:flex;flex:2 1 100%;gap:6px;align-items:stretch;min-width:0}.searchBox input{flex:1;min-width:0}.searchBox button{display:flex;align-items:center;justify-content:center;gap:5px;padding:8px 10px}.actions button svg{vertical-align:middle}.issueGroup{padding:0;margin:12px 0;overflow:hidden}.issueGroup>summary{padding:13px 15px;color:var(--blueInk);overflow-wrap:anywhere}.issueGroup>summary small{display:block;margin:3px 0 0 17px;font-size:.77rem;color:var(--muted);font-weight:500}.groupCards{padding:0 10px 5px}.collectionMap .seriesBlock summary{color:var(--blueInk)}.collectionMap .seriesBlock small{font-weight:500;color:var(--muted)}#seriesMap{margin-top:12px}#reverseResult{font-size:1.2rem}#reverseInfo{margin-bottom:8px}@media(max-width:520px){.searchBox button span{display:none}.searchBox button{min-width:44px}.groupCards{padding:0 6px 4px}}
