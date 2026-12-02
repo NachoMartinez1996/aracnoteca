@@ -55,3 +55,7 @@ El archivo fichas.json comienza vacío. Puede contener fichas bibliográficas co
 - Historietas tiene tres vistas: Series arácnidas, Apariciones en otras series/eventos y Todas. Un único registro y estado de lectura por número. La categoría se infiere del título de serie, no certifica presencia de Spider-Man, y es corregible desde Editar.
 - Atajos de registro para Daredevil, Avengers y Civil War; se admiten otras series y años manualmente. Las apariciones no muestran huecos de la serie ajena.
 - Las fichas de texto admiten encabezado APARICIÓN o campo `Tipo: Aparición` / `Tipo: Serie arácnida`. Los respaldos incluyen la categoría explícita si existe; los antiguos se clasifican al mostrar, sin cambiar su identidad. No se precargan números ni se alteran los registros de propiedad.
+
+## Versión 1.6
+- Selector de contador Legacy independiente: Amazing Spider-Man y Ultimate Spider-Man (2000). Ultimate incorpora el recuento editorial de 2017 hasta LGY #168 (no el tramo posterior ni la serie de 2024). Referencia: https://www.howtolovecomics.com/2023/09/13/marvel-legacy-numbering/ .
+- Búsqueda `LGY ultimate #1` / `LGY asm #1`, filtro por contador y huecos separados. Las identidades y el esquema IndexedDB existentes se conservan; las equivalencias Ultimate se calculan al mostrar los registros. El #½ puede registrarse por número original, sin Legacy.
