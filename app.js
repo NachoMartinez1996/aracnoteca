@@ -185,6 +185,20 @@ const saleDateGroups=[
   1,
   "1964-06-11 1965-06-01 1966-08-02 1967-08-01",
   "https://www.comics.org/series/1635/details/timeline/"
+ ],
+ [
+  "Ultimate Marvel Team-Up",
+  2001,
+  1,
+  "2001-02-28",
+  "https://www.comics.org/issue/73877/"
+ ],
+ [
+  "Ultimate Marvel Team-Up",
+  2001,
+  7,
+  "2001-09-19",
+  "https://comicvine.gamespot.com/ultimate-marvel-team-up-7-spider-man-the-punisher-/4000-55330/"
  ]
 ];
 function validSaleDate(v){
