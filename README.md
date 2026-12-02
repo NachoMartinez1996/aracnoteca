@@ -74,3 +74,6 @@ El archivo fichas.json comienza vacío. Puede contener fichas bibliográficas co
 - Un único botón Desplegar todo / Plegar todo, sincronizado con los desplegables individuales y los filtros.
 - Identificación Legacy separa el año de inicio del volumen y la fecha de portada. ASM #529–534: abril–septiembre de 2006 (Grand Comics Database, serie 1999: https://www.comics.org/series/11288/details/timeline/). El tramo #500–700 corresponde al volumen iniciado en 1999, con numeración histórica recuperada; no se modifican claves ni registros existentes.
 - Explicación de contadores independientes: Civil War se registra por su número original, no por el Legacy de Amazing o Ultimate.
+
+## Versión 1.11
+- Volúmenes 1–7 de Amazing Spider-Man explícitos en el registro rápido, mapa, fichas, conversor y tabla Legacy. Conserva los años y claves originales de las historietas; el volumen es una etiqueta derivada, no un campo nuevo de IndexedDB. Los números recuperados se asocian a la etapa editorial previa por convención bibliográfica. Se mantiene el recuento Marvel Legacy (Superior #1–33 y Renew Your Vows #1–5 incluidos), con el límite comprobado #1004. No se añaden registros a la colección local.
