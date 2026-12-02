@@ -318,10 +318,11 @@ function initFilms(){
 }
 
 let editingIssue=null;
-// Bulk edit changes metadata only, never identity, ownership or reading state.
+// Bulk edit may change metadata and reading state, never identity or ownership.
 const bulkFields=[['writer','Guion'],['artist','Dibujo'],['inker','Tintas'],['colorist','Color'],['year','Año de publicación'],['arc','Saga'],['notes','Observaciones']];
 const bulkSeriesKey=i=>seriesName(i.series)+'|'+i.seriesYear+'|'+(i.earth??'');
-function planBulkEdit(records,key,raw,all,patch,overwrite=false){
+function planBulkEdit(records,key,raw,all,patch,overwrite=false,read={},readingAction='keep'){
+ if(!['keep','read','unread'].includes(readingAction))throw Error('Estado de lectura inválido.');
  const wanted=all?null:new Set(expandNumbers(raw).map(norm));
  const series=records.filter(i=>bulkSeriesKey(i)===key);
  const matched=series.filter(i=>!wanted||wanted.has(norm(i.number).replace(/^0+(?=\d)/,'')));
@@ -329,7 +330,8 @@ function planBulkEdit(records,key,raw,all,patch,overwrite=false){
  const missing=wanted?[...wanted].filter(n=>!found.has(n)):[];
  const values=Object.fromEntries(bulkFields.map(([f])=>[f,asText(patch[f])]).filter(([,v])=>v));
  if(values.year&&!/^\d{4}$/.test(values.year))throw Error('El año de publicación debe tener cuatro cifras.');
- let changed=0,protectedFields=0,overwritten=0;
+ let changed=0,protectedFields=0,overwritten=0,readingChanged=0;
+ const nextRead={...read};
  const targets=new Set(matched.map(issueKey));
  const next=records.map(i=>{
    if(bulkSeriesKey(i)!==key||!targets.has(issueKey(i)))return i;
@@ -339,9 +341,11 @@ function planBulkEdit(records,key,raw,all,patch,overwrite=false){
      if(old&&!overwrite){protectedFields++;continue;}
      if(old)overwritten++;copy[f]=v;dirty=true;
    }
-   if(dirty)changed++;return dirty?copy:i;
+   const k=issueKey(i),changeRead=readingAction!=='keep'&&Boolean(read[k])!==(readingAction==='read');
+   if(changeRead){nextRead[k]=readingAction==='read';readingChanged++;}
+   if(dirty||changeRead)changed++;return dirty?copy:i;
  });
- return {next,matched,missing,changed,protectedFields,overwritten,fieldCount:Object.keys(values).length};
+ return {next,nextRead,matched,missing,changed,readingChanged,readingAction,protectedFields,overwritten,fieldCount:Object.keys(values).length};
 }
 let bulkKey=null,bulkBusy=false;
 function openBulkEditor(key){
@@ -353,10 +357,10 @@ function openBulkEditor(key){
  $('bulkFields').innerHTML=bulkFields.map(([name,label])=>'<label>'+esc(label)+(name==='notes'?'<textarea name="'+name+'" rows="2"></textarea>':'<input name="'+name+'" '+(name==='year'?'inputmode="numeric" maxlength="4"':'')+'>')+'</label>').join('');
  $('bulkStatus').textContent='';updateBulkPreview();$('bulkEditor').showModal();
 }
-function getBulkPlan(){let f=$('bulkForm').elements;return planBulkEdit(state.manualIssues??[],bulkKey,f.numbers.value,f.allNumbers.checked,Object.fromEntries(bulkFields.map(([name])=>[name,f[name].value])),f.overwrite.checked);}
+function getBulkPlan(){let f=$('bulkForm').elements;return planBulkEdit(state.manualIssues??[],bulkKey,f.numbers.value,f.allNumbers.checked,Object.fromEntries(bulkFields.map(([name])=>[name,f[name].value])),f.overwrite.checked,state.read??{},f.readingAction.value);}
 function updateBulkPreview(){
  const f=$('bulkForm').elements;f.numbers.disabled=f.allNumbers.checked;$('bulkSave').disabled=true;
- try{let p=getBulkPlan();$('bulkPreview').textContent=p.matched.length+' historietas seleccionadas · '+p.changed+' con cambios'+(p.protectedFields?' · '+p.protectedFields+' campos existentes protegidos':'')+(p.overwritten?' · '+p.overwritten+' campos se reemplazarán':'')+(p.missing.length?' · No registrados (se omiten): '+p.missing.map(n=>'#'+n).join(', '):'')+(!p.fieldCount?' · Completá al menos un campo.':'');$('bulkSave').disabled=bulkBusy||!p.changed;return p;}catch(e){$('bulkPreview').textContent=e.message;return null;}
+ try{let p=getBulkPlan();$('bulkPreview').textContent=p.matched.length+' historietas seleccionadas · '+p.changed+' con cambios'+(p.readingAction!=='keep'?' · '+p.readingChanged+' pasarán a '+(p.readingAction==='read'?'leídas':'pendientes'):'')+(p.protectedFields?' · '+p.protectedFields+' campos existentes protegidos':'')+(p.overwritten?' · '+p.overwritten+' campos se reemplazarán':'')+(p.missing.length?' · No registrados (se omiten): '+p.missing.map(n=>'#'+n).join(', '):'')+(!p.fieldCount&&p.readingAction==='keep'?' · Completá un campo o elegí un estado de lectura.':'');$('bulkSave').disabled=bulkBusy||!p.changed;return p;}catch(e){$('bulkPreview').textContent=e.message;return null;}
 }
 function initBulkEditor(){
  const f=$('bulkForm');f.addEventListener('input',()=>{if(!bulkBusy){$('bulkStatus').textContent='';updateBulkPreview();}});
@@ -365,16 +369,21 @@ function initBulkEditor(){
  $('bulkClose').onclick=$('bulkCancel').onclick=close;$('bulkEditor').addEventListener('cancel',e=>{if(bulkBusy)e.preventDefault();});
  f.onsubmit=async e=>{e.preventDefault();if(bulkBusy)return;let p=updateBulkPreview();if(!p||!p.changed)return;
  if(p.overwritten&&!confirm('¿Reemplazar '+p.overwritten+' campos existentes en la selección?'))return;
+ if(p.readingChanged&&!confirm('¿Marcar '+p.readingChanged+' historietas como '+(p.readingAction==='read'?'leídas':'pendientes')+'?'))return;
  bulkBusy=true;$('bulkSave').disabled=true;
- try{await save({...state,manualIssues:p.next});$('bulkEditor').close();toast(p.changed+' historietas actualizadas.');}
+ try{await save({...state,manualIssues:p.next,read:p.nextRead});$('bulkEditor').close();toast(p.changed+' historietas actualizadas.');}
  catch(err){$('bulkStatus').textContent=err.message;}
  finally{bulkBusy=false;updateBulkPreview();}
  };
 }
-let detailKey=null,detailBusy=false;
+let detailKey=null,detailBusy=false,detailSequence=[];
+// Capture the visible map order when opening a card; keep it stable while marking reading status.
+function detailNeighbors(sequence,key){const n=sequence.indexOf(key);return {previous:n>0?sequence[n-1]:null,next:n>=0&&n+1<sequence.length?sequence[n+1]:null,position:n+1,total:sequence.length};}
+function syncDetailNav(){const n=detailNeighbors(detailSequence,detailKey);$('issueDetailPrev').disabled=detailBusy||!n.previous;$('issueDetailNext').disabled=detailBusy||!n.next;$('issueDetailPosition').textContent=n.position?n.position+' de '+n.total:'';}
+function stepDetail(direction){if(detailBusy)return;const n=detailNeighbors(detailSequence,detailKey),key=direction<0?n.previous:n.next;if(key)openIssueDetails(key);}
 function issueDetailMarkup(g){let i=g.issue;let rows=[['Tierra',i.earth?'Tierra-'+i.earth:''],['Legacy',legacyLabel(i)],['Tipo',issueCategory(i)==='guest'?'Aparición':'Serie arácnida'],['Título original',i.title],['Título en este ejemplar',i.translatedTitle],['Año de publicación',i.year],['Salida a la venta en EE. UU.',saleDateLabel(saleDate(i))],['Fuente de la fecha',saleInfo(i)?.source||''],['Saga',i.arc],['Guion',i.writer],['Dibujo',i.artist],['Tintas',i.inker],['Color',i.colorist],['Observaciones',i.notes]];return '<dl class="issueDetailRows">'+rows.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value||'Sin registrar')+'</dd></div>').join('')+'</dl>';}
-function openIssueDetails(key){let g=grouped().find(x=>x.key===key);if(!g)return;detailKey=key;$('issueDetailTitle').textContent=issueLabel(g.issue);$('issueDetailBody').innerHTML=issueDetailMarkup(g);$('issueDetailRead').textContent=state.read[key]?'Marcar pendiente':'Marcar leída';$('issueDetailStatus').textContent=state.read[key]?'✓ Leída':'Pendiente de lectura';$('issueDetailMessage').textContent='';if(!$('issueDetails').open)$('issueDetails').showModal();}
-function initIssueDetails(){$('seriesMap').onclick=e=>{let edit=e.target.closest('[data-edit-series]');if(edit){openBulkEditor(edit.dataset.editSeries);return;}let b=e.target.closest('[data-issue]');if(b)openIssueDetails(b.dataset.issue);};$('issueDetailClose').onclick=$('issueDetailDone').onclick=()=>{if(!detailBusy)$('issueDetails').close();};$('issueDetails').addEventListener('cancel',e=>{if(detailBusy)e.preventDefault();});$('issueDetailEdit').onclick=()=>{if(detailBusy)return;let g=grouped().find(x=>x.key===detailKey);if(g){$('issueDetails').close();openIssueEditor(g);}};async function change(remove){if(detailBusy||!detailKey)return;let key=detailKey;if(!grouped().some(g=>g.key===key))return;if(remove&&!confirm('¿Quitar esta historieta de tu colección?'))return;detailBusy=true;for(let id of ['issueDetailRead','issueDetailEdit','issueDetailRemove'])$(id).disabled=true;try{let read={...state.read};if(remove){delete read[key];await save({...state,manualIssues:(state.manualIssues??[]).filter(i=>issueKey(i)!==key),read});$('issueDetails').close();toast('Historieta eliminada.');}else{read[key]=!read[key];await save({...state,read});openIssueDetails(key);}}catch(e){$('issueDetailMessage').textContent=e.message;}finally{detailBusy=false;for(let id of ['issueDetailRead','issueDetailEdit','issueDetailRemove'])$(id).disabled=false;}}$('issueDetailRead').onclick=()=>change(false);$('issueDetailRemove').onclick=()=>change(true);}
+function openIssueDetails(key){let g=grouped().find(x=>x.key===key);if(!g)return;if(!$('issueDetails').open){detailSequence=[...new Set([...$('seriesMap').querySelectorAll('[data-issue]')].map(b=>b.dataset.issue))];if(!detailSequence.includes(key))detailSequence=[key];}detailKey=key;$('issueDetailTitle').textContent=issueLabel(g.issue);$('issueDetailBody').innerHTML=issueDetailMarkup(g);$('issueDetailRead').textContent=state.read[key]?'Marcar pendiente':'Marcar leída';$('issueDetailStatus').textContent=state.read[key]?'✓ Leída':'Pendiente de lectura';$('issueDetailMessage').textContent='';syncDetailNav();if(!$('issueDetails').open)$('issueDetails').showModal();}
+function initIssueDetails(){$('issueDetailPrev').onclick=()=>stepDetail(-1);$('issueDetailNext').onclick=()=>stepDetail(1);$('issueDetails').addEventListener('close',()=>{detailSequence=[];});$('seriesMap').onclick=e=>{let edit=e.target.closest('[data-edit-series]');if(edit){openBulkEditor(edit.dataset.editSeries);return;}let b=e.target.closest('[data-issue]');if(b)openIssueDetails(b.dataset.issue);};$('issueDetailClose').onclick=$('issueDetailDone').onclick=()=>{if(!detailBusy)$('issueDetails').close();};$('issueDetails').addEventListener('cancel',e=>{if(detailBusy)e.preventDefault();});$('issueDetailEdit').onclick=()=>{if(detailBusy)return;let g=grouped().find(x=>x.key===detailKey);if(g){$('issueDetails').close();openIssueEditor(g);}};async function change(remove){if(detailBusy||!detailKey)return;let key=detailKey;if(!grouped().some(g=>g.key===key))return;if(remove&&!confirm('¿Quitar esta historieta de tu colección?'))return;detailBusy=true;syncDetailNav();for(let id of ['issueDetailRead','issueDetailEdit','issueDetailRemove'])$(id).disabled=true;try{let read={...state.read};if(remove){delete read[key];await save({...state,manualIssues:(state.manualIssues??[]).filter(i=>issueKey(i)!==key),read});$('issueDetails').close();toast('Historieta eliminada.');}else{read[key]=!read[key];await save({...state,read});openIssueDetails(key);}}catch(e){$('issueDetailMessage').textContent=e.message;}finally{detailBusy=false;for(let id of ['issueDetailRead','issueDetailEdit','issueDetailRemove'])$(id).disabled=false;syncDetailNav();}}$('issueDetailRead').onclick=()=>change(false);$('issueDetailRemove').onclick=()=>change(true);}
 function openIssueEditor(g){editingIssue=g.key;$('issueEditFields').innerHTML=issueFields.map(([f,l])=>f==='category'?'<label>'+esc(l)+'<select name="category"><option value="">Automático según la serie</option><option value="main" '+(g.issue.category==='main'?'selected':'')+'>Serie arácnida</option><option value="guest" '+(g.issue.category==='guest'?'selected':'')+'>Aparición en otra serie o evento</option></select></label>':'<label>'+esc(l)+'<input name="'+f+'" value="'+esc(f==='onSaleDate'?saleDate(g.issue):f==='onSaleSource'?(saleInfo(g.issue)?.source||''):(g.issue[f]??''))+'" '+(['series','seriesYear','number'].includes(f)?'required':'')+' '+(f==='earth'?'list="knownEarths"':f==='series'?'list="knownSeries"':'')+'></label>').join('');$('issueEditStatus').textContent='';$('issueEditor').showModal();}
 function initIssueEditor(){let form=$('issueEditForm');$('issueEditClose').onclick=$('issueEditCancel').onclick=()=>$('issueEditor').close();form.onsubmit=async e=>{e.preventDefault();let btn=form.querySelector('[type=submit]');btn.disabled=true;try{let i=cleanIssue(Object.fromEntries(issueFields.map(([f])=>[f,form.elements[f].value]))),k=issueKey(i);if(k!==editingIssue&&grouped().some(g=>g.key===k))throw Error('Esa historieta ya está registrada.');let read={...state.read};if(k!==editingIssue){if(read[editingIssue]===true)read[k]=true;delete read[editingIssue];}await save({...state,manualIssues:mergeManual((state.manualIssues??[]).filter(x=>issueKey(x)!==editingIssue),[i]),read});$('issueEditor').close();if(!issueViewMatches(i))selectIssueView(issueCategory(i));toast('Historieta actualizada.');}catch(err){$('issueEditStatus').textContent=err.message;}finally{btn.disabled=false;}};}
 function decodeImport(data){if(!data||typeof data!=='object')throw Error('Respaldo inválido.');if(data.schemaVersion!==undefined&&data.schemaVersion!==1)throw Error('Versión de esquema incompatible.');let source=Array.isArray(data)?(data.every(x=>x&&x.series)?{manualIssues:data}:{books:data}):data.series?{manualIssues:[data]}:data.title&&!data.books&&!data.films?{books:[data]}:data;if(!['books','manualIssues','games','films','issues'].some(k=>Array.isArray(source[k])))throw Error('No se encontraron historietas, videojuegos ni películas.');let books=(source.books??[]).map(cleanBook),manual=(source.manualIssues??source.issues??[]).map(cleanIssue),games=(source.games??[]).map(cleanGame),films=(source.films??[]).map(cleanFilm),read={};if(source.read&&typeof source.read==='object')for(const [k,v] of Object.entries(source.read))if(v===true||v===false)read[k]=v;return migrateCatalog({...source,books,manualIssues:manual,games,films:mergeFilms([],films),read});}

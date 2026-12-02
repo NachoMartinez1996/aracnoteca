@@ -70,3 +70,6 @@ nav{overflow-x:auto;justify-content:flex-start}nav button{flex:1 0 auto;min-widt
 
 /* 1.14: day-by-day original US on-sale timeline */
 .saleDateList{display:grid;gap:7px;margin-top:10px}.saleIssue{text-align:left;width:100%;white-space:normal;overflow-wrap:anywhere}.saleIssue strong,.saleIssue small{display:block}.saleIssue small{font-weight:400;margin-top:4px;color:var(--muted)}
+
+/* 1.15: reading navigation */
+.issueDetailNavigation{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin:10px 0}.issueDetailNavigation button{min-height:44px;padding:8px 6px;white-space:normal}.issueDetailNavigation span{text-align:center;font-size:.82rem;font-variant-numeric:tabular-nums}
