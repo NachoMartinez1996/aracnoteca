@@ -45,3 +45,8 @@ El archivo fichas.json comienza vacío. Puede contener fichas bibliográficas co
 - Identificación y registro directo por Legacy offline hasta #1004; equivalencia editorial, no catálogo exhaustivo de contenidos. Renew Your Vows 2015 corresponde a Tierra-18119.
 - Anuales como serie independiente (Amazing Spider-Man Annual, 1964), sin Legacy de la serie regular. Atajos para Marvel Adventures (20051) y Ultimate Spider-Man (2000, 1610); Tierra libre.
 - Fuentes para la tabla: ComicBinding, How to Love Comics y catálogo PRH Marvel (#1004, 25/11/2026). No se altera IndexedDB.
+
+## Versión 1.4
+- Historietas es la pantalla inicial y el único catálogo de cómics. Se elimina la gestión visible de ejemplares. Los datos previos se consolidan por identidad de historieta; se conserva el archivo de ediciones antiguas en los respaldos, pero no se vuelve a usar para reconstruir la colección una vez migrada.
+- Las fichas en texto aceptan bloques HISTORIETA sin EJEMPLAR; las fichas y respaldos antiguos siguen siendo compatibles. Se pueden editar o quitar historietas directamente.
+- Videojuegos: título, plataforma, año, Tierra, progreso y notas; no se presupone que el usuario posea ningún título. Incluidos en respaldo local.
