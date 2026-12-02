@@ -77,3 +77,6 @@ El archivo fichas.json comienza vacío. Puede contener fichas bibliográficas co
 
 ## Versión 1.11
 - Volúmenes 1–7 de Amazing Spider-Man explícitos en el registro rápido, mapa, fichas, conversor y tabla Legacy. Conserva los años y claves originales de las historietas; el volumen es una etiqueta derivada, no un campo nuevo de IndexedDB. Los números recuperados se asocian a la etapa editorial previa por convención bibliográfica. Se mantiene el recuento Marvel Legacy (Superior #1–33 y Renew Your Vows #1–5 incluidos), con el límite comprobado #1004. No se añaden registros a la colección local.
+
+## Versión 1.12
+- Edición por serie desde el mapa: todos los números registrados o rangos discontinuos (1-20, 30-54). Solo afecta serie, etapa y Tierra seleccionadas, independientemente de los filtros activos. Permite completar guion, dibujo, tintas, color, año, saga y observaciones; por defecto protege los campos ya completados. Reemplazo opcional con confirmación y vista previa de números faltantes y cambios. No agrega números, no modifica identidad ni lectura; guarda en una transacción local. No incluye asignaciones automáticas de créditos.

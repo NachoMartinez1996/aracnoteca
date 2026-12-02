@@ -60,3 +60,6 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
 /* 1.10: el resultado separa explícitamente la fecha de portada y el año de inicio. */
 #reverseInfo{white-space:pre-line;line-height:1.7}#toggleIssues{min-height:44px}
+
+/* Batch metadata editor */
+.seriesEditActions{margin:8px 0}.seriesEditActions button{min-height:40px}#bulkEditor .bulkCheck{display:flex;align-items:center;gap:10px;margin:14px 0}#bulkEditor .bulkCheck input{width:20px;height:20px;flex:none}#bulkAvailable{overflow-wrap:anywhere}#bulkPreview{padding:10px;border:1px solid var(--line);border-radius:8px}#bulkTitle{overflow-wrap:anywhere}#bulkEditor .formGrid label{min-width:0}
