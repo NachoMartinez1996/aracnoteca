@@ -63,3 +63,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
 /* Batch metadata editor */
 .seriesEditActions{margin:8px 0}.seriesEditActions button{min-height:40px}#bulkEditor .bulkCheck{display:flex;align-items:center;gap:10px;margin:14px 0}#bulkEditor .bulkCheck input{width:20px;height:20px;flex:none}#bulkAvailable{overflow-wrap:anywhere}#bulkPreview{padding:10px;border:1px solid var(--line);border-radius:8px}#bulkTitle{overflow-wrap:anywhere}#bulkEditor .formGrid label{min-width:0}
+
+/* 1.13: film catalogue; keep every navigation item reachable on narrow screens. */
+nav{overflow-x:auto;justify-content:flex-start}nav button{flex:1 0 auto;min-width:max-content;padding-inline:9px}#filmStats{grid-template-columns:repeat(3,minmax(0,1fr))}#filmList .issueCard{margin-bottom:10px}#filmList .issueCard>div:first-child{min-width:0;overflow-wrap:anywhere}#filmEditorTitle{overflow-wrap:anywhere}#filmForm .formGrid label{min-width:0}#filmSearch{flex:1 1 100%;min-width:0}
+@media(max-width:520px){nav button{font-size:.79rem;padding-inline:6px}#filmStats .stat{padding:8px}#filmStats .stat span{font-size:.69rem}}

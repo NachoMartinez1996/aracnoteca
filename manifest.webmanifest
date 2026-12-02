@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Aracnoteca",
   "short_name": "Aracnoteca",
-  "description": "Tu catálogo personal de historietas de Spider-Man",
+  "description": "Tu catálogo personal de historietas, videojuegos y películas de Spider-Man",
   "lang": "es-AR",
   "start_url": "./",
   "scope": "./",

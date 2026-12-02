@@ -80,3 +80,11 @@ El archivo fichas.json comienza vacío. Puede contener fichas bibliográficas co
 
 ## Versión 1.12
 - Edición por serie desde el mapa: todos los números registrados o rangos discontinuos (1-20, 30-54). Solo afecta serie, etapa y Tierra seleccionadas, independientemente de los filtros activos. Permite completar guion, dibujo, tintas, color, año, saga y observaciones; por defecto protege los campos ya completados. Reemplazo opcional con confirmación y vista previa de números faltantes y cambios. No agrega números, no modifica identidad ni lectura; guarda en una transacción local. No incluye asignaciones automáticas de créditos.
+
+## Versión 1.13: películas y saltos editoriales
+
+El mapa de colección omite los números inexistentes entre tramos de la misma etapa de Amazing Spider-Man según la tabla Legacy (1999: #58 → #500; 2015: #32 → #789; 2025: #35 → #1000). No modifica las claves, historietas ni lecturas guardadas.
+
+La sección Películas ofrece referencias preconfiguradas de acción real, registro personalizado (también de animación), búsqueda por título/actor/Tierra, filtros por tipo, formato y visionado. Las referencias no se guardan como colección personal hasta pulsar Registrar y Guardar. No Way Home permite múltiples Tierras; 616 (MCU) / 199999 identifica el MCU, no el 616 de cómics. Doomsday figura como próximo estreno y participación no confirmada al 02/12/2026; actualizar manualmente al disponer de confirmación. Fuentes de referencia: https://movies.disney.com/avengers-doomsday ; https://www.sonypictures.com/movies/spidermanbrandnewday ; https://marvel.fandom.com/wiki/Earth-120703 ; https://marvel.fandom.com/wiki/Spider-Man%3A_No_Way_Home .
+
+El respaldo schemaVersion 1 admite `films: []` opcional; los respaldos antiguos siguen siendo válidos. Combinar conserva el estado local y completa campos vacíos por título original y año; Reemplazar todo restaura las películas incluidas, o una lista vacía si el respaldo es antiguo. Todo se conserva en IndexedDB local; el catálogo de referencia queda disponible offline con el app.js precacheado. No se añade información personal al repositorio.
