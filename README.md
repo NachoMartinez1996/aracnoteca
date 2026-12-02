@@ -32,3 +32,10 @@ Biblioteca → Pegar ficha. Copiá el modelo de texto y pedí a ChatGPT que lo c
 
 ## Fichas desde GitHub
 El archivo fichas.json comienza vacío. Puede contener fichas bibliográficas con el mismo esquema JSON de intercambio. Desde Respaldo → Buscar fichas del repositorio se consulta online y, con confirmación, se incorporan solo ejemplares nuevos. No se modifican fichas existentes ni estados de lectura. No es una sincronización: los datos privados permanecen en IndexedDB. Si GitHub Pages es público, fichas.json también lo es; no publicar datos privados, portadas personales o estados de lectura.
+
+## Versión 1.2
+- Dos vistas de una misma colección: ejemplares físicos e historietas originales.
+- Registro directo por número o rangos (por ejemplo, `1-4, 6-53`), sin inventar el ejemplar que los contiene. La identidad de la historieta evita contarla dos veces cuando se vincula a un tomo.
+- Mapa de números por serie y Tierra, huecos visibles y orden por serie, año de publicación o Legacy. No se infieren fechas de publicación a partir del año de inicio.
+- Los registros directos se incluyen en el respaldo JSON. El esquema de IndexedDB y la clave de almacenamiento se conservan.
+- Paleta roja y azul, modo claro y oscuro.
