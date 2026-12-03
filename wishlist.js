@@ -5,6 +5,7 @@ const wishlistStarter = [
  {issue:{series:'X-Men',seriesYear:'1963',number:'35',earth:'616',title:'Along Came a Spider...',year:'1967',writer:'Roy Thomas',artist:'Werner Roth',inker:'Dan Adkins',onSaleDate:'1967-06-08',onSaleSource:'https://www.comics.org/issue/21224/',category:'guest'},editionNumber:'75',editionTitle:'X-Men 7: ¡El hombre de cobalto!',priority:'high',purchaseOrder:'2',status:'pending',appearance:'lead',source:'https://www.comics.org/issue/21224/'},
  {issue:{series:'Daredevil',seriesYear:'1964',number:'27',earth:'616',title:'Mike Murdock Must Die!',year:'1967',writer:'Stan Lee',artist:'Gene Colan',inker:'Frank Giacoia',onSaleDate:'1967-02-14',onSaleSource:'https://www.comics.org/issue/20910/',category:'guest'},editionNumber:'66',editionTitle:'Daredevil 6: ¡Stilt-Man ataca de nuevo!',priority:'high',purchaseOrder:'3',status:'pending',appearance:'narrative',source:'https://www.comics.org/issue/20910/'}
 ];
+const classicGapWish={issue:{series:'Amazing Spider-Man',seriesYear:'1963',number:'5',earth:'616',title:'Marked for Destruction by Doctor Doom!',year:'1963',onSaleDate:'1963-07-09',onSaleSource:'https://www.comics.org/issue/17945/',writer:'Stan Lee',artist:'Steve Ditko',inker:'Steve Ditko',colorist:'Stan Goldberg',category:'main'},priority:'high',purchaseOrder:'4',status:'pending',appearance:'unknown',source:'https://www.comics.org/issue/17945/',editionNumber:'',editionTitle:''};
 const wishlistStatuses={pending:'Por comprar',ordered:'Encargada'};
 const wishlistPriorities={high:'Alta',medium:'Media',low:'Baja'};
 const wishlistAppearances={lead:'Invitado protagonista',narrative:'Invitado narrativo',cameo:'Cameo',partial:'Cameo parcial',indirect:'Aparición indirecta',imitation:'Imitación',unknown:'Sin clasificar'};
@@ -78,6 +79,12 @@ async function runWishlistAction(action,key){
    toast('Historieta adquirida y registrada en Mis historietas.');
   }else {await save({...state,wishlist});toast(action==='remove'?'Pendiente quitada.':'Estado de compra actualizado.');}
  }catch(e){toast(e.message);}finally{wishlistBusy=false;}
+}
+// Se ofrece una sola vez por perfil. Si el usuario lo quita, no vuelve a crearse.
+async function ensureClassicGapWish(){
+ if(!db||state.wishDefaultsAdded)return;
+ const w=cleanWishlist(classicGapWish),key=wishlistKey(w),owned=(state.manualIssues||[]).some(i=>issueKey(i)===key),already=(state.wishlist||[]).some(i=>wishlistKey(i)===key);
+ await save({...state,wishlist:owned||already?(state.wishlist||[]):[...(state.wishlist||[]),w],wishDefaultsAdded:true});
 }
 function initWishlist(){
  $('wishlistSearch').oninput=renderWishlist;
