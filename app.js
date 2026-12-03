@@ -260,50 +260,17 @@ function renderCharacters(){
  $('characterEarth').value=earths.includes(earth)?earth:'';
  const filtered=all.filter(c=>(!$('characterEarth').value||c.earth===$('characterEarth').value)&&(!q||norm([c.name,c.alias,c.kind,c.summary,c.notes].join(' ')).includes(q))).sort((a,b)=>a.name.localeCompare(b.name,'es'));
  $('characterCount').textContent=all.length+' personajes disponibles · '+filtered.length+' resultados';
- if(!filtered.length){el.innerHTML='<p class="panel muted">Todavía no hay fichas para esta búsqueda. Marcá como leídas las historietas que terminaste o añadí una ficha vinculada a ellas.</p>';return;}
+ if(!filtered.length){el.innerHTML='<p class="panel muted">Todavía no hay personajes disponibles para esta búsqueda. Las fichas aparecen a partir de historietas marcadas como leídas.</p>';return;}
  const issues=new Map(grouped().map(g=>[g.key,g.issue]));
  el.innerHTML=filtered.map(c=>'<article class="characterCard"><div class="characterCardTop"><div><span class="eyebrow">'+esc(c.kind||'Personaje')+'</span><h3>'+esc(c.name)+'</h3><p class="muted">'+esc(c.alias||'')+'</p></div><span class="tag">Tierra-'+esc(c.earth||'Sin especificar')+'</span></div><p>'+esc(c.summary||'Sin descripción todavía.')+'</p>'+(c.notes?'<p class="characterNotes">'+esc(c.notes)+'</p>':'')+'<p class="muted"><strong>Historietas leídas vinculadas:</strong> '+c.allowed.map(k=>esc(issueLabel(issues.get(k)))).join(' · ')+'</p><button type="button" class="secondary" data-character="'+esc(c.id)+'">Ver ficha</button></article>').join('');
 }
 function initCharacters(){
- let editingId=null;
- const list=$('characterList'),form=$('characterForm');
+ const list=$('characterList');
  $('characterSearch').oninput=renderCharacters;$('characterEarth').onchange=renderCharacters;
- const readItems=()=>grouped().filter(g=>state.read?.[g.key]===true).sort(compareIssueSeriesChronological);
- function open(character){
-  const read=readItems();
-  if(!read.length){toast('Marcá al menos una historieta como leída para crear fichas.');return;}
-  editingId=character?.id||null;form.reset();
-  for(const name of ['name','alias','kind','earth','summary','notes'])form.elements[name].value=character?.[name]||'';
-  if(!character)form.elements.earth.value='616';
-  const keys=new Set(character?.issueKeys||[]);
-  $('characterLinked').innerHTML=read.map(g=>'<label class="characterCheck"><input type="checkbox" value="'+esc(g.key)+'" '+(keys.has(g.key)?'checked':'')+'><span>'+esc(issueLabel(g.issue))+'</span></label>').join('');
-  $('characterDialogTitle').textContent=character?'Editar personaje':'Nuevo personaje';
-  $('characterDelete').hidden=!character||character.id.startsWith('canon:');
-  $('characterStatus').textContent='';
-  $('characterDialog').showModal();
- }
- $('characterAdd').hidden=true;
- $('characterAdd').onclick=null;
  list.onclick=e=>{const b=e.target.closest('[data-character]');if(b)openReadOnlyCharacter(b.dataset.character);};
  $('characterPreviewClose').onclick=$('characterPreviewDone').onclick=()=>{const from=$('characterPreview').dataset.fromIssue==='yes';$('characterPreview').close();if(from&&detailKey&&grouped().some(g=>g.key===detailKey))openIssueDetails(detailKey);};
  $('characterPreview').addEventListener('cancel',e=>{const from=e.currentTarget.dataset.fromIssue==='yes';if(from&&detailKey&&grouped().some(g=>g.key===detailKey))queueMicrotask(()=>openIssueDetails(detailKey));});
- $('characterClose').onclick=$('characterCancel').onclick=()=>$('characterDialog').close();
- form.onsubmit=async e=>{
-  e.preventDefault();const btn=form.querySelector('[type=submit]');btn.disabled=true;
-  try{
-   const keys=[...$('characterLinked').querySelectorAll('input:checked')].map(x=>x.value);
-   if(!keys.length)throw Error('Vinculá el personaje con al menos una historieta que hayas leído.');
-   const name=form.elements.name.value.trim(),existing=(window.ARACNOTECA_CHARACTERS||[]).find(c=>norm(c.name)===norm(name)||norm(c.alias).split(', ').includes(norm(name)));
-   const id=editingId||(existing?.id||'manual:'+uid());
-   const entry=cleanCharacter({id,name,alias:form.elements.alias.value,kind:form.elements.kind.value,earth:form.elements.earth.value,summary:form.elements.summary.value,notes:form.elements.notes.value,issueKeys:keys});
-   await save({...state,characters:mergeCharacterLists((state.characters||[]).filter(c=>c.id!==id),[entry])});
-   $('characterDialog').close();toast('Ficha guardada localmente; sincronización con Google habilitada.');
-  }catch(err){$('characterStatus').textContent=err.message;}finally{btn.disabled=false;}
- };
- $('characterDelete').onclick=async()=>{
-  if(!editingId||editingId.startsWith('canon:')||!await window.PWADialogs.confirm('¿Eliminar esta ficha de personaje?'))return;
-  try{await save({...state,characters:(state.characters||[]).filter(c=>c.id!==editingId)});$('characterDialog').close();toast('Ficha eliminada.');}catch(e){$('characterStatus').textContent=e.message;}
- };
+
 }
 
 function compareIssueSeries(a,b){return seriesName(a.issue.series).localeCompare(seriesName(b.issue.series),'es')||Number(a.issue.seriesYear)-Number(b.issue.seriesYear)||String(a.issue.earth??'').localeCompare(String(b.issue.earth??''),undefined,{numeric:true})||String(a.issue.number).localeCompare(String(b.issue.number),undefined,{numeric:true});}
