@@ -1,5 +1,5 @@
-const CACHE='aracnoteca-v1.24.0';
-const FILES=['./','./index.html','./style.css?v=1.24','./wishlist.js?v=1.21','./characters.js?v=1.23.2','./app.js?v=1.24','./pwa-update.js?v=2','./pwa-dialogs.js?v=1','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='aracnoteca-v1.25.0';
+const FILES=['./','./index.html','./style.css?v=1.25','./wishlist.js?v=1.21','./characters.js?v=1.25','./app.js?v=1.25','./pwa-update.js?v=2','./pwa-dialogs.js?v=1','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES))));
 self.addEventListener('message',event=>{if(event.data?.type==='SKIP_WAITING')event.waitUntil(self.skipWaiting());});
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('aracnoteca-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
