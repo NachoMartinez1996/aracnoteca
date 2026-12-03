@@ -67,8 +67,8 @@ async function runWishlistAction(action,key){
  if(wishlistBusy)return;
  const w=(state.wishlist||[]).find(x=>wishlistKey(x)===key);if(!w)return;
  if(action==='edit'){openWishlistEditor(w);return;}
- if(action==='remove'&&!confirm('¿Quitar '+issueLabel(w.issue)+' de la lista de compras? No afecta tu colección.'))return;
- if(action==='acquire'&&!confirm('¿Ya adquiriste '+issueLabel(w.issue)+'? Pasará a Mis historietas, sin marcarla como leída.'))return;
+ if(action==='remove'&&!await window.PWADialogs.confirm('¿Quitar '+issueLabel(w.issue)+' de la lista de compras? No afecta tu colección.'))return;
+ if(action==='acquire'&&!await window.PWADialogs.confirm('¿Ya adquiriste '+issueLabel(w.issue)+'? Pasará a Mis historietas, sin marcarla como leída.'))return;
  wishlistBusy=true;
  try{
   let wishlist=(state.wishlist||[]).filter(x=>wishlistKey(x)!==key);
