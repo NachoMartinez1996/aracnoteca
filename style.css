@@ -79,3 +79,10 @@ nav{overflow-x:auto;justify-content:flex-start}nav button{flex:1 0 auto;min-widt
 
 /* Optional cloud account */
 #cloudAccount{font-weight:700;overflow-wrap:anywhere}#cloudStatus{overflow-wrap:anywhere}#cloudPanel .actions{flex-wrap:wrap}#cloudAdopt{margin-top:8px}
+
+/* Compras: historial independiente de las historietas adquiridas. */
+nav{overflow-x:auto;justify-content:flex-start;scrollbar-width:thin}nav button{flex:1 0 auto;min-width:82px}
+.wishlistList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.wishCard{display:flex;flex-direction:column;gap:6px}.wishCard h3{margin:0}.wishCard p{margin:4px 0}.wishCard .issueActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px}.wishCard .issueActions button{white-space:normal;flex:1 1 115px}.wishTags{display:flex;gap:5px;flex-wrap:wrap}.wishCard details{margin:8px 0}.wishCard details summary{cursor:pointer;font-weight:650}.wishCard .issueDetailRows{margin:10px 0}
+#wishlist .intro{flex-wrap:wrap}#wishlist .intro button{flex-shrink:0}#wishlist .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:680px){#wishlist .stats{grid-template-columns:repeat(2,minmax(0,1fr))}nav button{min-width:90px}}
