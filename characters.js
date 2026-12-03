@@ -1,4 +1,4 @@
-// Índice parcial de apariciones relevantes de la etapa clásica. Solo se muestran referencias leídas.
+// Índice parcial de apariciones; solo se muestran historietas leídas.
 window.ARACNOTECA_CHARACTERS=[
   {
     "id": "canon:chameleon",
@@ -1072,6 +1072,276 @@ window.ARACNOTECA_CHARACTERS=[
         "Amazing Spider-Man",
         1963,
         "31"
+      ]
+    ]
+  },
+  {
+    "id": "canon:ultimate-peter",
+    "name": "Peter Parker",
+    "alias": "Spider-Man, Hombre Araña",
+    "kind": "Héroe",
+    "earth": "1610",
+    "summary": "Estudiante que adquiere poderes arácnidos.",
+    "references": [
+      [
+        "Ultimate Spider-Man",
+        2000,
+        "1"
+      ],
+      [
+        "Ultimate Spider-Man",
+        2000,
+        "2"
+      ],
+      [
+        "Ultimate Spider-Man",
+        2000,
+        "3"
+      ],
+      [
+        "Ultimate Spider-Man",
+        2000,
+        "4"
+      ],
+      [
+        "Ultimate Spider-Man",
+        2000,
+        "5"
+      ],
+      [
+        "Ultimate Spider-Man",
+        2000,
+        "6"
+      ],
+      [
+        "Ultimate Spider-Man",
+        2000,
+        "7"
+      ],
+      [
+        "Ultimate Marvel Team-Up",
+        2001,
+        "1"
+      ],
+      [
+        "Ultimate Marvel Team-Up",
+        2001,
+        "2"
+      ],
+      [
+        "Ultimate Marvel Team-Up",
+        2001,
+        "3"
+      ],
+      [
+        "Ultimate Marvel Team-Up",
+        2001,
+        "4"
+      ],
+      [
+        "Ultimate Marvel Team-Up",
+        2001,
+        "5"
+      ],
+      [
+        "Ultimate Marvel Team-Up",
+        2001,
+        "6"
+      ],
+      [
+        "Ultimate Marvel Team-Up",
+        2001,
+        "7"
+      ],
+      [
+        "Ultimate Marvel Team-Up",
+        2001,
+        "8"
+      ],
+      [
+        "Ultimate Marvel Team-Up",
+        2001,
+        "9"
+      ],
+      [
+        "Ultimate Marvel Team-Up",
+        2001,
+        "10"
+      ],
+      [
+        "Ultimate Marvel Team-Up",
+        2001,
+        "11"
+      ],
+      [
+        "Ultimate Marvel Team-Up",
+        2001,
+        "12"
+      ],
+      [
+        "Ultimate Marvel Team-Up",
+        2001,
+        "13"
+      ],
+      [
+        "Ultimate Marvel Team-Up",
+        2001,
+        "14"
+      ],
+      [
+        "Ultimate Marvel Team-Up",
+        2001,
+        "15"
+      ],
+      [
+        "Ultimate Marvel Team-Up",
+        2001,
+        "16"
+      ]
+    ]
+  },
+  {
+    "id": "canon:ultimate-may",
+    "name": "May Parker",
+    "alias": "Tía May",
+    "kind": "Secundaria",
+    "earth": "1610",
+    "summary": "Tía de Peter Parker.",
+    "references": [
+      [
+        "Ultimate Spider-Man",
+        2000,
+        "1"
+      ]
+    ]
+  },
+  {
+    "id": "canon:ultimate-ben",
+    "name": "Ben Parker",
+    "alias": "Tío Ben",
+    "kind": "Secundario",
+    "earth": "1610",
+    "summary": "Tío de Peter Parker.",
+    "references": [
+      [
+        "Ultimate Spider-Man",
+        2000,
+        "1"
+      ]
+    ]
+  },
+  {
+    "id": "canon:ultimate-mj",
+    "name": "Mary Jane Watson",
+    "alias": "MJ",
+    "kind": "Secundaria",
+    "earth": "1610",
+    "summary": "Compañera de Peter.",
+    "references": [
+      [
+        "Ultimate Spider-Man",
+        2000,
+        "1"
+      ]
+    ]
+  },
+  {
+    "id": "canon:ultimate-norman",
+    "name": "Norman Osborn",
+    "alias": "Osborn",
+    "kind": "Personaje",
+    "earth": "1610",
+    "summary": "Empresario vinculado a investigaciones científicas.",
+    "references": [
+      [
+        "Ultimate Spider-Man",
+        2000,
+        "1"
+      ]
+    ]
+  },
+  {
+    "id": "canon:ultimate-harry",
+    "name": "Harry Osborn",
+    "alias": "Harry",
+    "kind": "Secundario",
+    "earth": "1610",
+    "summary": "Compañero de Peter e hijo de Norman.",
+    "references": [
+      [
+        "Ultimate Spider-Man",
+        2000,
+        "1"
+      ]
+    ]
+  },
+  {
+    "id": "canon:ultimate-flash",
+    "name": "Flash Thompson",
+    "alias": "Flash",
+    "kind": "Secundario",
+    "earth": "1610",
+    "summary": "Compañero de escuela de Peter.",
+    "references": [
+      [
+        "Ultimate Spider-Man",
+        2000,
+        "1"
+      ]
+    ]
+  },
+  {
+    "id": "canon:ultimate-wolverine",
+    "name": "Logan",
+    "alias": "Wolverine, Lobezno",
+    "kind": "Héroe",
+    "earth": "1610",
+    "summary": "Mutante con garras.",
+    "references": [
+      [
+        "Ultimate Marvel Team-Up",
+        2001,
+        "1"
+      ]
+    ]
+  },
+  {
+    "id": "canon:ultimate-hulk",
+    "name": "Bruce Banner",
+    "alias": "Hulk",
+    "kind": "Personaje",
+    "earth": "1610",
+    "summary": "Científico asociado a una transformación física.",
+    "references": [
+      [
+        "Ultimate Marvel Team-Up",
+        2001,
+        "2"
+      ],
+      [
+        "Ultimate Marvel Team-Up",
+        2001,
+        "3"
+      ]
+    ]
+  },
+  {
+    "id": "canon:ultimate-iron-man",
+    "name": "Tony Stark",
+    "alias": "Iron Man",
+    "kind": "Héroe",
+    "earth": "1610",
+    "summary": "Héroe que utiliza una armadura tecnológica.",
+    "references": [
+      [
+        "Ultimate Marvel Team-Up",
+        2001,
+        "4"
+      ],
+      [
+        "Ultimate Marvel Team-Up",
+        2001,
+        "5"
       ]
     ]
   }
