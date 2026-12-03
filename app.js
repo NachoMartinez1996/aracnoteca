@@ -699,7 +699,58 @@ $('toggleIssues').onclick=()=>{let groups=[...document.querySelectorAll('#series
 $('reverseGo').onclick=reverse;$('reverse').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();reverse();}});$('reverseAdd').onclick=async()=>{let i=reverse();if(!i||grouped().some(g=>g.key===issueKey(i)))return;let btn=$('reverseAdd');btn.disabled=true;try{await save({...state,manualIssues:mergeManual(state.manualIssues??[],[cleanIssue(i)])});toast('Historieta registrada.');}catch(e){toast(e.message);}finally{reverse();}};
 $('reverseFind').onclick=()=>{let i=reverse();if(!i)return;document.querySelector('nav button[data-page="issues"]').click();$('issueEarth').value='';$('issueFilter').value='';selectIssueView('all');$('issueLegacyFilter').value=$('legacyType').value;$('issueSearch').value='LGY '+$('legacyType').value+' #'+i.legacy;renderIssues();};
 }
-async function init(){initPaste();initQuick();initSearch();initWishlist();initGames();initFilms();initCharacters();initIssueEditor();for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{for(const c of document.querySelectorAll('nav button'))c.classList.toggle('active',c===b);for(const s of document.querySelectorAll('.page'))s.hidden=s.id!==b.dataset.page;};initIssueDetails();initBulkEditor();for(const id of ['issueSearch','issueFilter','issueEarth','issueOrder','issueLegacyFilter'])$(id).addEventListener('input',renderIssues);function setLegacyType(){let t=$('legacyType').value,rs=legacyRanges(t);$('legacySeries').innerHTML=rs.map((r,i)=>`<option value="${i}">${esc(rangeDisplay(r))} (#${r[1]}–${r[2]})</option>`).join('');$('legacySeries').value='0';$('legacyNumber').value=rs[0][1];$('legacyTable').innerHTML='<table><thead><tr><th>Serie</th><th>Original</th><th>Legacy</th></tr></thead><tbody>'+rs.map(r=>`<tr><td>${esc(rangeDisplay(r))}</td><td>${r[1]}–${r[2]}</td><td>${r[1]+r[3]}–${r[2]+r[3]}</td></tr>`).join('')+'</tbody></table>';convert();reverse();}$('legacyType').onchange=setLegacyType;$('legacySeries').onchange=()=>{$('legacyNumber').value=legacyRanges($('legacyType').value)[Number($('legacySeries').value)][1];convert();};$('legacyNumber').oninput=convert;$('reverse').oninput=reverse;setLegacyType();$('template').textContent=JSON.stringify(template,null,2);$('copyTemplate').onclick=()=>copy(JSON.stringify(template,null,2));$('export').onclick=()=>{let blob=new Blob([JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`aracnoteca-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};$('importFile').onchange=async()=>{let f=$('importFile').files[0];if(f)try{$('importText').value=await f.text();}catch(e){$('importStatus').textContent=e.message;}};$('merge').onclick=()=>importData(false);$('replace').onclick=()=>importData(true);$('persist').onclick=async()=>{try{let ok=await navigator.storage?.persist?.();$('storageStatus').textContent=ok?'Almacenamiento persistente concedido. Conservá respaldos igualmente.':'El navegador no concedió persistencia. Conservá respaldos externos.';}catch(e){$('storageStatus').textContent=e.message;}};try{db=await openDB();await restoreLocalProfile();await ensureClassicGapWish();render();initCloud();}catch(e){render();toast('No se pudo abrir IndexedDB. No se guardarán cambios.');}$('offlineStatus').textContent=navigator.onLine?'Modo local · en línea':'Sin conexión';for(let ev of ['online','offline'])window.addEventListener(ev,()=>$('offlineStatus').textContent=navigator.onLine?'Modo local · en línea':'Sin conexión');if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Service worker:',e));}
+// Cuatro accesos visibles: Historietas, Personajes y dos menús de destinos.
+// La navegación usa los mismos id de sección para conservar todos los módulos.
+function initMainNavigation(){
+ const nav=document.querySelector('nav.mainNav');
+ if(!nav)return;
+ const dropdowns=[...nav.querySelectorAll('.navDropdown')];
+ const closeMenus=()=>{
+  for(const dropdown of dropdowns){
+   dropdown.querySelector('.navDropdownMenu').hidden=true;
+   dropdown.querySelector('.navDropdownToggle').setAttribute('aria-expanded','false');
+  }
+ };
+ const activate=page=>{
+  const target=document.getElementById(page);
+  if(!target||!target.classList.contains('page'))return;
+  for(const section of document.querySelectorAll('.page'))section.hidden=section!==target;
+  for(const button of nav.querySelectorAll('[data-page]')){
+   const isActive=button.dataset.page===page;
+   button.classList.toggle('active',isActive);
+   if(isActive)button.setAttribute('aria-current','page');
+   else button.removeAttribute('aria-current');
+  }
+  for(const dropdown of dropdowns){
+   const inside=!!dropdown.querySelector('[data-page="'+page+'"]');
+   dropdown.querySelector('.navDropdownToggle').classList.toggle('active',inside);
+  }
+  closeMenus();
+ };
+ nav.addEventListener('click',event=>{
+  const pageButton=event.target.closest('[data-page]');
+  if(pageButton&&nav.contains(pageButton)){activate(pageButton.dataset.page);return;}
+  const toggle=event.target.closest('.navDropdownToggle');
+  if(toggle&&nav.contains(toggle)){
+   const wasOpen=toggle.getAttribute('aria-expanded')==='true';
+   closeMenus();
+   if(!wasOpen){
+    toggle.setAttribute('aria-expanded','true');
+    toggle.parentElement.querySelector('.navDropdownMenu').hidden=false;
+   }
+  }
+ });
+ document.addEventListener('pointerdown',event=>{if(!nav.contains(event.target))closeMenus();});
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){
+   const opened=dropdowns.find(d=>d.querySelector('.navDropdownToggle').getAttribute('aria-expanded')==='true');
+   if(opened){event.preventDefault();closeMenus();opened.querySelector('.navDropdownToggle').focus();}
+  }
+ });
+ activate('issues');
+}
+
+async function init(){initPaste();initQuick();initSearch();initWishlist();initGames();initFilms();initCharacters();initIssueEditor();initMainNavigation();initIssueDetails();initBulkEditor();for(const id of ['issueSearch','issueFilter','issueEarth','issueOrder','issueLegacyFilter'])$(id).addEventListener('input',renderIssues);function setLegacyType(){let t=$('legacyType').value,rs=legacyRanges(t);$('legacySeries').innerHTML=rs.map((r,i)=>`<option value="${i}">${esc(rangeDisplay(r))} (#${r[1]}–${r[2]})</option>`).join('');$('legacySeries').value='0';$('legacyNumber').value=rs[0][1];$('legacyTable').innerHTML='<table><thead><tr><th>Serie</th><th>Original</th><th>Legacy</th></tr></thead><tbody>'+rs.map(r=>`<tr><td>${esc(rangeDisplay(r))}</td><td>${r[1]}–${r[2]}</td><td>${r[1]+r[3]}–${r[2]+r[3]}</td></tr>`).join('')+'</tbody></table>';convert();reverse();}$('legacyType').onchange=setLegacyType;$('legacySeries').onchange=()=>{$('legacyNumber').value=legacyRanges($('legacyType').value)[Number($('legacySeries').value)][1];convert();};$('legacyNumber').oninput=convert;$('reverse').oninput=reverse;setLegacyType();$('template').textContent=JSON.stringify(template,null,2);$('copyTemplate').onclick=()=>copy(JSON.stringify(template,null,2));$('export').onclick=()=>{let blob=new Blob([JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`aracnoteca-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};$('importFile').onchange=async()=>{let f=$('importFile').files[0];if(f)try{$('importText').value=await f.text();}catch(e){$('importStatus').textContent=e.message;}};$('merge').onclick=()=>importData(false);$('replace').onclick=()=>importData(true);$('persist').onclick=async()=>{try{let ok=await navigator.storage?.persist?.();$('storageStatus').textContent=ok?'Almacenamiento persistente concedido. Conservá respaldos igualmente.':'El navegador no concedió persistencia. Conservá respaldos externos.';}catch(e){$('storageStatus').textContent=e.message;}};try{db=await openDB();await restoreLocalProfile();await ensureClassicGapWish();render();initCloud();}catch(e){render();toast('No se pudo abrir IndexedDB. No se guardarán cambios.');}$('offlineStatus').textContent=navigator.onLine?'Modo local · en línea':'Sin conexión';for(let ev of ['online','offline'])window.addEventListener(ev,()=>$('offlineStatus').textContent=navigator.onLine?'Modo local · en línea':'Sin conexión');if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Service worker:',e));}
 
 const plainBookLabels={'titulo':'title','editorial':'publisher','pais':'country','ano de edicion':'year','numero de edicion':'editionNumber','isbn':'isbn','paginas':'pages','traduccion':'translator','formato':'format','observaciones':'notes'};
 const plainIssueLabels={'serie':'series','ano de inicio':'seriesYear','numero':'number','tierra':'earth','titulo original':'title','titulo traducido':'translatedTitle','ano de publicacion':'year','fecha de salida a la venta':'onSaleDate','fuente de la fecha':'onSaleSource','legacy':'legacy','saga':'arc','guion':'writer','dibujo':'artist','tintas':'inker','color':'colorist','observaciones':'notes','observaciones narrativas':'narrativeNotes','tipo':'category','tipo de historieta':'category','categoria':'category'};
