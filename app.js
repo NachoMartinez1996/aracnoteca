@@ -268,8 +268,8 @@ function initCharacters(){
  const list=$('characterList');
  $('characterSearch').oninput=renderCharacters;$('characterEarth').onchange=renderCharacters;
  list.onclick=e=>{const b=e.target.closest('[data-character]');if(b)openReadOnlyCharacter(b.dataset.character);};
- $('characterPreviewClose').onclick=$('characterPreviewDone').onclick=()=>{const from=$('characterPreview').dataset.fromIssue==='yes';$('characterPreview').close();if(from&&detailKey&&grouped().some(g=>g.key===detailKey))openIssueDetails(detailKey);};
- $('characterPreview').addEventListener('cancel',e=>{const from=e.currentTarget.dataset.fromIssue==='yes';if(from&&detailKey&&grouped().some(g=>g.key===detailKey))queueMicrotask(()=>openIssueDetails(detailKey));});
+ $('characterPreviewClose').onclick=$('characterPreviewDone').onclick=()=>{const from=$('characterPreview').dataset.fromIssue==='yes';$('characterPreview').close();if(from&&detailKey&&grouped().some(g=>g.key===detailKey))setTimeout(()=>openIssueDetails(detailKey),0);};
+ $('characterPreview').addEventListener('cancel',e=>{const from=e.currentTarget.dataset.fromIssue==='yes';if(from&&detailKey&&grouped().some(g=>g.key===detailKey))setTimeout(()=>{if(!$('characterPreview').open)openIssueDetails(detailKey);},0);});
 
 }
 
