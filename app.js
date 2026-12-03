@@ -235,16 +235,21 @@ function charactersForIssue(key){
  if(state.read?.[key]!==true)return [];
  return characterRows().filter(c=>c.allowed.includes(key)).sort((a,b)=>a.name.localeCompare(b.name,'es'));
 }
+function characterChronology(a,b){
+ const da=saleDate(a),db=saleDate(b);
+ return (Number(a.year)||Number(a.seriesYear)||9999)-(Number(b.year)||Number(b.seriesYear)||9999)||(da&&db?da.localeCompare(db):0)||compareIssueSeriesChronological({issue:a},{issue:b});
+}
 function characterIssueLinks(c){
  const issues=new Map(grouped().map(g=>[g.key,g.issue]));
- return '<div class="issueCharacterLinks">'+c.allowed.filter(k=>issues.has(k)).map(k=>'<button type="button" class="secondary" data-character-issue="'+esc(k)+'">'+esc(issueLabel(issues.get(k)))+'</button>').join('')+'</div>';
+ return '<div class="issueCharacterLinks">'+c.allowed.filter(k=>issues.has(k)).sort((a,b)=>characterChronology(issues.get(a),issues.get(b))).map(k=>'<button type="button" class="secondary" data-character-issue="'+esc(k)+'">'+esc(issueLabel(issues.get(k)))+'</button>').join('')+'</div>';
 }
+function characterAppearances(c){return '<details class="characterAppearances"><summary>Apariciones en historietas ('+c.allowed.length+')</summary>'+characterIssueLinks(c)+'</details>';}
 function characterPreviewMarkup(c){
  return '<div class="characterPreviewMeta"><span class="eyebrow">'+esc(c.kind||'Personaje')+'</span><span class="tag">Tierra-'+esc(c.earth||'Sin especificar')+'</span></div>'+
  '<h3>'+esc(c.name)+'</h3>'+(c.alias?'<p class="muted">'+esc(c.alias)+'</p>':'')+
  '<p>'+esc(c.summary||'Todavía no hay una descripción.')+'</p>'+
  (c.notes?'<p class="characterNotes">'+esc(c.notes)+'</p>':'')+
- '<p class="muted">Historietas leídas vinculadas:</p>'+characterIssueLinks(c);
+ characterAppearances(c);
 }
 function openReadOnlyCharacter(id,fromIssue=false){
  const c=characterRows().find(x=>x.id===id);
@@ -262,16 +267,23 @@ function renderCharacters(){
  const all=characterRows(),earths=[...new Set(all.map(c=>c.earth).filter(Boolean))].sort();
  $('characterEarth').innerHTML='<option value="">Todas las Tierras</option>'+earths.map(e=>'<option value="'+esc(e)+'">Tierra-'+esc(e)+'</option>').join('');
  $('characterEarth').value=earths.includes(earth)?earth:'';
- const filtered=all.filter(c=>(!$('characterEarth').value||c.earth===$('characterEarth').value)&&(!q||norm([c.name,c.alias,c.kind,c.summary,c.notes].join(' ')).includes(q))).sort((a,b)=>a.name.localeCompare(b.name,'es'));
+ const kind=$('characterKind').value,order=$('characterOrder').value;
+ const kinds=[...new Set(all.map(c=>c.kind||'Personaje'))].sort((a,b)=>a.localeCompare(b,'es'));
+ $('characterKind').innerHTML='<option value="">Todos los tipos</option>'+kinds.map(k=>'<option value="'+esc(k)+'">'+esc(k)+'</option>').join('');
+ $('characterKind').value=kinds.includes(kind)?kind:'';
+ const byKey=new Map(grouped().map(g=>[g.key,g.issue]));
+ const first=new Map(all.map(c=>[c.id,c.allowed.map(k=>byKey.get(k)).filter(Boolean).sort(characterChronology)[0]]));
+ const alpha=(a,b)=>a.name.localeCompare(b.name,'es');
+ const filtered=all.filter(c=>(!$('characterEarth').value||c.earth===$('characterEarth').value)&&(!$('characterKind').value||(c.kind||'Personaje')===$('characterKind').value)&&(!q||norm([c.name,c.alias,c.kind,c.summary,c.notes].join(' ')).includes(q))).sort((a,b)=>order==='first'?characterChronology(first.get(a.id),first.get(b.id))||alpha(a,b):order==='count'?b.allowed.length-a.allowed.length||alpha(a,b):alpha(a,b));
  $('characterCount').textContent=all.length+' personajes disponibles · '+filtered.length+' resultados';
  if(!filtered.length){el.innerHTML='<p class="panel muted">Todavía no hay personajes disponibles para esta búsqueda. Las fichas aparecen a partir de historietas marcadas como leídas.</p>';return;}
  const issues=new Map(grouped().map(g=>[g.key,g.issue]));
- el.innerHTML=filtered.map(c=>'<article class="characterCard"><div class="characterCardTop"><div><span class="eyebrow">'+esc(c.kind||'Personaje')+'</span><h3>'+esc(c.name)+'</h3><p class="muted">'+esc(c.alias||'')+'</p></div><span class="tag">Tierra-'+esc(c.earth||'Sin especificar')+'</span></div><p>'+esc(c.summary||'Sin descripción todavía.')+'</p>'+(c.notes?'<p class="characterNotes">'+esc(c.notes)+'</p>':'')+'<p class="muted"><strong>Historietas leídas vinculadas:</strong></p>'+characterIssueLinks(c)+'<button type="button" class="secondary" data-character="'+esc(c.id)+'">Ver ficha</button><button type="button" class="secondary" data-edit-character="'+esc(c.id)+'">Editar ficha</button></article>').join('');
+ el.innerHTML=filtered.map(c=>'<article class="characterCard"><div class="characterCardTop"><div><span class="eyebrow">'+esc(c.kind||'Personaje')+'</span><h3>'+esc(c.name)+'</h3><p class="muted">'+esc(c.alias||'')+'</p></div><span class="tag">Tierra-'+esc(c.earth||'Sin especificar')+'</span></div><p>'+esc(c.summary||'Sin descripción todavía.')+'</p>'+(c.notes?'<p class="characterNotes">'+esc(c.notes)+'</p>':'')+'<p class="muted">Primera aparición registrada: '+esc(issueLabel(first.get(c.id)))+' · '+esc(first.get(c.id).year||first.get(c.id).seriesYear)+'</p>'+characterAppearances(c)+'<button type="button" class="secondary" data-character="'+esc(c.id)+'">Ver ficha</button><button type="button" class="secondary" data-edit-character="'+esc(c.id)+'">Editar ficha</button></article>').join('');
 }
 function initCharacters(){
  const list=$('characterList'),form=$('characterForm'),editor=$('characterDialog'),preview=$('characterPreview');
  let editingId=null;
- $('characterSearch').oninput=renderCharacters;$('characterEarth').onchange=renderCharacters;
+ $('characterSearch').oninput=renderCharacters;$('characterEarth').onchange=renderCharacters;$('characterKind').onchange=renderCharacters;$('characterOrder').onchange=renderCharacters;
  function openEditor(c){
   const read=grouped().filter(g=>state.read?.[g.key]===true).sort(compareIssueSeriesChronological);
   if(!read.length){toast('Marcá al menos una historieta como leída.');return;}
