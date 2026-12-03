@@ -86,3 +86,18 @@ nav{overflow-x:auto;justify-content:flex-start;scrollbar-width:thin}nav button{f
 .wishCard{display:flex;flex-direction:column;gap:6px}.wishCard h3{margin:0}.wishCard p{margin:4px 0}.wishCard .issueActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px}.wishCard .issueActions button{white-space:normal;flex:1 1 115px}.wishTags{display:flex;gap:5px;flex-wrap:wrap}.wishCard details{margin:8px 0}.wishCard details summary{cursor:pointer;font-weight:650}.wishCard .issueDetailRows{margin:10px 0}
 #wishlist .intro{flex-wrap:wrap}#wishlist .intro button{flex-shrink:0}#wishlist .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:680px){#wishlist .stats{grid-template-columns:repeat(2,minmax(0,1fr))}nav button{min-width:90px}}
+
+/* Enciclopedia de personajes: tarjetas legibles también en móvil. */
+.characterList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:12px 0 20px}
+.characterCard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.characterCard h3{margin:3px 0;font-size:1.16rem}
+.characterCard p{margin:4px 0;overflow-wrap:anywhere}
+.characterCard>.secondary{align-self:flex-start;margin-top:auto;white-space:normal}
+.characterCardTop{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+.characterCardTop .tag{flex-shrink:0}
+.characterNotes{padding:9px 10px;background:var(--soft);border-radius:9px;white-space:pre-wrap}
+.characterLinked{max-height:250px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:14px}
+.characterCheck{display:flex;align-items:center;flex-direction:row;gap:10px;margin:0;padding:8px;border-bottom:1px solid var(--line);font-size:.86rem;font-weight:500;cursor:pointer}
+.characterCheck:last-child{border-bottom:0}
+.characterCheck input{width:18px;min-width:18px;height:18px;flex:none}
+@media(max-width:650px){nav{justify-content:flex-start;overflow-x:auto;scrollbar-width:thin}nav button{flex:0 0 auto;min-width:90px;padding:9px 10px}.characterCardTop{flex-wrap:wrap}}
