@@ -139,3 +139,5 @@ nav.mainNav .navDropdownMenu button:hover:not(.active){background:var(--soft);fi
  nav.mainNav .navDropdownMenu button{flex-direction:row;font-size:.89rem;text-align:left;min-height:44px;padding:10px 12px}
 }
 @media(max-width:350px){nav.mainNav .mainNavInner>button,nav.mainNav .navDropdownToggle{font-size:.65rem}nav.mainNav svg{width:18px;height:18px}}
+
+.characterAppearances{margin:12px 0;border-top:1px solid var(--line);padding-top:9px}.characterAppearances summary{color:var(--blueInk);padding:5px 0}.characterAppearances .issueCharacterLinks{margin-top:10px;max-height:320px;overflow:auto;padding:3px}.characterCard .characterAppearances+button{margin-right:6px}
