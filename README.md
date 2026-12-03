@@ -1,4 +1,4 @@
-# Aracnoteca 1.1
+# Aracnoteca
 
 Catálogo personal de historietas de Spider-Man. PWA estática, sin dependencias externas, diseñada para GitHub Pages.
 
@@ -115,3 +115,10 @@ La pestaña **Compras** conserva aparte las historietas originales que todavía 
 El botón **Añadir prioridades investigadas** propone *Fantastic Four Annual #1* (Luppa #9), *X-Men #35* (Luppa #75) y *Daredevil #27* (Luppa #66). No se crea ningún registro hasta que el usuario accione ese botón; las prioridades conocidas pueden modificarse. Se omiten las historietas ya presentes en **Mis historietas** o en la lista de compras. Créditos no verificados se dejan en blanco, no se inventan.
 
 Al marcar **Adquirida** la historieta pasa a la biblioteca normal, sin marcarse como leída, y desaparece de Compras. No se genera un ejemplar físico independiente. La lista forma parte del JSON de respaldo y de la sincronización existente de Google/Firestore; las entradas se combinan por identidad original de historieta. La interfaz se puede retirar más adelante sin borrar las fichas adquiridas.
+
+
+## Actualización en un toque (v1.19)
+
+El sistema `pwa-update.js` detecta nuevas versiones del service worker al abrir la aplicación, recuperar conexión o volver a la pestaña, y también permite pulsar **Buscar actualización** al pie de la página. Si se descarga una versión nueva aparece un aviso con **Actualizar** o **Más tarde**. Solo **Actualizar** envía `SKIP_WAITING`; al tomar el control el nuevo worker se recarga la página. No se borra IndexedDB ni la sesión de Firebase. La PWA mantiene sus archivos offline en la caché versionada. Cuando se publique un cambio nuevo en esta u otras PWAs, hay que incrementar la versión del service worker y actualizar las URL versionadas de CSS/JS para que el aviso detecte la nueva versión. Recargar o deslizar hacia abajo por sí solo no invalida una caché antigua.
+
+La versión 1.19 también prepara **Amazing Spider-Man #5 (1963)** como historieta pendiente individual, con guion de Stan Lee, dibujo/tintas de Steve Ditko y color de Stan Goldberg. Se incorpora automáticamente una sola vez por perfil cuando no está ya adquirida ni pendiente; si se elimina el pendiente, no se recrea. Los campos de observaciones permanecen vacíos. La ficha de referencia está en https://www.comics.org/issue/17945/ .
