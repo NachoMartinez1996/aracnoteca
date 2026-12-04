@@ -141,3 +141,6 @@ nav.mainNav .navDropdownMenu button:hover:not(.active){background:var(--soft);fi
 @media(max-width:350px){nav.mainNav .mainNavInner>button,nav.mainNav .navDropdownToggle{font-size:.65rem}nav.mainNav svg{width:18px;height:18px}}
 
 .characterAppearances{margin:12px 0;border-top:1px solid var(--line);padding-top:9px}.characterAppearances summary{color:var(--blueInk);padding:5px 0}.characterAppearances .issueCharacterLinks{margin-top:10px;max-height:320px;overflow:auto;padding:3px}.characterCard .characterAppearances+button{margin-right:6px}
+
+/* Evolución narrativa: solo hechos desbloqueados */
+.characterTimeline{display:grid;gap:8px;max-height:360px;overflow:auto;padding:8px 2px}.characterTimeline article{border-left:3px solid var(--blue);padding:7px 10px;background:var(--bg);border-radius:5px}.characterTimeline article p{margin:0 0 8px}.characterTimeline button{white-space:normal;text-align:left}.issueDetailRows dd{overflow-wrap:anywhere;white-space:pre-wrap}
