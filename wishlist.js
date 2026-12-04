@@ -34,11 +34,11 @@ function renderWishlist(){
  $('wishlistSeed').hidden=!missing.length;
  $('wishlistSeed').textContent='＋ Añadir '+missing.length+' prioridad'+(missing.length===1?'':'es')+' investigada'+(missing.length===1?'':'s');
  $('wishlistList').innerHTML=displayed.length?displayed.map(w=>{
-  const k=wishlistKey(w),i=w.issue;
+  const k=wishlistKey(w),doc=window.AracnotecaNarrative?.entry(w.issue),i=window.AracnotecaNarrative?.issueView(w.issue)||w.issue;
   return '<article class="issueCard wishCard" data-wish="'+esc(k)+'"><div class="wishHead"><div><h3>'+esc(issueLabel(i))+'</h3><p>'+esc(i.title||'Título original pendiente de verificar')+'</p><div class="wishTags">'+tag(wishlistPriorities[w.priority]+' prioridad')+(w.purchaseOrder?tag('Orden '+w.purchaseOrder):'')+tag(wishlistStatuses[w.status])+tag(wishlistAppearances[w.appearance])+'</div></div></div>'+
   (w.editionNumber?'<p><strong>Colección Clásica Marvel · entrega #'+esc(w.editionNumber)+'</strong></p>':'')+
   (w.editionTitle?'<p class="muted">'+esc(w.editionTitle)+'</p>':'')+
-  '<details><summary>Ficha bibliográfica (sin spoilers)</summary><dl class="issueDetailRows">'+issueFields.filter(([f])=>!['notes','narrativeNotes'].includes(f)).map(([f,l])=>'<div><dt>'+esc(l)+'</dt><dd>'+esc(f==='category'?(issueCategory(i)==='guest'?'Aparición':'Serie arácnida'):(i[f]||'Sin verificar'))+'</dd></div>').join('')+'</dl>'+(w.source?'<p><a href="'+esc(w.source)+'" target="_blank" rel="noopener noreferrer">Fuente bibliográfica</a></p>':'')+'</details>'+
+  '<details><summary>Ficha bibliográfica (sin spoilers)</summary><dl class="issueDetailRows">'+issueFields.filter(([f])=>!['notes','narrativeNotes'].includes(f)).map(([f,l])=>'<div><dt>'+esc(l)+'</dt><dd>'+esc(f==='category'?(issueCategory(i)==='guest'?'Aparición':'Serie arácnida'):(i[f]||'Sin verificar'))+'</dd></div>').join('')+(doc?.bibliographicNotes?'<div><dt>Observaciones bibliográficas</dt><dd>'+esc(doc.bibliographicNotes)+'</dd></div>':'')+'</dl>'+(w.source?'<p><a href="'+esc(w.source)+'" target="_blank" rel="noopener noreferrer">Fuente bibliográfica</a></p>':'')+'</details>'+
   '<div class="issueActions"><button type="button" class="secondary" data-wish-action="edit" data-wish-key="'+esc(k)+'">Editar ficha</button>'+
   '<button type="button" class="secondary" data-wish-action="order" data-wish-key="'+esc(k)+'">'+(w.status==='ordered'?'Volver a pendiente':'Marcar encargada')+'</button>'+
   '<button type="button" data-wish-action="acquire" data-wish-key="'+esc(k)+'">✓ Adquirida</button>'+
