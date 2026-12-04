@@ -1344,5 +1344,20 @@ window.ARACNOTECA_CHARACTERS=[
         "5"
       ]
     ]
+  },
+  {
+    "id": "canon:ben-parker",
+    "name": "Ben Parker",
+    "alias": "Tío Ben, Uncle Ben",
+    "kind": "Secundario",
+    "earth": "616",
+    "summary": "Tío de Peter Parker, a quien cría junto con May Parker. Es una figura fundamental en su formación personal.",
+    "references": [
+      [
+        "Amazing Fantasy",
+        1961,
+        "15"
+      ]
+    ]
   }
 ];
