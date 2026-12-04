@@ -18,7 +18,39 @@
       "inker": "Keith Williams",
       "colorist": "Bob Sharen",
       "category": "main",
-      "notes": "Fecha de portada: octubre de 1989. Edición española: Spiderman vol. 1 #227, Cómics Forum / Planeta-DeAgostini, 15/02/1991, 32 páginas + cubiertas, 175 pesetas; ISBN impreso 84-395-0284-2. La mancheta impresa indica por error Web of Spider-Man #54 (X/89); la correspondencia de Universo Marvel identifica #55, Showdown (Confrontación), 22 páginas. Incluye además Petey (Fred Hembeck, 3 páginas) y tres páginas humorísticas de Web of Spider-Man Annual #5 (1989), no el anual completo. El material parcial no se cuenta como anual adquirido. Fuentes: https://fichas.universomarvel.com/esp/spf1227.html ; https://www.comics.org/issue/46870/ ; https://www.comics.org/issue/45570/ . Sin Legacy de Amazing Spider-Man."
+      "notes": "Fecha de portada: octubre de 1989. Edición española: Spiderman vol. 1 #227, Cómics Forum / Planeta-DeAgostini, 15/02/1991, 32 páginas + cubiertas, 175 pesetas; ISBN impreso 84-395-0284-2. La mancheta impresa indica por error Web of Spider-Man #54 (X/89); la correspondencia de Universo Marvel identifica #55, Showdown (Confrontación), 22 páginas. Incluye además Petey (Fred Hembeck, 3 páginas) y tres páginas humorísticas de Web of Spider-Man Annual #5 (1989), registradas por separado como 5.3 y 5.4, no el anual completo. El material parcial no se cuenta como anual adquirido. Fuentes: https://fichas.universomarvel.com/esp/spf1227.html ; https://www.comics.org/issue/46870/ ; https://www.comics.org/issue/45570/ . Sin Legacy de Amazing Spider-Man."
+    },
+    {
+      "series": "Web of Spider-Man Annual",
+      "seriesYear": "1985",
+      "year": "1989",
+      "onSaleDate": "1989-06-27",
+      "onSaleSource": "https://www.xowcomics.com/issue_stories.htm?issue_id=45570",
+      "writer": "Fred Hembeck",
+      "artist": "Fred Hembeck",
+      "inker": "Fred Hembeck",
+      "category": "main",
+      "number": "5.3",
+      "earth": "77640",
+      "title": "Petey: The Adventures of Peter Parker Before He Became Spider-Man!",
+      "translatedTitle": "Petey",
+      "notes": "Tercera historieta del anual #5 (3 páginas), completa en Spiderman Forum vol. 1 #227. Identificador interno 5.3; no es una numeración editorial original ni acredita el anual entero. Hembeck-verse, Tierra-77640. Color atribuido con duda a Bob Sharen por GCD, no asentado como seguro."
+    },
+    {
+      "series": "Web of Spider-Man Annual",
+      "seriesYear": "1985",
+      "year": "1989",
+      "onSaleDate": "1989-06-27",
+      "onSaleSource": "https://www.xowcomics.com/issue_stories.htm?issue_id=45570",
+      "writer": "Fred Hembeck",
+      "artist": "Fred Hembeck",
+      "inker": "Fred Hembeck",
+      "category": "main",
+      "number": "5.4",
+      "earth": "sin determinar",
+      "title": "Spider-Man's Most Dubious…",
+      "translatedTitle": "Los accesorios, amigos y enemigos, y situaciones más dudosos de Spiderman",
+      "notes": "Cuarta pieza del anual #5, tres páginas humorísticas completas en Forum #227. Identificador interno 5.4; no acredita el anual entero. Retrospectiva humorística: Tierra no confirmada; no convertir sus referencias en acontecimientos canónicos ni apariciones de Tierra-616. Color atribuido con duda a Bob Sharen por GCD."
     }
   ]
 }

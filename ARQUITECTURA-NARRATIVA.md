@@ -31,3 +31,7 @@ Para las fichas migradas la descripción documental no se edita desde la ficha p
 Investigar números registrados y pendientes de compra. Verificar datos bibliográficos, apariciones y hechos contra fuentes específicas del número, preferentemente fuentes primarias e índices fiables. No usar biografías completas sin rastrear el número de revelación. Reportar cobertura y dudas sin narrar spoilers al usuario. No publicar información personal, ni afirmar exhaustividad sin comprobación.
 
 Prueba piloto: Foswell, basada en las observaciones ya registradas, no en una investigación externa nueva. Queda por auditar los perfiles heredados, los datos bibliográficos y sus posibles adelantos. El motor exige propiedad y lectura exactas; si se desmarca o retira una historieta, vuelve a ocultar los hechos correspondientes. No hay protección frente a inspección deliberada de archivos públicos o respaldos. La base se descarga con el service worker y funciona sin conexión una vez instalada la versión.
+
+## Regla permanente de incorporación
+
+Aplicar [AGENTS.md](AGENTS.md) en toda nueva adquisición o ficha pendiente. Los relatos parciales de un anual se distinguen mediante número.orden interno, con lectura independiente. No se registra el número completo si no se posee. Ejemplo: 5.3 y 5.4 corresponden a la tercera y cuarta pieza del anual #5; no son numeraciones editoriales. Si no se puede confirmar Tierra, usar `sin determinar` y abstenerse de ligar hechos canónicos.

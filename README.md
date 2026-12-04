@@ -131,3 +131,7 @@ La versión 1.19 también prepara **Amazing Spider-Man #5 (1963)** como historie
 - Los perfiles editados y personalizados se conservan en `characters[]` del mismo perfil IndexedDB, respaldo JSON y sincronización con Firebase/Google; se reutiliza `schemaVersion: 1` y la misma base existente. Se incorporan al proceso de fusión local/remota sin publicar datos personales en el repositorio.
 - El módulo `characters.js` y su interfaz se incluyen en caché offline de la PWA `v1.20.0`. Ninguna conexión externa es necesaria para buscar o consultar los perfiles precargados y los guardados.
 - **Precaución:** el contenido narrativo que escriba personalmente el lector es responsabilidad del lector. Las biografías incorporadas no se extraen automáticamente de Marvel; para añadir información de una historieta nueva primero se la debe marcar como leída y vincular a la ficha.
+
+## Protocolo permanente de investigación
+
+Consultar [AGENTS.md](AGENTS.md) y [ARQUITECTURA-NARRATIVA.md](ARQUITECTURA-NARRATIVA.md) antes de incorporar cualquier historieta. La versión 1.26.2 incorpora las observaciones documentales de tres piezas de Forum #227, con lectura independiente para las dos piezas del anual #5, y distingue el Hembeck-verse de Tierra-616.
