@@ -1,4 +1,24 @@
 {
   "schemaVersion": 1,
-  "books": []
+  "books": [],
+  "manualIssues": [
+    {
+      "series": "Web of Spider-Man",
+      "seriesYear": "1985",
+      "number": "55",
+      "earth": "616",
+      "title": "Showdown",
+      "translatedTitle": "Confrontación",
+      "year": "1989",
+      "onSaleDate": "1989-06-13",
+      "onSaleSource": "https://www.xowcomics.com/issue_stories.htm?issue_id=46870",
+      "arc": "Lobo Brothers Gang War",
+      "writer": "Gerry Conway",
+      "artist": "Alex Saviuk",
+      "inker": "Keith Williams",
+      "colorist": "Bob Sharen",
+      "category": "main",
+      "notes": "Fecha de portada: octubre de 1989. Edición española: Spiderman vol. 1 #227, Cómics Forum / Planeta-DeAgostini, 15/02/1991, 32 páginas + cubiertas, 175 pesetas; ISBN impreso 84-395-0284-2. La mancheta impresa indica por error Web of Spider-Man #54 (X/89); la correspondencia de Universo Marvel identifica #55, Showdown (Confrontación), 22 páginas. Incluye además Petey (Fred Hembeck, 3 páginas) y tres páginas humorísticas de Web of Spider-Man Annual #5 (1989), no el anual completo. El material parcial no se cuenta como anual adquirido. Fuentes: https://fichas.universomarvel.com/esp/spf1227.html ; https://www.comics.org/issue/46870/ ; https://www.comics.org/issue/45570/ . Sin Legacy de Amazing Spider-Man."
+    }
+  ]
 }
