@@ -149,3 +149,7 @@ Activación voluntaria en el perfil/dispositivo actual mediante el fragmento `#w
 ## Versión 1.27.2 — Wrapped: portada clásica
 
 Rediseño exclusivo de la tarjeta PNG: rojo saturado, azul vivo, tinta negra, trama de puntos, telaraña geométrica, titular de historieta y cuadrícula de viñetas. Se conservan recuentos, acceso experimental, fecha de captura, exportación y diseño general de la aplicación. Sin dependencias gráficas externas.
+
+## Versión 1.27.3 — Ajuste de textos de la tarjeta
+
+La cabecera de la imagen dice únicamente ARACNOTECA y el pie TU UNIVERSO ARÁCNIDO. Se conserva el diseño, el aviso de colección acumulada y el funcionamiento experimental.

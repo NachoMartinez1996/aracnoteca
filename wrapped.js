@@ -34,7 +34,7 @@ function draw(canvas,s){
  for(const radius of [55,108,178,265,375,510,660]){c.beginPath();for(let i=0;i<=16;i++){const a=i*Math.PI/8,x=Math.cos(a)*radius,y=Math.sin(a)*radius;i?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();}
  c.restore();
  // White cover masthead, year badge and bold two-line headline.
- panel(48,45,535,66,paper);txt('ARACNOTECA / WRAPPED',68,90,31,900,ink,495);
+ panel(48,45,535,66,paper);txt('ARACNOTECA',68,90,31,900,ink,495);
  poly([[829,42],[1030,42],[1030,122],[818,122]],paper);txt(s.year,845,100,53,900,blue,163);
  c.save();c.translate(60,211);c.rotate(-.045);
  txt('UN AÑO ENTRE',4,3,83,950,ink,915,13,true);
@@ -67,7 +67,7 @@ function draw(canvas,s){
  rect(0,1306,W,134,ink);
  txt('Colección acumulada · no son lecturas fechadas en el año',55,1347,27,600,paper,970);
  rect(55,1364,970,4,red);
- txt('ARACNOTECA  /  TU UNIVERSO ARÁCNIDO',55,1410,29,900,paper,970);
+ txt('TU UNIVERSO ARÁCNIDO',55,1410,29,900,paper,970);
  // Printed-cover edge, without changing the exported 1080 × 1440 dimensions.
  c.strokeStyle=ink;c.lineWidth=12;c.strokeRect(6,6,W-12,H-12);
 }
