@@ -145,3 +145,7 @@ Otros medios → Series animadas contiene once series televisivas arácnidas, en
 ## Versión 1.27.1 — Wrapped experimental
 
 Activación voluntaria en el perfil/dispositivo actual mediante el fragmento `#wrapped-preview` en la URL de Aracnoteca; aparece Más → Mi Wrapped · prueba. Se puede ocultar desde el diálogo. No es una autorización de seguridad: el código es público, no hay datos personales publicados ni acceso a otros perfiles. La tarjeta PNG se genera localmente desde las estadísticas acumuladas al momento de previsualizar, compartir o descargar; no deduce fechas de lectura ni modifica el catálogo. El 1 de enero rotula el año anterior, pero mantiene la fecha real de la captura. Se incluyen historietas únicas, leídas/pendientes, series, Tierras, personajes desbloqueados, compras pendientes, películas vistas, videojuegos completados y episodios vistos. No se necesita migración ni sincronizar el ajuste experimental. El uso offline depende de la actualización del service worker. Compartir archivos depende del navegador; descargar PNG es la alternativa.
+
+## Versión 1.27.2 — Wrapped: portada clásica
+
+Rediseño exclusivo de la tarjeta PNG: rojo saturado, azul vivo, tinta negra, trama de puntos, telaraña geométrica, titular de historieta y cuadrícula de viñetas. Se conservan recuentos, acceso experimental, fecha de captura, exportación y diseño general de la aplicación. Sin dependencias gráficas externas.

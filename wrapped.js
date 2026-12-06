@@ -13,29 +13,63 @@ const nf=new Intl.NumberFormat('es-AR');
 function draw(canvas,s){
  canvas.width=1080;canvas.height=1440;
  const c=canvas.getContext('2d');if(!c)throw Error('No se pudo crear la imagen.');
- const W=1080,H=1440;
- const bg=c.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#101a32');bg.addColorStop(.58,'#182a4e');bg.addColorStop(1,'#471a31');c.fillStyle=bg;c.fillRect(0,0,W,H);
- // Original geometric comic-book motifs, no external images or fonts.
- c.save();c.translate(950,55);c.strokeStyle='#ffb0ba';c.globalAlpha=.20;c.lineWidth=3;
- for(let i=0;i<12;i++){const a=i*Math.PI/6;c.beginPath();c.moveTo(0,0);c.lineTo(Math.cos(a)*700,Math.sin(a)*700);c.stroke();}
- for(const radius of [70,120,190,280,390,510,650]){c.beginPath();for(let i=0;i<=12;i++){const a=i*Math.PI/6;const x=Math.cos(a)*radius,y=Math.sin(a)*radius;i?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();}c.restore();
- c.fillStyle='#ef4760';c.fillRect(0,0,20,H);c.fillRect(64,66,110,10);
- const txt=(str,x,y,size,weight=700,color='#fff',max=950)=>{c.fillStyle=color;c.font=weight+' '+size+'px system-ui, sans-serif';c.textBaseline='alphabetic';c.fillText(String(str),x,y,max);};
- const panel=(x,y,w,h)=>{c.fillStyle='#10182eea';c.fillRect(x,y,w,h);c.strokeStyle='#667a9d';c.lineWidth=2;c.strokeRect(x+.5,y+.5,w-1,h-1);};
- txt('ARACNOTECA  /  WRAPPED',65,130,33,800,'#ff9dac');
- txt(s.year,65,275,145,900);
- txt('UN AÑO ENTRE',65,352,64,900);txt('TELARAÑAS',65,421,73,900,'#ff687d');
- txt('Mi colección al '+s.date,65,475,33,600,'#dbe5f7');
- panel(64,518,952,322);
- txt(nf.format(s.total),92,650,108,900);txt('HISTORIETAS ÚNICAS',96,697,32,800,'#dbe5f7');
- c.fillStyle='#32435f';c.fillRect(96,728,888,19);c.fillStyle='#ff687d';c.fillRect(96,728,888*s.percent/100,19);
- txt(nf.format(s.read)+' leídas',96,799,37,800,'#fff',400);
- c.textAlign='right';txt(nf.format(s.pending)+' pendientes · '+s.percent+' %',984,799,34,700,'#dbe5f7',470);c.textAlign='left';
- const metrics=[[s.main,'De series arácnidas'],[s.guest,'Apariciones'],[s.series,'Series originales'],[s.earths,'Tierras registradas'],[s.characters,'Personajes conocidos'],[s.wishlist,'Compras pendientes'],[s.films,'Películas vistas'],[s.games,'Videojuegos completados'],[s.episodes,'Episodios vistos']];
- // 3 × 3 grid; roomy enough for the longest labels on small screens.
- metrics.forEach(([n,label],i)=>{const x=64+(i%3)*320,y=864+Math.floor(i/3)*142;panel(x,y,312,132);txt(nf.format(n),x+20,y+68,52,850,'#ff9dac',270);txt(label,x+20,y+108,24,650,'#e8eefb',272);});
- txt('Colección acumulada · no son lecturas fechadas en el año',64,1340,28,550,'#dbe5f7');
- txt('ARACNOTECA  •  TU UNIVERSO ARÁCNIDO',64,1398,25,800,'#ff9dac');
+ const W=1080,H=1440,red='#E31824',blue='#075DE2',deep='#0045B8',ink='#101820',paper='#FFFFFF';
+ const rect=(x,y,w,h,fill)=>{c.fillStyle=fill;c.fillRect(x,y,w,h);};
+ const poly=(points,fill,stroke=ink,line=5)=>{c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=line;c.lineJoin='round';c.stroke();}};
+ const dots=(x,y,w,h,step,r,color)=>{c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.fillStyle=color;for(let j=0;j<h;j+=step)for(let i=0;i<w;i+=step){c.beginPath();c.arc(x+i+(j/step%2)*step/2,y+j,r,0,Math.PI*2);c.fill();}c.restore();};
+ const txt=(value,x,y,size,weight=800,color=paper,max=950,outline=0,italic=false)=>{
+  const t=String(value);c.textBaseline='alphabetic';c.font=(italic?'italic ':'')+weight+' '+size+'px system-ui, sans-serif';
+  while(c.measureText(t).width>max&&size>12){size--;c.font=(italic?'italic ':'')+weight+' '+size+'px system-ui, sans-serif';}
+  if(outline){c.strokeStyle=ink;c.lineWidth=outline;c.lineJoin='round';c.strokeText(t,x,y,max);}
+  c.fillStyle=color;c.fillText(t,x,y,max);
+ };
+ const panel=(x,y,w,h,fill)=>{rect(x+7,y+8,w,h,ink);rect(x,y,w,h,fill);c.strokeStyle=ink;c.lineWidth=5;c.strokeRect(x,y,w,h);};
+ // Saturated classic costume colors, original ink web and offset-print dots.
+ rect(0,0,W,H,blue);
+ dots(0,0,W,H,21,2.5,'#003E9F');
+ poly([[0,0],[W,0],[W,388],[0,490]],red,null);
+ c.save();c.beginPath();c.rect(0,0,W,485);c.clip();
+ c.translate(1010,12);c.strokeStyle=ink;c.globalAlpha=.32;c.lineWidth=4;
+ for(let i=0;i<16;i++){const a=i*Math.PI/8;c.beginPath();c.moveTo(0,0);c.lineTo(Math.cos(a)*800,Math.sin(a)*800);c.stroke();}
+ for(const radius of [55,108,178,265,375,510,660]){c.beginPath();for(let i=0;i<=16;i++){const a=i*Math.PI/8,x=Math.cos(a)*radius,y=Math.sin(a)*radius;i?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();}
+ c.restore();
+ // White cover masthead, year badge and bold two-line headline.
+ panel(48,45,535,66,paper);txt('ARACNOTECA / WRAPPED',68,90,31,900,ink,495);
+ poly([[829,42],[1030,42],[1030,122],[818,122]],paper);txt(s.year,845,100,53,900,blue,163);
+ c.save();c.translate(60,211);c.rotate(-.045);
+ txt('UN AÑO ENTRE',4,3,83,950,ink,915,13,true);
+ txt('UN AÑO ENTRE',0,0,83,950,paper,915,8,true);
+ txt('TELARAÑAS',4,109,126,950,ink,950,15,true);
+ txt('TELARAÑAS',0,102,126,950,paper,950,8,true);
+ c.restore();
+ panel(55,368,770,66,deep);txt('Mi colección al '+s.date,76,411,34,750,paper,727);
+ // The primary reading panel is deliberately the largest statistic.
+ panel(55,482,970,306,paper);
+ rect(55,482,970,54,ink);txt('MI UNIVERSO EN NÚMEROS',80,519,30,900,paper,918);
+ txt(nf.format(s.total),80,649,115,950,red,570,0,true);
+ txt('HISTORIETAS ÚNICAS',86,692,31,900,ink,590);
+ // Read progress, with both text values kept visible even at zero or 100%.
+ panel(758,555,239,135,blue);
+ c.textAlign='center';txt(s.percent+' %',877,624,52,900,paper,212);txt('LEÍDAS',877,665,26,850,paper,205);c.textAlign='left';
+ rect(85,711,910,19,blue);rect(85,711,910*s.percent/100,19,red);
+ c.strokeStyle=ink;c.lineWidth=3;c.strokeRect(85,711,910,19);
+ txt(nf.format(s.read)+' leídas',85,765,35,850,ink,425);
+ c.textAlign='right';txt(nf.format(s.pending)+' pendientes',995,765,35,850,ink,440);c.textAlign='left';
+ // Comic-panel grid: short labels on two lines preserve mobile readability.
+ const metrics=[[s.main,'De series','arácnidas'],[s.guest,'Apariciones',''],[s.series,'Series','originales'],[s.earths,'Tierras','registradas'],[s.characters,'Personajes','conocidos'],[s.wishlist,'Compras','pendientes'],[s.films,'Películas','vistas'],[s.games,'Videojuegos','completados'],[s.episodes,'Episodios','vistos']];
+ metrics.forEach(([n,a,b],i)=>{
+  const x=55+(i%3)*326,y=819+Math.floor(i/3)*157,fill=(Math.floor(i/3)+i%3)%2===0?red:deep;
+  panel(x,y,310,142,fill);dots(x+217,y+7,85,55,14,2,fill===red?'#A60F18':'#00358C');
+  txt(nf.format(n),x+19,y+66,57,900,paper,268,3,true);
+  txt(a,x+20,y+101,29,750,paper,267);
+  if(b)txt(b,x+20,y+132,29,750,paper,267);
+ });
+ rect(0,1306,W,134,ink);
+ txt('Colección acumulada · no son lecturas fechadas en el año',55,1347,27,600,paper,970);
+ rect(55,1364,970,4,red);
+ txt('ARACNOTECA  /  TU UNIVERSO ARÁCNIDO',55,1410,29,900,paper,970);
+ // Printed-cover edge, without changing the exported 1080 × 1440 dimensions.
+ c.strokeStyle=ink;c.lineWidth=12;c.strokeRect(6,6,W-12,H-12);
 }
 function init(api){
  const menu=document.getElementById('moreNavMenu');if(!menu)return;
