@@ -45,7 +45,7 @@ function draw(canvas,s){
  panel(55,368,770,66,deep);txt('Mi colección al '+s.date,76,411,34,750,paper,727);
  // The primary reading panel is deliberately the largest statistic.
  panel(55,482,970,306,paper);
- rect(55,482,970,54,ink);txt('MI UNIVERSO EN NÚMEROS',80,519,30,900,paper,918);
+ rect(55,482,970,54,ink);txt('MI UNIVERSO ARÁCNIDO EN NÚMEROS',80,519,30,900,paper,918);
  txt(nf.format(s.total),80,649,115,950,red,570,0,true);
  txt('HISTORIETAS ÚNICAS',86,692,31,900,ink,590);
  // Read progress, with both text values kept visible even at zero or 100%.
@@ -65,9 +65,8 @@ function draw(canvas,s){
   if(b)txt(b,x+20,y+132,29,750,paper,267);
  });
  rect(0,1306,W,134,ink);
- txt('Colección acumulada · no son lecturas fechadas en el año',55,1347,27,600,paper,970);
- rect(55,1364,970,4,red);
- txt('TU UNIVERSO ARÁCNIDO',55,1410,29,900,paper,970);
+ rect(55,1330,970,4,red);
+ c.textAlign='center';txt('Colección acumulada · no son lecturas fechadas en el año',W/2,1386,27,600,paper,970);c.textAlign='left';
  // Printed-cover edge, without changing the exported 1080 × 1440 dimensions.
  c.strokeStyle=ink;c.lineWidth=12;c.strokeRect(6,6,W-12,H-12);
 }

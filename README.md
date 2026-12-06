@@ -153,3 +153,7 @@ Rediseño exclusivo de la tarjeta PNG: rojo saturado, azul vivo, tinta negra, tr
 ## Versión 1.27.3 — Ajuste de textos de la tarjeta
 
 La cabecera de la imagen dice únicamente ARACNOTECA y el pie TU UNIVERSO ARÁCNIDO. Se conserva el diseño, el aviso de colección acumulada y el funcionamiento experimental.
+
+## Versión 1.27.4 — Último ajuste de la tarjeta
+
+El título de estadísticas es MI UNIVERSO ARÁCNIDO EN NÚMEROS. Se elimina el lema repetido del pie y se centra el aviso de colección acumulada, sin alterar dimensiones, paleta ni datos.
