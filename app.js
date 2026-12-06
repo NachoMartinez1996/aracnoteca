@@ -86,6 +86,7 @@ function cloudUI(message){
  $('cloudLogout').disabled=profileSwitching||!uid||!cloudAuth||!navigator.onLine;
  $('cloudSync').disabled=profileSwitching||!connected||!navigator.onLine||cloudBusy;
  $('cloudAdopt').disabled=profileSwitching||!connected||!navigator.onLine||cloudBusy||!cloudReady;
+ window.aracnotecaWrappedUI?.refreshAccess();
 }
 function profileRecord(){return {library:syncData(state),base:profileBase,adopt:profileAdopt,revision:profileRevision};}
 async function loadLocalProfile(uid){
@@ -204,7 +205,7 @@ function seriesDisplay(series,year){let v=amazingVolume(series,year);return seri
 function rangeDisplay(r){let series=r[0].split(' (')[0],v=amazingVolume(series,r[4]);return v?r[0].replace(' ('+r[4]+')',' · Vol. '+v+' ('+r[4]+')'):r[0];}
 function issueLabel(i){return seriesDisplay(i.series,i.seriesYear)+' #'+i.number;}
 function tag(t){return `<span class="tag">${esc(t)}</span>`;}
-function render(){renderIssues();renderWishlist();renderGames();renderFilms();renderAnimatedSeries();renderCharacters();reverse();const preview=$('characterPreview');if(preview?.open){const c=characterRows().find(x=>x.id===preview.dataset.characterId);if(c)$('characterPreviewContent').innerHTML=characterPreviewMarkup(c);else{preview.dataset.fromIssue='no';preview.close();}}if($('issueDetails')?.open&&detailKey){const g=grouped().find(x=>x.key===detailKey);if(g){$('issueDetailBody').innerHTML=issueDetailMarkup(g);$('issueDetailStatus').textContent=state.read?.[g.key]===true?'✓ Leída':'Pendiente de lectura';$('issueDetailRead').textContent=state.read?.[g.key]===true?'Marcar pendiente':'Marcar leída';}}}
+function render(){renderIssues();renderWishlist();renderGames();renderFilms();renderAnimatedSeries();renderCharacters();reverse();window.aracnotecaWrappedUI?.refresh();const preview=$('characterPreview');if(preview?.open){const c=characterRows().find(x=>x.id===preview.dataset.characterId);if(c)$('characterPreviewContent').innerHTML=characterPreviewMarkup(c);else{preview.dataset.fromIssue='no';preview.close();}}if($('issueDetails')?.open&&detailKey){const g=grouped().find(x=>x.key===detailKey);if(g){$('issueDetailBody').innerHTML=issueDetailMarkup(g);$('issueDetailStatus').textContent=state.read?.[g.key]===true?'✓ Leída':'Pendiente de lectura';$('issueDetailRead').textContent=state.read?.[g.key]===true?'Marcar pendiente':'Marcar leída';}}}
 
 // A character is only visible when at least one linked issue is IN the catalogue AND marked as read.
 // This avoids unlocking profiles from mere ownership, and prevents spoilers if a reading mark is removed.
@@ -830,4 +831,18 @@ function initPaste(){let pending=null,busy=false;const clear=()=>{pending=null;$
   $('repoImport').onclick=async()=>{let btn=$('repoImport'),status=$('repoStatus');btn.disabled=true;try{let res=await fetch('./fichas.json',{cache:'no-store'});if(!res.ok)throw Error('No se pudo consultar el archivo del repositorio.');let incoming=decodeImport(await res.json()).manualIssues;if(!incoming.length){status.textContent='No hay fichas disponibles.';return;}let fresh=incoming.filter(i=>!grouped().some(g=>g.key===issueKey(i)));if(!await window.PWADialogs.confirm('¿Incorporar las fichas del repositorio? '+fresh.length+' historietas nuevas. Las existentes solo completarán campos vacíos.'))return;let r=await mergeIssues(incoming);status.textContent=r.added+' incorporadas · '+r.skipped+' ya registradas.';}catch(e){status.textContent='No se pudo importar: '+e.message;}finally{btn.disabled=false;}};
 }
 
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false;});$('install').onclick=async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;$('install').hidden=true;}};window.addEventListener('appinstalled',()=>$('install').hidden=true);init();
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false;});$('install').onclick=async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;$('install').hidden=true;}};window.addEventListener('appinstalled',()=>$('install').hidden=true);init().then(()=>{
+ if(!db)return;
+ window.aracnotecaWrappedUI=window.AracnotecaWrapped?.init({
+  profile:()=>activeUid||'guest',
+  ready:()=>!!db&&!profileSwitching,
+  notify:toast,
+  snapshot:date=>window.AracnotecaWrapped.summarize(grouped().map(g=>({key:g.key,seriesKey:seriesName(g.issue.series)+'|'+g.issue.seriesYear,earth:g.issue.earth,category:issueCategory(g.issue)})),state.read,{
+   characters:characterRows().length,
+   wishlist:(state.wishlist||[]).length,
+   films:(state.films||[]).filter(f=>f.status==='watched').length,
+   games:(state.games||[]).filter(g=>['finished','platinum'].includes(g.status)).length,
+   episodes:animatedCatalog.reduce((n,show)=>n+seriesCounts(show,state.seriesSeen||{}).seen,0)
+  },date)
+ });
+});
