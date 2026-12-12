@@ -144,3 +144,62 @@ nav.mainNav .navDropdownMenu button:hover:not(.active){background:var(--soft);fi
 
 /* Evolución narrativa: solo hechos desbloqueados */
 .characterTimeline{display:grid;gap:8px;max-height:360px;overflow:auto;padding:8px 2px}.characterTimeline article{border-left:3px solid var(--blue);padding:7px 10px;background:var(--bg);border-radius:5px}.characterTimeline article p{margin:0 0 8px}.characterTimeline button{white-space:normal;text-align:left}.issueDetailRows dd{overflow-wrap:anywhere;white-space:pre-wrap}
+
+/* 1.27.5: identidad clásica experimental, común a todas las preferencias del sistema.
+   Los colores de marca coinciden con la tarjeta de balance.
+   El azul medio de lectura conserva contraste sin usar blanco puro de fondo. */
+:root{
+ color-scheme:dark;
+ --brand-red:#E31824;
+ --brand-blue:#075DE2;
+ --brand-deep:#0045B8;
+ --brand-ink:#101820;
+ --bg:#174A98;
+ --surface:#2763B3;
+ --ink:#FFFFFF;
+ --muted:#E3EEFF;
+ --line:#86B2F1;
+ --red:var(--brand-red);
+ --accent:var(--brand-blue);
+ --soft:#2059AA;
+ --blue:var(--brand-blue);
+ --blueInk:#FFFFFF;
+ --onBlue:#FFFFFF;
+ --action:var(--brand-red);
+ --shadow:0 4px 16px #10182026;
+}
+body{background:var(--bg);accent-color:var(--brand-blue)}
+header{
+ background-color:var(--brand-blue);
+ background-image:linear-gradient(112deg,var(--brand-red) 0%,var(--brand-red) 35%,var(--brand-blue) 35.3%,var(--brand-deep) 100%);
+ border-bottom-color:var(--brand-red);
+}
+.brand img{outline-color:#ffffffa0}
+header button.secondary{background:#fff;color:var(--brand-deep);border-color:#fff}
+nav,nav.mainNav{border-bottom-color:var(--brand-red)}
+nav button.active,.issueViews button[aria-pressed=true],
+nav.mainNav .mainNavInner>button.active,
+nav.mainNav .navDropdownToggle.active,
+nav.mainNav .navDropdownToggle[aria-expanded="true"]{
+ box-shadow:inset 0 -3px 0 var(--brand-red),inset 0 0 0 1px #ffffffb3;
+}
+nav.mainNav .navDropdownMenu button.active{box-shadow:inset 0 -3px 0 var(--brand-red)}
+.stat{border-top-color:var(--brand-blue)}
+.stat:nth-child(even){border-top-color:var(--brand-red)}
+.eyebrow{color:var(--ink);border-left:4px solid var(--brand-red);padding-left:7px}
+a{color:var(--ink);text-decoration-color:#c4deff;text-underline-offset:3px}
+button.danger,.missingNumber{color:var(--ink);border:2px solid var(--brand-red)}
+button.secondary{background:var(--soft);border-color:var(--line);color:var(--ink)}
+input,select,textarea{background:var(--soft);color:var(--ink)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{
+ outline-color:#fff;outline-offset:3px;
+}
+button:disabled{opacity:.65}
+.cover{background:var(--brand-deep);color:var(--ink)}
+.tag{background:var(--soft);color:var(--ink)}
+#toast{background:var(--brand-ink);color:var(--ink);border:1px solid var(--line)}
+dialog::backdrop{background:#101820b8}
+.numberStrip button.ownedNumber:not(.secondary):not(.danger){border:1px solid #ffffffa0}
+progress{accent-color:var(--brand-red)}
+::selection{background:var(--brand-red);color:#fff}
