@@ -35,3 +35,12 @@ Prueba piloto: Foswell, basada en las observaciones ya registradas, no en una in
 ## Regla permanente de incorporación
 
 Aplicar [AGENTS.md](AGENTS.md) en toda nueva adquisición o ficha pendiente. Los relatos parciales de un anual se distinguen mediante número.orden interno, con lectura independiente. No se registra el número completo si no se posee. Ejemplo: 5.3 y 5.4 corresponden a la tercera y cuarta pieza del anual #5; no son numeraciones editoriales. Si no se puede confirmar Tierra, usar `sin determinar` y abstenerse de ligar hechos canónicos.
+
+
+## Versión 1.28 — Importación documental
+
+Respaldo → seleccionar JSON → Actualizar información documental. Acepta el contrato de ARQUITECTURA-NARRATIVA.md: schemaVersion 1, issues y characters, incluso de números aún no adquiridos. No crea historietas ni modifica sus claves, compras, lectura, notas personales u otros medios. Los datos bibliográficos verificados se superponen a los anteriores; las observaciones se amplían por párrafos sin repetir coincidencias normalizadas; los hechos se deduplican por requisitos, campos y texto. No se realiza deduplicación semántica de paráfrasis. Las correcciones de identidad requieren revisión separada. Los archivos documentales seleccionados no muestran su contenido en el cuadro de texto. El motor mantiene los requisitos exactos de lectura.
+
+La documentación importada se guarda por perfil en el campo opcional documentary del respaldo schemaVersion 1, como mapa de registros JSON serializados individualmente (compatible con las restricciones de arrays de Firestore). Se combina con los documentos incluidos en el repositorio. Los respaldos antiguos siguen funcionando; Combinar y Reemplazar conservan la documentación existente y añaden la del respaldo. Se conserva el límite preventivo de 850.000 bytes de biblioteca completa: una actualización documental que lo exceda se rechaza antes de guardar. Actualizá todos los dispositivos antes de sincronizar. No cambia la estructura exterior ni las reglas de Firestore.
+
+Los personajes nuevos deben tener hechos de presentación con name y replaceLegacy true; no migrar perfiles heredados parcialmente. El orden se resuelve por fechas documentadas o numeración dentro de una misma serie; cuando faltan datos se conserva el orden aportado, y una investigación que cambie una evolución debe aportar su secuencia completa. Los JSON crudos y respaldos contienen spoilers: no abrirlos manualmente si se quiere evitarlos. La protección es de interfaz, no cifrado.

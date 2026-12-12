@@ -13,3 +13,6 @@ Antes de incorporar, investigar, editar o recomendar historietas, leer README.md
 
 ## Otros medios
 Las series animadas se mantienen en animated.js, con Tierra y datos de emisión verificados. Registrar únicamente progreso de visionado por emisión y temporada, sin resúmenes narrativos ni desbloqueos de la enciclopedia de historietas. No cambiar identificadores estables de episodios; documentar diferencias de numeración y recuentos parciales. Conservar seriesSeen en respaldo, sincronización y caché offline.
+
+## Investigaciones importables (1.28)
+Para investigaciones solicitadas a partir de un respaldo personal, entregar un JSON independiente con schemaVersion 1, issues y characters, según ARQUITECTURA-NARRATIVA.md. No publicar el respaldo ni modificar marcas de lectura. Usar IDs estables, fechas y hechos condicionados; si se migra un perfil, aportar la secuencia completa. Revisar límites de tamaño y cobertura.

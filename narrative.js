@@ -1605,7 +1605,9 @@ window.AracnotecaNarrative = (()=>{
  const clean=v=>String(v??'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const key=r=>Array.isArray(r)&&r.length===4&&r.every(v=>String(v??'').trim())?[clean(r[0]).replace(/^the /,'').replace(/\s*[-–]\s*/g,'-').replace(/\s*([/:])\s*/g,'$1'),String(Number(r[1])),clean(r[2]).replace(/^#/,'').replace(/^0+(?=\d)/,''),clean(r[3])].join('|'):'';
  const ref=i=>[i.series,i.seriesYear,i.number,i.earth];
- const database=()=>window.ARACNOTECA_DOCUMENTARY?.schemaVersion===1?window.ARACNOTECA_DOCUMENTARY:{issues:[],characters:[]};
+ let imported={};
+ const setDocumentary=map=>{imported=map||{};};
+ const database=()=>{const base=window.ARACNOTECA_DOCUMENTARY?.schemaVersion===1?window.ARACNOTECA_DOCUMENTARY:{issues:[],characters:[]};return window.AracnotecaDocuments?.database(base,imported)||base;};
  const index=issues=>new Map(issues.map(g=>[key(ref(g.issue)),g]).filter(([k])=>k));
  const entry=(i,db=database())=>(db.issues||[]).find(d=>key(d.ref)&&key(d.ref)===key(ref(i)))||null;
  const isRead=(r,byRef,read)=>{const k=key(r);const g=k?byRef.get(k):null;return !!g&&read?.[g.key]===true;};
@@ -1637,5 +1639,5 @@ window.AracnotecaNarrative = (()=>{
   if(!p.name)return null;
   return {...p,id:doc?.id||base?.id||saved?.id,earth,notes:saved?.notes||(!doc?.replaceLegacy?base?.notes:'')||'',issueKeys,allowed,facts,documentary:!!doc?.replaceLegacy};
  }
- return {key,ref,index,entry,isRead,unlocked,issueView,characterProjection,database};
+ return {key,ref,index,entry,isRead,unlocked,issueView,characterProjection,database,setDocumentary};
 })();
