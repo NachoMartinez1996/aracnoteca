@@ -161,3 +161,7 @@ El título de estadísticas es MI UNIVERSO ARÁCNIDO EN NÚMEROS. Se elimina el 
 ## Versión 1.27.5 — Identidad clásica experimental
 
 Paleta única para preferencias de sistema claras u oscuras: rojo #E31824 y azul #075DE2 de la tarjeta, azul profundo #0045B8, fondo #174A98 y superficies #2763B3. Textos blancos y secundarios #E3EEFF; se evita rojo como texto pequeño sobre azul. Actualiza meta theme-color y manifest; no modifica iconos, tarjeta PNG, almacenamiento ni comportamiento de la aplicación. La hoja anterior exacta se conserva en el commit d60781946052e43eaf58189323ce71d40477d27571a65a5c42fd9a16414dc914; para revertir, recuperar sus colores/CSS y manifest en un nuevo commit con una nueva versión de caché.
+
+## Versión 1.27.6 — Apariencia manual
+
+Selector Claro/Oscuro en el pie. Claro recupera la paleta original de 1.27.4 (fondo claro, tarjetas blancas, azul #154b9e y rojo anterior); Oscuro conserva exactamente la paleta azul viva de 1.27.5. Se elimina la dependencia de prefers-color-scheme en la interfaz y diálogos propios. Por defecto Oscuro para conservar la versión actual; la elección se aplica antes de cargar el CSS, se guarda en localStorage por navegador/dispositivo y funciona offline tras actualizar. No se sincroniza con Firebase ni altera la biblioteca, PNG o manifest de instalación (que conserva los colores de 1.27.5). La meta theme-color cambia con la elección; su efecto en barras del sistema depende del navegador. Los avisos de actualización conservan su diseño común.

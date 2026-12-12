@@ -13,7 +13,11 @@
  .pwa-native-dialog button{padding:10px 15px;border-radius:9px;border:1px solid #b3bdca;background:#fff;color:#172238;font:inherit;font-weight:650;cursor:pointer}
  .pwa-native-dialog button[data-confirm]{background:#164e9b;color:white;border-color:#164e9b}
  .pwa-native-dialog input {box-sizing:border-box;width:100%;padding:11px 12px;font:inherit;border:1px solid #929cae;border-radius:9px;background:#fff;color:#172238}
- @media(prefers-color-scheme:dark){.pwa-native-dialog{background:#192337;color:#fff;border-color:#59627a}.pwa-native-dialog p{color:#d8dce8}.pwa-native-dialog input{background:#111a2a;color:#fff;border-color:#59627a}.pwa-native-dialog button{background:#2b374e;color:#fff;border-color:#6b7590}.pwa-native-dialog button[data-confirm]{background:#3269c1;border-color:#3269c1}}
+ :root[data-theme="dark"] .pwa-native-dialog{background:var(--surface);color:var(--ink);border-color:var(--line)}
+ :root[data-theme="dark"] .pwa-native-dialog p{color:var(--muted)}
+ :root[data-theme="dark"] .pwa-native-dialog input{background:var(--soft);color:var(--ink);border-color:var(--line)}
+ :root[data-theme="dark"] .pwa-native-dialog button:not([data-confirm]){background:var(--soft);color:var(--ink);border-color:var(--line)}
+ :root[data-theme="dark"] .pwa-native-dialog button[data-confirm]{background:var(--action);color:#fff;border-color:var(--action)}
  `;
  document.head.appendChild(css);
  const dialog = document.createElement('dialog');
