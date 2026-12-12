@@ -91,6 +91,89 @@ window.ARACNOTECA_DOCUMENTARY = {
         "https://www.keycollectorcomics.com/issue/web-of-spider-man-annual-1-5%2C318575/",
         "https://www.nickperon.com/web-of-spiderman-1980s/web-of-spiderman-annual-5"
       ]
+    },
+    {
+      "ref": [
+        "Avengers",
+        1963,
+        "11",
+        "616"
+      ],
+      "bibliography": {
+        "title": "The Mighty Avengers Meet Spider-Man!",
+        "year": "1964",
+        "onSaleDate": "1964-10-08",
+        "onSaleSource": "https://www.comics.org/issue/18821/",
+        "writer": "Stan Lee",
+        "artist": "Don Heck",
+        "inker": "Chic Stone",
+        "colorist": "Stan Goldberg (atribuido, no confirmado)"
+      },
+      "bibliographicNotes": "Portada: diciembre de 1964. Relato de 20 páginas, revista original de 36 páginas, USD 0,12; rotulación interior de Sam Rosen. La autoría del dibujo de portada presenta atribuciones discrepantes; no confundirla con el dibujo interior confirmado de Don Heck. Sin Legacy arácnido. Edición argentina: Luppa, Colección Clásica Marvel #27, Avengers 3: ¡Los Nuevos Vengadores! No se verificó la traducción exacta del título ni la fecha de impresión local. No se asigna un arco editorial formal sin fuente.",
+      "narrativeNotes": "Los Vengadores se reúnen mientras Iron Man está ausente. Kang aprovecha la situación y envía desde el futuro una réplica mecánica de Spider-Man que se gana la confianza del equipo mediante una falsa pista sobre su compañero desaparecido. La máquina conduce a los héroes a una trampa en México y consigue neutralizarlos por separado. El verdadero Spider-Man interviene y derrota a su imitador, liberando al grupo. El episodio distingue al héroe real de la máquina; los recuerdos de enfrentamientos anteriores no son nuevos combates.",
+      "sources": [
+        "https://www.comics.org/issue/18821/",
+        "https://www.comixcatalog.com/issue/gcd-18821",
+        "https://www.mycomicshop.com/ajax/tab_issuecontent?IVID=7255281",
+        "https://www.keycollectorcomics.com/issue/avengers-1-11-2,26966/",
+        "https://www.captcancomics.ca/products/nov27-26-1621",
+        "https://spiderfan.org/review/comics/avengers/011.html",
+        "https://brihet.com.ar/producto/coleccion-clasica-de-marvel/"
+      ]
+    },
+    {
+      "ref": [
+        "Daredevil",
+        1964,
+        "16",
+        "616"
+      ],
+      "bibliography": {
+        "title": "Enter... Spider-Man",
+        "year": "1966",
+        "onSaleDate": "1966-03-03",
+        "onSaleSource": "https://www.comics.org/issue/20048/",
+        "writer": "Stan Lee",
+        "artist": "John Romita Sr.",
+        "inker": "Frank Giacoia"
+      },
+      "bibliographicNotes": "Portada: mayo de 1966; salida a la venta: 3 de marzo. Relato de 20 páginas, revista original de 36 páginas, USD 0,12; rotulación interior de Artie Simek. Stan Goldberg figura en créditos de color de portada; color interior sin confirmar. Primera ocasión publicada en que John Romita Sr. dibuja a Spider-Man en una historieta, antes de su etapa en Amazing Spider-Man. Primera parte de un relato en dos números (#16–17; denominación descriptiva, no arco editorial formal). Edición argentina: Luppa, Colección Clásica Marvel #49, Daredevil 4: ¡Llega Spider-Man! Traducción exacta y fecha de impresión local no verificadas. Sin Legacy arácnido.",
+      "narrativeNotes": "Un delincuente enmascarado organiza ataques contra Spider-Man mediante hombres disfrazados de Daredevil, para desviar la atención de sus propios planes de apoderarse de tecnología de un motor experimental. Peter interpreta los ataques como una traición del héroe. Matt, Foggy y Karen comentan las noticias. El malentendido termina enfrentando a los dos enmascarados y conduce a una situación peligrosa para Foggy cuando Spider-Man sigue la pista de Daredevil hasta el despacho. La resolución queda pendiente para el siguiente número.",
+      "sources": [
+        "https://www.comics.org/issue/20048/",
+        "https://www.comixcatalog.com/issue/gcd-20048",
+        "https://manwithoutfear.com/daredevil-volume-1/issue/16",
+        "https://spiderfan.org/review/comics/daredevil/016.html",
+        "https://brihet.com.ar/producto/coleccion-clasica-de-marvel/",
+        "https://13thdimension.com/1966s-daredevil-16-a-60th-anniversary-salute-to-the-first-time-john-romita-drew-spider-man/"
+      ]
+    },
+    {
+      "ref": [
+        "Daredevil",
+        1964,
+        "17",
+        "616"
+      ],
+      "bibliography": {
+        "title": "None Are So Blind..!",
+        "year": "1966",
+        "onSaleDate": "1966-04-05",
+        "onSaleSource": "https://www.comics.org/issue/20125/",
+        "writer": "Stan Lee",
+        "artist": "John Romita Sr.",
+        "inker": "Frank Giacoia"
+      },
+      "bibliographicNotes": "Portada: junio de 1966. Relato de 20 páginas, revista original de 36 páginas, USD 0,12; rotulación interior de Sam Rosen. Stan Goldberg consta como colorista de portada, no se ha confirmado el color interior. Segunda parte del relato iniciado en #16; sin nombre de arco editorial formal verificado. Edición argentina: Luppa, Colección Clásica Marvel #49, Daredevil 4: ¡Llega Spider-Man! Traducción exacta y fecha de impresión local no verificadas. Sin Legacy arácnido.",
+      "narrativeNotes": "Spider-Man sospecha que Foggy Nelson es Daredevil; Foggy permite que Karen lo crea para impresionarla. Matt procura proteger su identidad y recurre a J. Jonah Jameson para tender una trampa al criminal que robó los planos, difundiendo que necesita una fórmula de combustible. Los dos héroes dejan de combatir entre sí y se enfrentan a la banda en el edificio de World Motors. El jefe de los delincuentes consigue huir disfrazado de guardia. Peter no descubre la identidad civil de Daredevil.",
+      "sources": [
+        "https://www.comics.org/issue/20125/",
+        "https://www.comixcatalog.com/issue/gcd-20125",
+        "https://www.manwithoutfear.com/issuesinfo.cgi?issue=17",
+        "https://spiderfan.org/review/comics/daredevil/017.html",
+        "https://spiderfan.org/review/comics/daredevil/027.html",
+        "https://brihet.com.ar/producto/coleccion-clasica-de-marvel/"
+      ]
     }
   ],
   "characters": [
@@ -214,6 +297,24 @@ window.ARACNOTECA_DOCUMENTARY = {
           1985,
           "55",
           "616"
+        ],
+        [
+          "Avengers",
+          1963,
+          "11",
+          "616"
+        ],
+        [
+          "Daredevil",
+          1964,
+          "16",
+          "616"
+        ],
+        [
+          "Daredevil",
+          1964,
+          "17",
+          "616"
         ]
       ],
       "facts": [
@@ -234,6 +335,52 @@ window.ARACNOTECA_DOCUMENTARY = {
           "sources": [
             "https://spiderfan.org/review/comics/spiderman_web/055.html",
             "https://notblogx.blogspot.com/2010/10/web-of-spider-man-54-55-september.html"
+          ]
+        },
+        {
+          "requires": [
+            [
+              "Avengers",
+              1963,
+              "11",
+              "616"
+            ]
+          ],
+          "text": "Derrota a la réplica de Spider-Man y rescata a los Vengadores.",
+          "sources": [
+            "https://www.comics.org/issue/18821/",
+            "https://www.keycollectorcomics.com/issue/avengers-1-11-2,26966/"
+          ]
+        },
+        {
+          "requires": [
+            [
+              "Daredevil",
+              1964,
+              "16",
+              "616"
+            ]
+          ],
+          "text": "Es engañado por una banda que suplanta a Daredevil y acaba enfrentándose al héroe.",
+          "sources": [
+            "https://www.comics.org/issue/20048/",
+            "https://manwithoutfear.com/daredevil-volume-1/issue/16"
+          ]
+        },
+        {
+          "requires": [
+            [
+              "Daredevil",
+              1964,
+              "17",
+              "616"
+            ]
+          ],
+          "text": "Confunde a Foggy con Daredevil y termina colaborando con el auténtico héroe.",
+          "sources": [
+            "https://www.comics.org/issue/20125/",
+            "https://www.manwithoutfear.com/issuesinfo.cgi?issue=17",
+            "https://spiderfan.org/review/comics/daredevil/027.html"
           ]
         }
       ]
@@ -282,6 +429,18 @@ window.ARACNOTECA_DOCUMENTARY = {
           1985,
           "55",
           "616"
+        ],
+        [
+          "Daredevil",
+          1964,
+          "16",
+          "616"
+        ],
+        [
+          "Daredevil",
+          1964,
+          "17",
+          "616"
         ]
       ],
       "facts": [
@@ -302,6 +461,37 @@ window.ARACNOTECA_DOCUMENTARY = {
           "sources": [
             "https://spiderfan.org/review/comics/spiderman_web/055.html",
             "https://notblogx.blogspot.com/2010/10/web-of-spider-man-54-55-september.html"
+          ]
+        },
+        {
+          "requires": [
+            [
+              "Daredevil",
+              1964,
+              "16",
+              "616"
+            ]
+          ],
+          "text": "Participa en el episodio de las noticias sobre los héroes.",
+          "sources": [
+            "https://www.comics.org/issue/20048/",
+            "https://manwithoutfear.com/daredevil-volume-1/issue/16"
+          ]
+        },
+        {
+          "requires": [
+            [
+              "Daredevil",
+              1964,
+              "17",
+              "616"
+            ]
+          ],
+          "text": "Difunde por televisión una noticia como parte del plan de Daredevil.",
+          "sources": [
+            "https://www.comics.org/issue/20125/",
+            "https://www.manwithoutfear.com/issuesinfo.cgi?issue=17",
+            "https://spiderfan.org/review/comics/daredevil/027.html"
           ]
         }
       ]
@@ -826,6 +1016,587 @@ window.ARACNOTECA_DOCUMENTARY = {
           ]
         }
       ]
+    },
+    {
+      "id": "canon:daredevil",
+      "earth": "616",
+      "replaceLegacy": false,
+      "appearances": [
+        [
+          "Daredevil",
+          1964,
+          "16",
+          "616"
+        ],
+        [
+          "Daredevil",
+          1964,
+          "17",
+          "616"
+        ]
+      ],
+      "facts": [
+        {
+          "requires": [
+            [
+              "Daredevil",
+              1964,
+              "16",
+              "616"
+            ]
+          ],
+          "patch": {
+            "name": "Matt Murdock",
+            "alias": "Daredevil",
+            "kind": "Héroe",
+            "summary": "Abogado y héroe enmascarado; mantiene su identidad en secreto.",
+            "debut": "Daredevil #1 (1964)."
+          },
+          "text": "Matt Murdock se enfrenta a Spider-Man a raíz de una suplantación.",
+          "sources": [
+            "https://www.comics.org/issue/20048/",
+            "https://manwithoutfear.com/daredevil-volume-1/issue/16",
+            "https://marvel.fandom.com/wiki/Daredevil_Vol_1_1"
+          ]
+        },
+        {
+          "requires": [
+            [
+              "Daredevil",
+              1964,
+              "17",
+              "616"
+            ]
+          ],
+          "patch": {
+            "name": "Matt Murdock",
+            "alias": "Daredevil",
+            "kind": "Héroe",
+            "debut": "Daredevil #1 (1964)."
+          },
+          "text": "Busca proteger su identidad, utiliza una falsa noticia para atraer a la banda y colabora con Spider-Man.",
+          "sources": [
+            "https://www.comics.org/issue/20125/",
+            "https://www.manwithoutfear.com/issuesinfo.cgi?issue=17",
+            "https://spiderfan.org/review/comics/daredevil/027.html",
+            "https://marvel.fandom.com/wiki/Daredevil_Vol_1_1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canon:may-parker",
+      "earth": "616",
+      "replaceLegacy": false,
+      "appearances": [
+        [
+          "Daredevil",
+          1964,
+          "16",
+          "616"
+        ],
+        [
+          "Daredevil",
+          1964,
+          "17",
+          "616"
+        ]
+      ],
+      "facts": [
+        {
+          "requires": [
+            [
+              "Daredevil",
+              1964,
+              "16",
+              "616"
+            ]
+          ],
+          "text": "Aparece en la historia de Peter.",
+          "sources": [
+            "https://www.comics.org/issue/20048/",
+            "https://manwithoutfear.com/daredevil-volume-1/issue/16"
+          ]
+        },
+        {
+          "requires": [
+            [
+              "Daredevil",
+              1964,
+              "17",
+              "616"
+            ]
+          ],
+          "text": "Aparece en la continuación.",
+          "sources": [
+            "https://www.comics.org/issue/20125/",
+            "https://www.manwithoutfear.com/issuesinfo.cgi?issue=17",
+            "https://spiderfan.org/review/comics/daredevil/027.html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canon:foggy-nelson",
+      "earth": "616",
+      "replaceLegacy": true,
+      "appearances": [
+        [
+          "Daredevil",
+          1964,
+          "16",
+          "616"
+        ],
+        [
+          "Daredevil",
+          1964,
+          "17",
+          "616"
+        ]
+      ],
+      "facts": [
+        {
+          "requires": [
+            [
+              "Daredevil",
+              1964,
+              "16",
+              "616"
+            ]
+          ],
+          "patch": {
+            "name": "Foggy Nelson",
+            "kind": "Secundario",
+            "summary": "Abogado, compañero de Matt Murdock.",
+            "relationships": "Socio de Matt Murdock; trabaja con Karen Page.",
+            "debut": "Daredevil #1 (1964)."
+          },
+          "text": "Queda implicado en el conflicto de los héroes.",
+          "sources": [
+            "https://www.comics.org/issue/20048/",
+            "https://manwithoutfear.com/daredevil-volume-1/issue/16",
+            "https://www.comics.org/issue/211549/"
+          ]
+        },
+        {
+          "requires": [
+            [
+              "Daredevil",
+              1964,
+              "17",
+              "616"
+            ]
+          ],
+          "patch": {
+            "name": "Foggy Nelson",
+            "kind": "Secundario",
+            "summary": "Abogado, compañero de Matt Murdock.",
+            "relationships": "Socio de Matt Murdock; trabaja con Karen Page.",
+            "debut": "Daredevil #1 (1964)."
+          },
+          "text": "Deja que Karen piense que él es Daredevil.",
+          "sources": [
+            "https://www.comics.org/issue/20125/",
+            "https://www.manwithoutfear.com/issuesinfo.cgi?issue=17",
+            "https://spiderfan.org/review/comics/daredevil/027.html",
+            "https://www.comics.org/issue/211549/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canon:karen-page",
+      "earth": "616",
+      "replaceLegacy": true,
+      "appearances": [
+        [
+          "Daredevil",
+          1964,
+          "16",
+          "616"
+        ],
+        [
+          "Daredevil",
+          1964,
+          "17",
+          "616"
+        ]
+      ],
+      "facts": [
+        {
+          "requires": [
+            [
+              "Daredevil",
+              1964,
+              "16",
+              "616"
+            ]
+          ],
+          "patch": {
+            "name": "Karen Page",
+            "kind": "Secundaria",
+            "summary": "Secretaria del despacho de Nelson y Murdock.",
+            "relationships": "Trabaja con Matt y Foggy.",
+            "debut": "Daredevil #1 (1964)."
+          },
+          "text": "Comenta con sus compañeros los sucesos de los héroes.",
+          "sources": [
+            "https://www.comics.org/issue/20048/",
+            "https://manwithoutfear.com/daredevil-volume-1/issue/16",
+            "https://www.comics.org/issue/211549/"
+          ]
+        },
+        {
+          "requires": [
+            [
+              "Daredevil",
+              1964,
+              "17",
+              "616"
+            ]
+          ],
+          "patch": {
+            "name": "Karen Page",
+            "kind": "Secundaria",
+            "summary": "Secretaria del despacho de Nelson y Murdock.",
+            "relationships": "Trabaja con Matt y Foggy.",
+            "debut": "Daredevil #1 (1964)."
+          },
+          "text": "Recibe la impresión de que Foggy podría ser Daredevil.",
+          "sources": [
+            "https://www.comics.org/issue/20125/",
+            "https://www.manwithoutfear.com/issuesinfo.cgi?issue=17",
+            "https://spiderfan.org/review/comics/daredevil/027.html",
+            "https://www.comics.org/issue/211549/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canon:masked-marauder",
+      "earth": "616",
+      "replaceLegacy": true,
+      "appearances": [
+        [
+          "Daredevil",
+          1964,
+          "16",
+          "616"
+        ],
+        [
+          "Daredevil",
+          1964,
+          "17",
+          "616"
+        ]
+      ],
+      "facts": [
+        {
+          "requires": [
+            [
+              "Daredevil",
+              1964,
+              "16",
+              "616"
+            ]
+          ],
+          "patch": {
+            "name": "Masked Marauder",
+            "kind": "Villano",
+            "summary": "Delincuente enmascarado que organiza una banda y se vale de engaños y tecnología.",
+            "debut": "Daredevil #16 (1966)."
+          },
+          "text": "Debuta y utiliza impostores para enfrentar a los héroes.",
+          "sources": [
+            "https://www.comics.org/issue/20048/",
+            "https://manwithoutfear.com/daredevil-volume-1/issue/16"
+          ]
+        },
+        {
+          "requires": [
+            [
+              "Daredevil",
+              1964,
+              "17",
+              "616"
+            ]
+          ],
+          "patch": {
+            "name": "Masked Marauder",
+            "kind": "Villano",
+            "summary": "Delincuente enmascarado que organiza una banda y se vale de engaños y tecnología.",
+            "debut": "Daredevil #16 (1966)."
+          },
+          "text": "Sus planes son frustrados; escapa disfrazado de guardia.",
+          "sources": [
+            "https://www.comics.org/issue/20125/",
+            "https://www.manwithoutfear.com/issuesinfo.cgi?issue=17",
+            "https://spiderfan.org/review/comics/daredevil/027.html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canon:captain-america",
+      "earth": "616",
+      "replaceLegacy": true,
+      "appearances": [
+        [
+          "Avengers",
+          1963,
+          "11",
+          "616"
+        ]
+      ],
+      "facts": [
+        {
+          "requires": [
+            [
+              "Avengers",
+              1963,
+              "11",
+              "616"
+            ]
+          ],
+          "patch": {
+            "name": "Capitán América",
+            "kind": "Héroe",
+            "summary": "Miembro de los Vengadores, combate con un escudo."
+          },
+          "text": "Participa en el equipo que cae en la trampa del impostor.",
+          "sources": [
+            "https://www.comics.org/issue/18821/",
+            "https://www.keycollectorcomics.com/issue/avengers-1-11-2,26966/",
+            "https://www.captcancomics.ca/products/nov27-26-1621",
+            "https://marvel.fandom.com/wiki/Spider-Man_(Android)_(Earth-6311)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canon:thor",
+      "earth": "616",
+      "replaceLegacy": true,
+      "appearances": [
+        [
+          "Avengers",
+          1963,
+          "11",
+          "616"
+        ]
+      ],
+      "facts": [
+        {
+          "requires": [
+            [
+              "Avengers",
+              1963,
+              "11",
+              "616"
+            ]
+          ],
+          "patch": {
+            "name": "Thor",
+            "kind": "Héroe",
+            "summary": "Miembro de los Vengadores, portador de un martillo."
+          },
+          "text": "Combate al impostor junto con el equipo.",
+          "sources": [
+            "https://www.comics.org/issue/18821/",
+            "https://www.keycollectorcomics.com/issue/avengers-1-11-2,26966/",
+            "https://www.captcancomics.ca/products/nov27-26-1621",
+            "https://marvel.fandom.com/wiki/Spider-Man_(Android)_(Earth-6311)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canon:hank-pym",
+      "earth": "616",
+      "replaceLegacy": true,
+      "appearances": [
+        [
+          "Avengers",
+          1963,
+          "11",
+          "616"
+        ]
+      ],
+      "facts": [
+        {
+          "requires": [
+            [
+              "Avengers",
+              1963,
+              "11",
+              "616"
+            ]
+          ],
+          "patch": {
+            "name": "Hank Pym",
+            "alias": "Giant-Man",
+            "kind": "Héroe",
+            "summary": "Miembro de los Vengadores capaz de modificar su tamaño."
+          },
+          "text": "Participa en la búsqueda del compañero desaparecido.",
+          "sources": [
+            "https://www.comics.org/issue/18821/",
+            "https://www.keycollectorcomics.com/issue/avengers-1-11-2,26966/",
+            "https://www.captcancomics.ca/products/nov27-26-1621",
+            "https://marvel.fandom.com/wiki/Spider-Man_(Android)_(Earth-6311)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canon:janet-van-dyne",
+      "earth": "616",
+      "replaceLegacy": true,
+      "appearances": [
+        [
+          "Avengers",
+          1963,
+          "11",
+          "616"
+        ]
+      ],
+      "facts": [
+        {
+          "requires": [
+            [
+              "Avengers",
+              1963,
+              "11",
+              "616"
+            ]
+          ],
+          "patch": {
+            "name": "Janet Van Dyne",
+            "alias": "Wasp, Avispa",
+            "kind": "Heroína",
+            "summary": "Integrante de los Vengadores."
+          },
+          "text": "Participa en la misión del equipo.",
+          "sources": [
+            "https://www.comics.org/issue/18821/",
+            "https://www.keycollectorcomics.com/issue/avengers-1-11-2,26966/",
+            "https://www.captcancomics.ca/products/nov27-26-1621",
+            "https://marvel.fandom.com/wiki/Spider-Man_(Android)_(Earth-6311)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canon:rick-jones",
+      "earth": "616",
+      "replaceLegacy": true,
+      "appearances": [
+        [
+          "Avengers",
+          1963,
+          "11",
+          "616"
+        ]
+      ],
+      "facts": [
+        {
+          "requires": [
+            [
+              "Avengers",
+              1963,
+              "11",
+              "616"
+            ]
+          ],
+          "patch": {
+            "name": "Rick Jones",
+            "kind": "Secundario",
+            "summary": "Colaborador de los Vengadores."
+          },
+          "text": "Participa en los sucesos del equipo.",
+          "sources": [
+            "https://www.comics.org/issue/18821/",
+            "https://www.keycollectorcomics.com/issue/avengers-1-11-2,26966/",
+            "https://www.captcancomics.ca/products/nov27-26-1621",
+            "https://marvel.fandom.com/wiki/Spider-Man_(Android)_(Earth-6311)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canon:kang-6311",
+      "earth": "6311",
+      "replaceLegacy": true,
+      "appearances": [
+        [
+          "Avengers",
+          1963,
+          "11",
+          "616"
+        ]
+      ],
+      "facts": [
+        {
+          "requires": [
+            [
+              "Avengers",
+              1963,
+              "11",
+              "616"
+            ]
+          ],
+          "patch": {
+            "name": "Kang el Conquistador",
+            "kind": "Villano",
+            "summary": "Adversario de los Vengadores procedente del futuro, capaz de emplear tecnología de viaje temporal."
+          },
+          "text": "Construye y envía una réplica de Spider-Man para atacar al equipo.",
+          "sources": [
+            "https://www.comics.org/issue/18821/",
+            "https://www.keycollectorcomics.com/issue/avengers-1-11-2,26966/",
+            "https://www.captcancomics.ca/products/nov27-26-1621",
+            "https://marvel.fandom.com/wiki/Spider-Man_(Android)_(Earth-6311)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canon:spider-robot-6311",
+      "earth": "6311",
+      "replaceLegacy": true,
+      "appearances": [
+        [
+          "Avengers",
+          1963,
+          "11",
+          "616"
+        ]
+      ],
+      "facts": [
+        {
+          "requires": [
+            [
+              "Avengers",
+              1963,
+              "11",
+              "616"
+            ]
+          ],
+          "patch": {
+            "name": "Réplica robótica de Spider-Man",
+            "kind": "Villano",
+            "summary": "Imitación mecánica creada por Kang.",
+            "debut": "The Avengers #11 (1964)."
+          },
+          "text": "Se hace pasar por Spider-Man y derrota temporalmente a los Vengadores; el verdadero héroe la neutraliza.",
+          "sources": [
+            "https://www.comics.org/issue/18821/",
+            "https://www.keycollectorcomics.com/issue/avengers-1-11-2,26966/",
+            "https://www.captcancomics.ca/products/nov27-26-1621",
+            "https://marvel.fandom.com/wiki/Spider-Man_(Android)_(Earth-6311)"
+          ]
+        }
+      ]
     }
   ]
 };
@@ -853,7 +1624,8 @@ window.AracnotecaNarrative = (()=>{
   const sameEarth=k=>String(byKey.get(k)?.issue.earth)===earth;
   const legacy=doc?.replaceLegacy?[]:(base?.references||[]).map(r=>[...r.slice(0,3),earth]);
   const refs=[...legacy,...(doc?.appearances||[])];
-  const canonical=refs.map(r=>key(r)).filter(Boolean).map(k=>byRef.get(k)?.key).filter(k=>k&&sameEarth(k));
+  // Las apariciones documentadas llevan Tierra explícita de la historieta; pueden cruzar universos. Las heredadas y manuales siguen restringidas.
+  const canonical=refs.map(r=>key(r)).filter(Boolean).map(k=>byRef.get(k)?.key).filter(Boolean);
   const manual=(saved?.issueKeys||base?.issueKeys||[]).filter(k=>sameEarth(k));
   const issueKeys=[...new Set([...canonical,...manual])];
   const allowed=issueKeys.filter(k=>read?.[k]===true);

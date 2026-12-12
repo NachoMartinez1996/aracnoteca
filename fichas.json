@@ -51,6 +51,52 @@
       "title": "Spider-Man's Most Dubious…",
       "translatedTitle": "Los accesorios, amigos y enemigos, y situaciones más dudosos de Spiderman",
       "notes": "Cuarta pieza del anual #5, tres páginas humorísticas completas en Forum #227. Identificador interno 5.4; no acredita el anual entero. Retrospectiva humorística: Tierra no confirmada; no convertir sus referencias en acontecimientos canónicos ni apariciones de Tierra-616. Color atribuido con duda a Bob Sharen por GCD."
+    },
+    {
+      "series": "Avengers",
+      "seriesYear": "1963",
+      "number": "11",
+      "earth": "616",
+      "title": "The Mighty Avengers Meet Spider-Man!",
+      "year": "1964",
+      "onSaleDate": "1964-10-08",
+      "onSaleSource": "https://www.comics.org/issue/18821/",
+      "writer": "Stan Lee",
+      "artist": "Don Heck",
+      "inker": "Chic Stone",
+      "colorist": "Stan Goldberg (atribuido, no confirmado)",
+      "category": "guest",
+      "notes": "Luppa, Colección Clásica Marvel #27, Avengers 3: ¡Los Nuevos Vengadores!"
+    },
+    {
+      "series": "Daredevil",
+      "seriesYear": "1964",
+      "number": "16",
+      "earth": "616",
+      "title": "Enter... Spider-Man",
+      "year": "1966",
+      "onSaleDate": "1966-03-03",
+      "onSaleSource": "https://www.comics.org/issue/20048/",
+      "writer": "Stan Lee",
+      "artist": "John Romita Sr.",
+      "inker": "Frank Giacoia",
+      "category": "guest",
+      "notes": "Luppa, Colección Clásica Marvel #49, Daredevil 4: ¡Llega Spider-Man!"
+    },
+    {
+      "series": "Daredevil",
+      "seriesYear": "1964",
+      "number": "17",
+      "earth": "616",
+      "title": "None Are So Blind..!",
+      "year": "1966",
+      "onSaleDate": "1966-04-05",
+      "onSaleSource": "https://www.comics.org/issue/20125/",
+      "writer": "Stan Lee",
+      "artist": "John Romita Sr.",
+      "inker": "Frank Giacoia",
+      "category": "guest",
+      "notes": "Luppa, Colección Clásica Marvel #49, Daredevil 4: ¡Llega Spider-Man!"
     }
   ]
 }
