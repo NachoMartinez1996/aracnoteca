@@ -1407,6 +1407,28 @@ window.ARACNOTECA_DOCUMENTARY = {
             "https://www.captcancomics.ca/products/nov27-26-1621",
             "https://marvel.fandom.com/wiki/Spider-Man_(Android)_(Earth-6311)"
           ]
+        },
+        {
+          "requires": [
+            [
+              "Avengers",
+              1963,
+              "11",
+              "616"
+            ]
+          ],
+          "patch": {
+            "alias": "Donald Blake (identidad humana en esta etapa)",
+            "powers": "En esta etapa, conserva sus facultades de Thor mientras no permanezca separado de Mjolnir durante 60 segundos; al cumplirse ese plazo vuelve a su forma humana.",
+            "debut": "Journey into Mystery #83 (agosto de 1962, fecha de portada)."
+          },
+          "text": "Durante el combate necesita recuperar Mjolnir antes de que transcurran 60 segundos: de lo contrario se transforma en el médico Donald Blake y pierde sus facultades sobrehumanas. Es una limitación de esta etapa del personaje, no una regla universal de todas sus versiones.",
+          "sources": [
+            "https://spiderfan.org/review/comics/avengers/011.html",
+            "https://www.nickperon.com/avengers-1960s/avengers-11",
+            "https://www.comics.org/issue/18821/",
+            "https://www.comics.org/issue/17100/"
+          ]
         }
       ]
     },
