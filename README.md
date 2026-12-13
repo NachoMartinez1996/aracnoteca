@@ -193,3 +193,7 @@ Más → Mi Wrapped pasa a ser una opción permanente para todos los perfiles lo
 ## Versión 1.29.3 — Mi año en viñetas
 
 La opción permanente Más → Mi año en viñetas sustituye el nombre inglés de la función en el menú, diálogo, accesibilidad y título de compartir. El archivo PNG utiliza un nombre en español sin tildes. Se conserva el título de la tarjeta Un año entre telarañas, su diseño y los recuentos. Los identificadores internos del módulo se mantienen por compatibilidad.
+
+## Versión 1.29.4 — Mi año arácnido
+
+La función de balance acumulado se llama Mi año arácnido, un nombre que abarca historietas, películas, videojuegos y series animadas. Se actualizan menú, diálogo, accesibilidad, título al compartir y nombre del PNG. Se conserva la tarjeta Un año entre telarañas, su diseño y sus cálculos.

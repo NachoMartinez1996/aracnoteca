@@ -1,4 +1,4 @@
-/* Mi año en viñetas — función estable, local y de solo lectura. */
+/* Mi año arácnido — función estable, local y de solo lectura. */
 (() => {
 'use strict';
 function summarize(rows, read, extra, date) {
@@ -72,9 +72,9 @@ function draw(canvas,s){
 }
 function init(api){
  const menu=document.getElementById('moreNavMenu');if(!menu)return;
- const button=document.createElement('button');button.type='button';button.textContent='Mi año en viñetas';button.disabled=!api.ready();menu.append(button);
+ const button=document.createElement('button');button.type='button';button.textContent='Mi año arácnido';button.disabled=!api.ready();menu.append(button);
  const dialog=document.createElement('dialog');dialog.setAttribute('aria-labelledby','wrappedTitle');
- dialog.innerHTML='<div class="dialogHead"><h2 id="wrappedTitle">Mi año en viñetas</h2><button type="button" class="iconBtn" data-close aria-label="Cerrar">✕</button></div><p class="muted">Balance acumulado del perfil actual. Revisá los datos antes de compartir; no se atribuyen fechas de lectura ni adquisición.</p><div data-summary class="stats"></div><div class="wrapped-preview"><canvas aria-label="Vista previa de la tarjeta Mi año en viñetas" role="img" style="display:block;width:100%;height:auto;max-width:420px;margin:12px auto;border-radius:12px"></canvas></div><p data-status role="status" class="muted"></p><div class="dialogFoot" style="flex-wrap:wrap"><button type="button" class="secondary" data-refresh>Actualizar</button><button type="button" class="secondary" data-download>Descargar PNG</button><button type="button" data-share>Compartir tarjeta</button></div>';
+ dialog.innerHTML='<div class="dialogHead"><h2 id="wrappedTitle">Mi año arácnido</h2><button type="button" class="iconBtn" data-close aria-label="Cerrar">✕</button></div><p class="muted">Balance acumulado del perfil actual. Revisá los datos antes de compartir; no se atribuyen fechas de lectura ni adquisición.</p><div data-summary class="stats"></div><div class="wrapped-preview"><canvas aria-label="Vista previa de la tarjeta Mi año arácnido" role="img" style="display:block;width:100%;height:auto;max-width:420px;margin:12px auto;border-radius:12px"></canvas></div><p data-status role="status" class="muted"></p><div class="dialogFoot" style="flex-wrap:wrap"><button type="button" class="secondary" data-refresh>Actualizar</button><button type="button" class="secondary" data-download>Descargar PNG</button><button type="button" data-share>Compartir tarjeta</button></div>';
  document.body.append(dialog);
  const canvas=dialog.querySelector('canvas'),status=dialog.querySelector('[data-status]'),summary=dialog.querySelector('[data-summary]');
  function refreshAccess(){button.disabled=!api.ready();if(button.disabled&&dialog.open)dialog.close();}
@@ -88,13 +88,13 @@ function init(api){
   draw(canvas,s);return s;
  }
  function show(){try{current();status.textContent='';if(!dialog.open)dialog.showModal();}catch(e){api.notify(e.message);}}
- function png(){const s=current();const raw=atob(canvas.toDataURL('image/png').split(',')[1]);const bytes=Uint8Array.from(raw,x=>x.charCodeAt(0));const blob=new Blob([bytes],{type:'image/png'});return {blob,name:'aracnoteca-mi-ano-en-vinetas-'+s.date.split('/').reverse().join('-')+'.png'};}
+ function png(){const s=current();const raw=atob(canvas.toDataURL('image/png').split(',')[1]);const bytes=Uint8Array.from(raw,x=>x.charCodeAt(0));const blob=new Blob([bytes],{type:'image/png'});return {blob,name:'aracnoteca-mi-ano-aracnido-'+s.date.split('/').reverse().join('-')+'.png'};}
  function download(data){const url=URL.createObjectURL(data.blob),a=document.createElement('a');a.href=url;a.download=data.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);status.textContent='Imagen preparada para descargar.';}
  button.onclick=()=>{const toggle=menu.parentElement.querySelector('.navDropdownToggle');menu.hidden=true;toggle?.setAttribute('aria-expanded','false');show();};
  dialog.querySelector('[data-close]').onclick=()=>dialog.close();
  dialog.querySelector('[data-refresh]').onclick=()=>{try{current();status.textContent='Datos actualizados.';}catch(e){status.textContent=e.message;}};
  dialog.querySelector('[data-download]').onclick=()=>{try{download(png());}catch(e){status.textContent=e.message;}};
- dialog.querySelector('[data-share]').onclick=async()=>{try{const data=png();const file=new File([data.blob],data.name,{type:'image/png'});if(navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'Mi año en viñetas'});}else{download(data);}}catch(e){if(e.name!=='AbortError')status.textContent='No se pudo compartir: '+e.message+'. Podés descargar el PNG.';}};
+ dialog.querySelector('[data-share]').onclick=async()=>{try{const data=png();const file=new File([data.blob],data.name,{type:'image/png'});if(navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'Mi año arácnido'});}else{download(data);}}catch(e){if(e.name!=='AbortError')status.textContent='No se pudo compartir: '+e.message+'. Podés descargar el PNG.';}};
  refreshAccess();
  return {refreshAccess,refresh:()=>{refreshAccess();if(dialog.open)try{current();}catch(e){status.textContent=e.message;}}};
 }
