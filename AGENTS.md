@@ -16,3 +16,6 @@ Las series animadas se mantienen en animated.js, con Tierra y datos de emisión 
 
 ## Investigaciones importables (1.28)
 Para investigaciones solicitadas a partir de un respaldo personal, entregar un JSON independiente con schemaVersion 1, issues y characters, según ARQUITECTURA-NARRATIVA.md. No publicar el respaldo ni modificar marcas de lectura. Usar IDs estables, fechas y hechos condicionados; si se migra un perfil, aportar la secuencia completa. Revisar límites de tamaño y cobertura.
+
+## Aracnopedia de creadores
+Mantener biografías sin spoilers, fuentes, hitos y bibliografías públicas parciales en creators.js. Los créditos locales y documentales se indexan automáticamente, sin publicar datos de propiedad ni lectura. Distinguir dibujo interior, portadas y primer trabajo en la colección frente a debut absoluto.
