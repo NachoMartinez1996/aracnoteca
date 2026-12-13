@@ -58,6 +58,18 @@ try:
   page.locator('#pwa-dialog-accept').click()
   expect(page.locator('#importStatus')).to_contain_text('Importación completa')
   assert export()['read'][key] is True
+  page.locator('#pasteAdd').evaluate('el=>el.click()')
+  page.locator('#plainText').fill('Ficha ficticia sin confirmar')
+  page.reload()
+  page.wait_for_function('!!db')
+  page.locator('#pasteAdd').evaluate('el=>el.click()')
+  expect(page.locator('#plainText')).to_have_value('Ficha ficticia sin confirmar')
+  page.locator('#pasteCancel').click()
+  page.locator('#gameAdd').evaluate('el=>el.click()')
+  page.locator('#gameForm [name=title]').fill('Prueba ficticia')
+  page.locator('#gameCancel').click()
+  page.locator('#gameAdd').evaluate('el=>el.click()')
+  expect(page.locator('#gameForm [name=title]')).to_have_value('Prueba ficticia')
   browser.close()
 finally:
  server.shutdown()
