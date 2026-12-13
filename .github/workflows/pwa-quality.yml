@@ -9,13 +9,21 @@ jobs:
   pwa:
     runs-on: ubuntu-latest
     steps:
-      - name: Preparar formato de objetos SHA-256
+      - name: Obtener la revisión con Git SHA-256
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PWA_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
+          set -euo pipefail
           git init --object-format=sha256
           git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+          AUTH=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$AUTH"
+          git -c "http.extraHeader=Authorization: Basic $AUTH" fetch --no-tags origin "$GITHUB_SHA"
+          git checkout --detach "$GITHUB_SHA"
+          if [[ -n "$PWA_BASE" && "$PWA_BASE" =~ ^[0-9a-f]+$ && "$PWA_BASE" =~ [1-9a-f] ]]; then
+            git -c "http.extraHeader=Authorization: Basic $AUTH" fetch --no-tags origin "$PWA_BASE"
+          fi
       - name: Validar publicación
         env:
           PWA_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
