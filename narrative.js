@@ -39,7 +39,8 @@ window.ARACNOTECA_DOCUMENTARY = {
         "https://fichas.universomarvel.com/esp/spf1227.html",
         "https://www.comics.org/issue/46870/",
         "https://spiderfan.org/review/comics/spiderman_web/055.html",
-        "https://notblogx.blogspot.com/2010/10/web-of-spider-man-54-55-september.html"
+        "https://notblogx.blogspot.com/2010/10/web-of-spider-man-54-55-september.html",
+        "https://marvel.fandom.com/wiki/Web_of_Spider-Man_Vol_1_55"
       ]
     },
     {
@@ -58,7 +59,7 @@ window.ARACNOTECA_DOCUMENTARY = {
         "artist": "Fred Hembeck",
         "inker": "Fred Hembeck"
       },
-      "bibliographicNotes": "Tercera historieta del anual #5 (3 páginas), completa en Spiderman Forum vol. 1 #227. Identificador interno 5.3; no es una numeración editorial original ni acredita el anual entero. Hembeck-verse, Tierra-77640. Color atribuido con duda a Bob Sharen por GCD, no asentado como seguro. Traducción: Celia Filipetto; rotulación española: Luis Sanz.",
+      "bibliographicNotes": "Tercera historieta del anual #5 (3 páginas), completa en Spiderman Forum vol. 1 #227. Identificador interno 5.3; no es una numeración editorial original ni acredita el anual entero. Hembeck-verse, Tierra-77640. Color atribuido con duda a Bob Sharen por GCD, no asentado como seguro. Traducción: Celia Filipetto; rotulación española: Luis Sanz. La Tierra-77640 (Hembeck-verse) está identificada expresamente para este relato tanto en Grand Comics Database como en Marvel Database.",
       "narrativeNotes": "En una aventura infantil humorística, May envía a Peter a comprar un medicamento. Flash y Liz lo convencen de gastar parte del dinero en helados; al pagar el medicamento queda demasiado poco para la cuenta de las bebidas. Los tres fingen encontrarse mal para intentar librarse del pago. Relato de la Tierra-77640, no de la biografía del Peter de Tierra-616.",
       "sources": [
         "https://fichas.universomarvel.com/esp/spf1227.html",
@@ -83,13 +84,14 @@ window.ARACNOTECA_DOCUMENTARY = {
         "artist": "Fred Hembeck",
         "inker": "Fred Hembeck"
       },
-      "bibliographicNotes": "Cuarta pieza del anual #5, tres páginas humorísticas completas en Forum #227. Identificador interno 5.4; no acredita el anual entero. Retrospectiva humorística: Tierra no confirmada; no convertir sus referencias en acontecimientos canónicos ni apariciones de Tierra-616. Color atribuido con duda a Bob Sharen por GCD.",
-      "narrativeNotes": "Tres páginas de humor en las que Spider-Man repasa accesorios poco afortunados, aliados y enemigos extravagantes, y situaciones embarazosas de sus publicaciones. Es una recapitulación paródica, no una aventura nueva ni evidencia suficiente para atribuir a las versiones canónicas cada aparición o acontecimiento citado. No se fija una Tierra ni se crean vínculos de personajes a partir de las alusiones.",
+      "bibliographicNotes": "Cuarta pieza del anual #5, tres páginas humorísticas completas en Forum #227. Identificador interno 5.4; no acredita el anual entero. Retrospectiva humorística: Tierra no confirmada; no convertir sus referencias en acontecimientos canónicos ni apariciones de Tierra-616. Color atribuido con duda a Bob Sharen por GCD. Grand Comics Database clasifica específicamente esta pieza como universo principal de Marvel (mainstream), a diferencia de Petey, y Marvel Database la trata como retrospectiva de publicaciones de la continuidad principal. Tierra-616 es una atribución editorial probable; no consta una identificación numérica explícita de la realidad de la escena de encuadre. Se conserva sin determinar para no confundir una recapitulación paródica con nuevas apariciones canónicas ni cambiar la identidad de fichas ya importadas.",
+      "narrativeNotes": "Tres páginas de humor en las que Spider-Man repasa accesorios poco afortunados, aliados y enemigos extravagantes, y situaciones embarazosas de sus publicaciones. Es una recapitulación paródica, no una aventura nueva ni evidencia suficiente para atribuir a las versiones canónicas cada aparición o acontecimiento citado. No se crean vínculos canónicos de personajes a partir de las alusiones; la clasificación editorial se explica en las observaciones bibliográficas.",
       "sources": [
         "https://fichas.universomarvel.com/esp/spf1227.html",
         "https://www.comics.org/issue/45570/",
         "https://www.keycollectorcomics.com/issue/web-of-spider-man-annual-1-5%2C318575/",
-        "https://www.nickperon.com/web-of-spiderman-1980s/web-of-spiderman-annual-5"
+        "https://www.nickperon.com/web-of-spiderman-1980s/web-of-spiderman-annual-5",
+        "https://marvel.fandom.com/wiki/Web_of_Spider-Man_Annual_Vol_1_5"
       ]
     },
     {

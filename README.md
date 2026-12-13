@@ -202,3 +202,8 @@ La función de balance acumulado se llama Mi año arácnido, un nombre que abarc
 ## Versión 1.29.7 — Pegar texto
 
 En Mis historietas → Pegar ficha, el botón Pegar texto lee el portapapeles mediante una acción explícita. Si ya hay otro texto, pide confirmación antes de reemplazarlo. Si el navegador no permite la lectura, ofrece el pegado manual. La vista previa debe revisarse antes de registrar; no se guarda ni modifica ninguna historieta al pegar.
+
+
+## Versión 1.29.8 — Verificación documental de Forum #227
+
+GCD y Marvel Database identifican Petey (#5.3) como Tierra-77640. GCD clasifica #5.4 como mainstream; la retrospectiva remite a continuidad principal, pero la Tierra numérica de su encuadre no está explícitamente verificada. Se documenta la hipótesis Tierra-616 sin alterar la referencia sin determinar ni crear apariciones canónicas a partir de alusiones paródicas. Se contrastaron los vínculos de personajes y el índice automático de guionistas y dibujantes; se conserva el desbloqueo por lectura.
