@@ -189,3 +189,7 @@ Los editores individual, masivo y de pendientes ofrecen selectores de guionistas
 ## Versión 1.29.2 — Wrapped estable
 
 Más → Mi Wrapped pasa a ser una opción permanente para todos los perfiles locales y autenticados. Ya no requiere activar un enlace especial ni guardar una preferencia experimental; las marcas antiguas se ignoran. Conserva la protección durante los cambios de perfil, la tarjeta, los recuentos acumulados, la fecha y la exportación local. No cambia la biblioteca ni sus permisos.
+
+## Versión 1.29.3 — Mi año en viñetas
+
+La opción permanente Más → Mi año en viñetas sustituye el nombre inglés de la función en el menú, diálogo, accesibilidad y título de compartir. El archivo PNG utiliza un nombre en español sin tildes. Se conserva el título de la tarjeta Un año entre telarañas, su diseño y los recuentos. Los identificadores internos del módulo se mantienen por compatibilidad.
