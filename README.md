@@ -197,3 +197,8 @@ La opción permanente Más → Mi año en viñetas sustituye el nombre inglés d
 ## Versión 1.29.4 — Mi año arácnido
 
 La función de balance acumulado se llama Mi año arácnido, un nombre que abarca historietas, películas, videojuegos y series animadas. Se actualizan menú, diálogo, accesibilidad, título al compartir y nombre del PNG. Se conserva la tarjeta Un año entre telarañas, su diseño y sus cálculos.
+
+
+## Versión 1.29.7 — Pegar texto
+
+En Mis historietas → Pegar ficha, el botón Pegar texto lee el portapapeles mediante una acción explícita. Si ya hay otro texto, pide confirmación antes de reemplazarlo. Si el navegador no permite la lectura, ofrece el pegado manual. La vista previa debe revisarse antes de registrar; no se guarda ni modifica ninguna historieta al pegar.

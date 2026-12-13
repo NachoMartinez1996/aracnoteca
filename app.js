@@ -919,6 +919,24 @@ function initPaste(){let pending=null,busy=false;const clear=()=>{pending=null;$
   $('pasteAdd').onclick=()=>{$('pasteDialog').showModal();};
   $('pasteClose').onclick=$('pasteCancel').onclick=()=>{if(!busy)$('pasteDialog').close();};
   $('plainText').oninput=clear;$('plainTemplate').onclick=()=>copy(plainModel);
+  $('pasteClipboard').onclick=async()=>{
+    const button=$('pasteClipboard'),field=$('plainText'),dialog=$('pasteDialog'),status=$('pasteStatus');
+    if(busy||button.disabled)return;
+    const before=field.value;
+    button.disabled=true;
+    try{
+      if(!navigator.clipboard?.readText)throw Error('Portapapeles no disponible');
+      const pasted=await navigator.clipboard.readText();
+      if(!dialog.open||busy||field.value!==before)return;
+      if(!pasted.trim()){status.textContent='El portapapeles no contiene texto.';return;}
+      if(before.trim()&&before!==pasted&&!await window.PWADialogs.confirm('¿Reemplazar el texto de la ficha por el contenido del portapapeles?'))return;
+      if(!dialog.open||busy||field.value!==before)return;
+      field.value=pasted;clear();
+      status.textContent='Texto pegado. Pulsá Revisar ficha para continuar.';
+    }catch(e){
+      if(dialog.open&&!busy){field.focus();status.textContent='El navegador no permitió leer el portapapeles. Mantené presionado el cuadro y elegí Pegar, o usá Ctrl+V.';}
+    }finally{button.disabled=false;}
+  };
   $('pasteReview').onclick=()=>{clear();try{pending=parsePlain($('plainText').value);$('pastePreview').innerHTML='<h3>'+pending.length+' historietas</h3><ul>'+pending.map(i=>'<li>'+esc(issueLabel(i))+(i.earth?' · Tierra-'+esc(i.earth):'')+(issueLegacy(i)!==null?' · '+legacyLabel(i):'')+(issueCategory(i)==='guest'?' · Aparición':'')+(grouped().some(g=>g.key===issueKey(i))?' · Ya registrada':'')+'</li>').join('')+'</ul>';$('pastePreview').hidden=false;$('pasteSave').disabled=false;}catch(e){$('pasteStatus').textContent=e.message;}};
   $('pasteSave').onclick=async()=>{if(!pending||busy)return;busy=true;$('pasteSave').disabled=true;$('pasteReview').disabled=true;$('plainText').disabled=true;try{let r=await mergeIssues(pending);if(pending.some(i=>!issueViewMatches(i)))selectIssueView('all');$('plainText').value='';clear();$('pasteDialog').close();toast(`${r.added} incorporados · ${r.skipped} ya existentes.`);}catch(e){$('pasteStatus').textContent=e.message;$('pasteSave').disabled=false;}finally{busy=false;$('pasteReview').disabled=false;$('plainText').disabled=false;}};
   $('repoImport').onclick=async()=>{let btn=$('repoImport'),status=$('repoStatus');btn.disabled=true;try{let res=await fetch('./fichas.json',{cache:'no-store'});if(!res.ok)throw Error('No se pudo consultar el archivo del repositorio.');let incoming=decodeImport(await res.json()).manualIssues;if(!incoming.length){status.textContent='No hay fichas disponibles.';return;}let fresh=incoming.filter(i=>!grouped().some(g=>g.key===issueKey(i)));if(!await window.PWADialogs.confirm('¿Incorporar las fichas del repositorio? '+fresh.length+' historietas nuevas. Las existentes solo completarán campos vacíos.'))return;let r=await mergeIssues(incoming);status.textContent=r.added+' incorporadas · '+r.skipped+' ya registradas.';}catch(e){status.textContent='No se pudo importar: '+e.message;}finally{btn.disabled=false;}};
