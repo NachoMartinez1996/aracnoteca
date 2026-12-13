@@ -1,4 +1,4 @@
-/* Aracnoteca Wrapped — experimental, local-only, read-only. */
+/* Aracnoteca Wrapped — stable, local-only, read-only. */
 (() => {
 'use strict';
 function summarize(rows, read, extra, date) {
@@ -72,18 +72,14 @@ function draw(canvas,s){
 }
 function init(api){
  const menu=document.getElementById('moreNavMenu');if(!menu)return;
- const button=document.createElement('button');button.type='button';button.textContent='Mi Wrapped · prueba';button.hidden=true;menu.append(button);
+ const button=document.createElement('button');button.type='button';button.textContent='Mi Wrapped';button.disabled=!api.ready();menu.append(button);
  const dialog=document.createElement('dialog');dialog.setAttribute('aria-labelledby','wrappedTitle');
- dialog.innerHTML='<div class="dialogHead"><h2 id="wrappedTitle">Aracnoteca Wrapped</h2><button type="button" class="iconBtn" data-close aria-label="Cerrar">✕</button></div><p class="muted">Balance acumulado del perfil actual. Revisá los datos antes de compartir; no se atribuyen fechas de lectura ni adquisición.</p><div data-summary class="stats"></div><div class="wrapped-preview"><canvas aria-label="Vista previa de la tarjeta Aracnoteca Wrapped" role="img" style="display:block;width:100%;height:auto;max-width:420px;margin:12px auto;border-radius:12px"></canvas></div><p data-status role="status" class="muted"></p><div class="dialogFoot" style="flex-wrap:wrap"><button type="button" class="secondary" data-refresh>Actualizar</button><button type="button" class="secondary" data-download>Descargar PNG</button><button type="button" data-share>Compartir tarjeta</button></div><p><button type="button" class="secondary" data-disable>Ocultar función de prueba</button></p>';
+ dialog.innerHTML='<div class="dialogHead"><h2 id="wrappedTitle">Aracnoteca Wrapped</h2><button type="button" class="iconBtn" data-close aria-label="Cerrar">✕</button></div><p class="muted">Balance acumulado del perfil actual. Revisá los datos antes de compartir; no se atribuyen fechas de lectura ni adquisición.</p><div data-summary class="stats"></div><div class="wrapped-preview"><canvas aria-label="Vista previa de la tarjeta Aracnoteca Wrapped" role="img" style="display:block;width:100%;height:auto;max-width:420px;margin:12px auto;border-radius:12px"></canvas></div><p data-status role="status" class="muted"></p><div class="dialogFoot" style="flex-wrap:wrap"><button type="button" class="secondary" data-refresh>Actualizar</button><button type="button" class="secondary" data-download>Descargar PNG</button><button type="button" data-share>Compartir tarjeta</button></div>';
  document.body.append(dialog);
  const canvas=dialog.querySelector('canvas'),status=dialog.querySelector('[data-status]'),summary=dialog.querySelector('[data-summary]');
- let enabledFor=null;
- const key=()=> 'aracnoteca:wrapped-preview:'+api.profile();
- const hasAccess=()=>{try{return localStorage.getItem(key())==='1'||enabledFor===api.profile();}catch{return enabledFor===api.profile();}};
- function refreshAccess(){button.hidden=!api.ready()||!hasAccess();if(button.hidden&&dialog.open)dialog.close();}
- function enable(){if(location.hash!=='#wrapped-preview'||!api.ready())return;enabledFor=api.profile();try{localStorage.setItem(key(),'1');}catch{}refreshAccess();history.replaceState(null,'',location.pathname+location.search);}
+ function refreshAccess(){button.disabled=!api.ready();if(button.disabled&&dialog.open)dialog.close();}
  function current(){
-  if(!api.ready()||!hasAccess())throw Error('La biblioteca no está disponible.');
+  if(!api.ready())throw Error('La biblioteca no está disponible.');
   const s=api.snapshot(new Date());
   summary.replaceChildren();
   for(const [n,label] of [[s.total,'Historietas únicas'],[s.read,'Leídas'],[s.pending,'Pendientes'],[s.characters,'Personajes'],[s.wishlist,'Por comprar'],[s.episodes,'Episodios vistos']]){
@@ -99,9 +95,7 @@ function init(api){
  dialog.querySelector('[data-refresh]').onclick=()=>{try{current();status.textContent='Datos actualizados.';}catch(e){status.textContent=e.message;}};
  dialog.querySelector('[data-download]').onclick=()=>{try{download(png());}catch(e){status.textContent=e.message;}};
  dialog.querySelector('[data-share]').onclick=async()=>{try{const data=png();const file=new File([data.blob],data.name,{type:'image/png'});if(navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'Aracnoteca Wrapped'});}else{download(data);}}catch(e){if(e.name!=='AbortError')status.textContent='No se pudo compartir: '+e.message+'. Podés descargar el PNG.';}};
- dialog.querySelector('[data-disable]').onclick=()=>{enabledFor=null;try{localStorage.removeItem(key());}catch{}dialog.close();refreshAccess();};
- window.addEventListener('hashchange',enable);
- enable();refreshAccess();
+ refreshAccess();
  return {refreshAccess,refresh:()=>{refreshAccess();if(dialog.open)try{current();}catch(e){status.textContent=e.message;}}};
 }
 window.AracnotecaWrapped={init,summarize};

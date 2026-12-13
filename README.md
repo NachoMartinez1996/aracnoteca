@@ -185,3 +185,7 @@ El desplegable Aracnopedia reúne Personajes, Guionistas y Dibujantes. Los perso
 ## Versión 1.29.1 — Créditos enlazados
 
 Los editores individual, masivo y de pendientes ofrecen selectores de guionistas/dibujantes conocidos, sin impedir texto libre ni coautorías (separadas por punto y coma). Los botones de guion, dibujo y portada documentada abren la ficha del creador en un diálogo superpuesto; Volver conserva la historieta o formulario anterior. La vista de consulta superpuesta muestra las obras sin navegar a otra historieta; desde Aracnopedia se conservan los enlaces directos. El debut gráfico es el primer dibujo publicado del personaje, sea portada o interior, con el tipo de crédito explícito. No se confunde con el primer relato interior, el inicio de etapa regular o la primera obra documentada de la colección. No se deduce un debut absoluto de una bibliografía parcial.
+
+## Versión 1.29.2 — Wrapped estable
+
+Más → Mi Wrapped pasa a ser una opción permanente para todos los perfiles locales y autenticados. Ya no requiere activar un enlace especial ni guardar una preferencia experimental; las marcas antiguas se ignoran. Conserva la protección durante los cambios de perfil, la tarjeta, los recuentos acumulados, la fecha y la exportación local. No cambia la biblioteca ni sus permisos.
