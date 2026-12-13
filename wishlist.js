@@ -61,7 +61,7 @@ function openWishlistEditor(w){
  '<label>Participación<select name="appearance">'+Object.entries(wishlistAppearances).map(([k,v])=>'<option value="'+k+'" '+((w?.appearance||'unknown')===k?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>'+
  '<label class="wide">Fuente bibliográfica (URL, opcional)<input name="source" type="url" value="'+esc(w?.source||'')+'"></label>';
  $('wishlistMessage').textContent='';
- $('wishlistDialog').showModal();
+ initCreatorInputs($('wishlistFields'));$('wishlistDialog').showModal();
 }
 async function runWishlistAction(action,key){
  if(wishlistBusy)return;

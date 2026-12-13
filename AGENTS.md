@@ -19,3 +19,5 @@ Para investigaciones solicitadas a partir de un respaldo personal, entregar un J
 
 ## Aracnopedia de creadores
 Mantener biografías sin spoilers, fuentes, hitos y bibliografías públicas parciales en creators.js. Los créditos locales y documentales se indexan automáticamente, sin publicar datos de propiedad ni lectura. Distinguir dibujo interior, portadas y primer trabajo en la colección frente a debut absoluto.
+
+El debut gráfico de Spider-Man es la primera representación publicada por el dibujante, sea portada o interior; especificar el tipo y distinguir otros hitos. Nunca inferir el debut absoluto de una lista parcial.
