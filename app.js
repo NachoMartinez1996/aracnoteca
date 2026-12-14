@@ -74,7 +74,7 @@ function adoptGuestLibrary(account,guest){
 function openDB(){return new Promise((resolve,reject)=>{let req=indexedDB.open('aracnoteca',1);req.onupgradeneeded=()=>req.result.createObjectStore('data');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
 
 const firebaseConfig={apiKey:"AIzaSyD6iTS0S5e3VumMcikY_wIzQGUafmme2uc",authDomain:"aracnoteca-a1af9.firebaseapp.com",projectId:"aracnoteca-a1af9",storageBucket:"aracnoteca-a1af9.firebasestorage.app",messagingSenderId:"172041044551",appId:"1:172041044551:web:885d954da56f98f0a9e762"};
-let activeUid=null,profileBase=emptyLibrary(),profileAdopt=null,profileRevision=0,cloudUser=null,cloudSdk=null,cloudAuth=null,cloudDb=null,cloudLoading=null,cloudBusy=false,cloudAgain=false,cloudTimer=null,cloudError='',cloudReady=false,localQueue=Promise.resolve(),profileSwitching=false,cloudUnsubscribe=null;
+let activeUid=null,profileBase=emptyLibrary(),profileAdopt=null,profileRevision=0,cloudUser=null,cloudSdk=null,cloudAuth=null,cloudDb=null,cloudLoading=null,cloudBusy=false,cloudAgain=false,cloudTimer=null,cloudError='',cloudReady=false,localQueue=Promise.resolve(),profileSwitching=false,cloudUnsubscribe=null,cloudPersistenceLimited=false;
 function localTask(fn){const p=localQueue.then(fn);localQueue=p.catch(()=>{});return p;}
 function dbGet(key){return new Promise((resolve,reject)=>{const r=db.transaction('data').objectStore('data').get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
 function dbWrite(entries){return new Promise((resolve,reject)=>{const t=db.transaction('data','readwrite'),s=t.objectStore('data');for(const [key,value] of entries)s.put(value,key);t.oncomplete=resolve;t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error||Error('Guardado cancelado'));});}
@@ -83,6 +83,7 @@ function cloudUI(message){
  const uid=activeUid,connected=!!(uid&&cloudUser?.uid===uid),pending=uid&&(!sameSync(syncData(state),profileBase)||profileAdopt!==null);
  $('cloudAccount').textContent=uid?(connected?(cloudUser.email||'Cuenta de Google'):'Perfil de Google guardado en este dispositivo'):'Biblioteca local (sin cuenta)';
  $('cloudStatus').textContent=message||(cloudError?'Sincronización: '+cloudError:!uid?'Tus datos se guardan solo en este dispositivo.':!navigator.onLine?'Sin conexión · datos guardados localmente':!connected?'Sesión todavía no verificada · datos locales disponibles':cloudBusy?'Sincronizando…':pending?'Cambios locales pendientes de sincronizar':!cloudReady?'Esperando la primera sincronización':'Sincronización al día');
+ if(cloudPersistenceLimited)$('cloudStatus').textContent+=' · El navegador no permite garantizar que la sesión persista al cerrar.';
  $('cloudLogin').disabled=profileSwitching||!navigator.onLine||!!uid||!db;
  $('cloudLogout').disabled=profileSwitching||!uid||!cloudAuth||!navigator.onLine;
  $('cloudSync').disabled=profileSwitching||!connected||!navigator.onLine||cloudBusy;
@@ -158,7 +159,7 @@ async function ensureCloud(){
  cloudLoading=(async()=>{
   const version='12.11.0',url='https://www.gstatic.com/firebasejs/'+version+'/';
   const [app,auth,fs]=await Promise.all([import(url+'firebase-app.js'),import(url+'firebase-auth.js'),import(url+'firebase-firestore.js')]);
-  const instance=app.initializeApp(firebaseConfig);cloudAuth=auth.getAuth(instance);cloudDb=fs.initializeFirestore(instance,{localCache:fs.memoryLocalCache()});cloudSdk={...auth,...fs};
+  const instance=app.initializeApp(firebaseConfig);cloudAuth=auth.getAuth(instance);try{await auth.setPersistence(cloudAuth,auth.browserLocalPersistence);}catch(e){cloudPersistenceLimited=true;console.warn('Persistencia de sesión limitada',e);}cloudDb=fs.initializeFirestore(instance,{localCache:fs.memoryLocalCache()});cloudSdk={...auth,...fs};
   auth.onAuthStateChanged(cloudAuth,async user=>{
    cloudUser=user;cloudError='';
    try{
