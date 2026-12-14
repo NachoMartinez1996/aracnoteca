@@ -16,7 +16,7 @@
     details.style.cssText='margin:0 0 12px;max-height:35vh;overflow:auto';summary.textContent='¿Qué trae esta actualización?';summary.style.cursor='pointer';note.style.cssText='margin:8px 0 0;overflow-wrap:anywhere';
     details.append(summary,note);banner.insertBefore(details,banner.querySelector('.pwa-update-actions'));
     let notesWorker=null,notesRequest=0;
-    details.addEventListener('toggle',()=>{if(!details.open)return;const worker=reg?.waiting,request=++notesRequest;note.textContent='Consultando novedades…';if(!worker){note.textContent='No hay una versión pendiente.';return;}const channel=new MessageChannel();const finish=value=>{channel.port1.close();if(request===notesRequest&&worker===reg?.waiting)note.textContent=value;};const timer=setTimeout(()=>finish('No hay novedades detalladas disponibles para esta versión.'),2500);channel.port1.onmessage=e=>{clearTimeout(timer);const d=e.data;finish(d?.type==='PWA_RELEASE_NOTES'&&typeof d.notes==='string'&&d.notes.trim()?'Versión '+d.version+' · '+d.notes:'No hay novedades detalladas disponibles para esta versión.');};try{worker.postMessage({type:'PWA_GET_RELEASE_NOTES'},[channel.port2]);}catch{clearTimeout(timer);finish('No se pudieron consultar las novedades.');}});
+    details.addEventListener('toggle',()=>{if(!details.open)return;const worker=reg?.waiting,request=++notesRequest;note.textContent='Consultando novedades…';if(!worker){note.textContent='No hay una versión pendiente.';return;}const channel=new MessageChannel();const finish=value=>{channel.port1.close();if(request===notesRequest&&worker===reg?.waiting)note.textContent=value;};const timer=setTimeout(()=>finish('No hay novedades detalladas disponibles para esta versión.'),2500);channel.port1.onmessage=e=>{clearTimeout(timer);const d=e.data;finish(PWALatest.format(d));};try{worker.postMessage({type:'PWA_GET_RELEASE_NOTES'},[channel.port2]);}catch{clearTimeout(timer);finish('No se pudieron consultar las novedades.');}});
     document.body.appendChild(banner);
     const reopen=document.createElement('button');reopen.id='pwa-update-reopen';reopen.type='button';reopen.hidden=true;reopen.textContent='↻ Actualización pendiente';document.body.appendChild(reopen);
     const line=document.createElement('span');line.id='pwa-update-tools';
@@ -39,11 +39,14 @@
       if(!navigator.onLine){if(force)feedback.textContent='Sin conexión: se comprueba al volver a estar en línea.';return;}
       const now=Date.now();if(!force&&now-lastCheck<30000)return;lastCheck=now;
       if(!reg)return;
-      try{await reg.update();observe(reg.installing);refresh();if(force)feedback.textContent=reg.waiting?'Nueva versión disponible.':'Comprobación realizada.';}
+      try{await PWALatest.check(reg);observe(reg.installing);refresh();if(force)feedback.textContent=reg.waiting?'Nueva versión disponible.':'Comprobación realizada.';}
       catch{if(force)feedback.textContent='No se pudo comprobar. Reintentá con conexión.';}
     }
+    let preparing=false;
     async function apply(){
-      if(!navigator.onLine||!reg?.waiting)return;
+      if(!navigator.onLine||!reg?.waiting||applying||preparing)return;
+      preparing=true;const offered=reg.waiting;
+      try{const newest=await PWALatest.check(reg);if(newest!==offered){refresh();feedback.textContent='La versión pendiente cambió. Revisá sus novedades.';return}
       if(delegatedId){
         // Delegar la actualización en la protección original de esta app
         // (carrito, sincronización, formularios y transacciones).
@@ -53,7 +56,10 @@
         return;
       }
       if(!await window.PWADialogs.confirm('Se descargó una nueva versión. La aplicación se recargará al instalarla. Guardá primero cualquier formulario sin terminar.',{title:'Actualizar aplicación',accept:'Actualizar',cancel:'Más tarde'}))return;
-      applying=true;refresh();reg.waiting.postMessage({type:'SKIP_WAITING'});
+      const newestAfterConsent=await PWALatest.check(reg);if(newestAfterConsent!==offered){refresh();feedback.textContent='La versión pendiente cambió. Revisá sus novedades.';return}
+      applying=true;refresh();offered.postMessage({type:'SKIP_WAITING'});
+      setTimeout(()=>{if(applying){applying=false;refresh();feedback.textContent='No se confirmó la instalación. Reintentá.'}},20000);
+      }catch{feedback.textContent='No se pudo comprobar la última publicación. Reintentá.';refresh()}finally{preparing=false}
     }
     document.getElementById('pwa-update-now').addEventListener('click',apply);
     document.getElementById('pwa-update-later').addEventListener('click',()=>{postponed=reg?.waiting;refresh();});
