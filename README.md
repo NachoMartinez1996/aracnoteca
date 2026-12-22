@@ -207,3 +207,8 @@ En Mis historietas → Pegar ficha, el botón Pegar texto lee el portapapeles me
 ## Versión 1.29.8 — Verificación documental de Forum #227
 
 GCD y Marvel Database identifican Petey (#5.3) como Tierra-77640. GCD clasifica #5.4 como mainstream; la retrospectiva remite a continuidad principal, pero la Tierra numérica de su encuadre no está explícitamente verificada. Se documenta la hipótesis Tierra-616 sin alterar la referencia sin determinar ni crear apariciones canónicas a partir de alusiones paródicas. Se contrastaron los vínculos de personajes y el índice automático de guionistas y dibujantes; se conserva el desbloqueo por lectura.
+
+
+## Versión 1.29.13 — Protección de la biblioteca local
+
+Al abrir Aracnoteca se solicita almacenamiento persistente cuando el navegador lo permite. Las lecturas de IndexedDB esperan a que termine la transacción; la app guarda por perfil un control local de recuentos y avisa cuando una lectura devuelve menos registros que el último guardado. No permite exportar una biblioteca detectada como incompleta. Si el perfil de Google presenta esta alerta, se suspende la sincronización normal y solo se recupera desde una copia remota que supera el control de recuentos; los datos locales y remotos se conservan cuando no es posible confirmar una recuperación segura. El navegador puede rechazar el almacenamiento persistente; mantener respaldos externos sigue siendo necesario.
