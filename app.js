@@ -138,6 +138,31 @@ async function syncCloud(){
   const snap=await localTask(()=>({uid:activeUid,library:syncData(state),base:profileBase,adopt:profileAdopt,revision:profileRevision}));
   if(snap.uid!==uid)return;
   const ref=cloudSdk.doc(cloudDb,'users',uid,'library','snapshot');
+  if(localIntegrityWarning){
+   // Never propagate a suspiciously incomplete local snapshot as a set of deletions.
+   // Recover only from a verified remote snapshot that covers the last known local counts.
+   const expected=readLibraryCounts(uid);
+   const recovered=await cloudSdk.runTransaction(cloudDb,async tx=>{
+    const doc=await tx.get(ref),data=doc.exists()?doc.data():null;
+    if(!data)throw Error('No hay una copia completa en Google para recuperar este perfil. No se modificó la biblioteca local ni la copia remota.');
+    if(data.schemaVersion!==1)throw Error('Versión de nube incompatible.');
+    const library=decodeImport(data.library),actual=libraryCounts(library);
+    const missing=Object.entries(expected||{}).filter(([key,count])=>Number(count)>Number(actual[key]||0));
+    if(missing.length)throw Error('La copia de Google también parece incompleta ('+missing.map(([key,count])=>key+': '+actual[key]+'/'+count).join(', ')+'). No se modificó ningún dato.');
+    return {library,revision:Number(data.revision)||0};
+   });
+   const restored=adoptGuestLibrary(recovered.library,snap.library);
+   const warning=inspectLibrary(uid,restored);
+   if(warning)throw Error('La recuperación no superó la comprobación local. No se modificaron los datos: '+warning);
+   if(new TextEncoder().encode(JSON.stringify(restored)).length>850000)throw Error('La biblioteca recuperada supera el límite actual. No se modificaron los datos.');
+   await localTask(async()=>{
+    if(activeUid!==uid||cloudUser?.uid!==uid)return;
+    await dbWrite([[profileKey(uid),{library:restored,base:recovered.library,adopt:null,revision:recovered.revision}]]);
+    state={...state,...restored};profileBase=recovered.library;profileAdopt=null;profileRevision=recovered.revision;localIntegrityWarning='';rememberLibraryCounts(uid,restored);cloudReady=true;render();
+    if(!sameSync(restored,recovered.library))cloudAgain=true;
+   });
+   return;
+  }
   const result=await cloudSdk.runTransaction(cloudDb,async tx=>{
    const doc=await tx.get(ref),data=doc.exists()?doc.data():null;
    if(data&&data.schemaVersion!==1)throw Error('Versión de nube incompatible.');
