@@ -1,3 +1,1 @@
-# Novedades de actualizaciones PWA
-
-Actualizar las notas de PWA_RELEASE_NOTES junto con la versión de caché en cada publicación. La interfaz consulta al worker pendiente por MessageChannel, antes de instalarlo, sin red. La primera migración necesita cargar la interfaz nueva.
+1.29.13 · Protección de la biblioteca local: persistencia solicitada al abrir, lecturas de IndexedDB confirmadas, detección de colecciones incompletas y recuperación segura desde Google.
