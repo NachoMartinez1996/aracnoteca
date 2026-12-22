@@ -58,6 +58,17 @@ try:
   page.locator('#pwa-dialog-accept').click()
   expect(page.locator('#importStatus')).to_contain_text('Importación completa')
   assert export()['read'][key] is True
+  # Simulate an unexpected partial IndexedDB read after the last good local save.
+  page.evaluate("""() => localStorage.setItem(
+   'aracnoteca-library-integrity-v1:guest',
+   JSON.stringify({books:0,manualIssues:2,wishlist:1,games:0,films:0,characters:0,read:1,seriesSeen:0,documentary:0})
+  )""")
+  page.reload()
+  open_backup()
+  expect(page.locator('#cloudStatus')).to_contain_text('ALERTA DE INTEGRIDAD')
+  page.locator('#export').click()
+  expect(page.locator('#toast')).to_contain_text('No exportamos una biblioteca que parece incompleta')
+  assert page.evaluate("indexedDB.databases().then(xs=>xs.some(x=>x.name==='aracnoteca'))")
   browser.close()
 finally:
  server.shutdown()
