@@ -792,8 +792,9 @@ $('reverseFind').onclick=()=>{let i=reverse();if(!i)return;document.querySelecto
 // La navegación usa los mismos id de sección para conservar todos los módulos.
 
 function creatorRows(){return window.AracnotecaCreators.build({owned:grouped(),wishlist:state.wishlist||[],documents:window.AracnotecaNarrative.database().issues,read:state.read,view:i=>window.AracnotecaNarrative.issueView(i),date:saleDate});}
+function creatorWorkStatus(w){if(w.status==='owned'&&/portada variante/i.test(w.detail))return 'Número en mi colección · variante no comprobada';return w.status==='owned'?(w.read?'En mi colección · Leída':'En mi colección · Pendiente de lectura'):w.status==='wishlist'?'Pendiente de compra':'No adquirida';}
 function creatorRoleName(r){return r==='writer'?'Guion':'Dibujo';}
-function creatorWorkMarkup(w){const label=esc(issueLabel(w.issue))+' · '+esc(w.issue.year||'Año sin verificar'),detail=esc(w.detail),status=w.status==='owned'?(w.read?'En mi colección · Leída':'En mi colección · Pendiente de lectura'):w.status==='wishlist'?'Pendiente de compra':'No adquirida';
+function creatorWorkMarkup(w){const label=esc(issueLabel(w.issue))+' · '+esc(w.issue.year||'Año sin verificar'),detail=esc(w.detail+(w.indexed?' · pendiente de contraste individual':'')),status=creatorWorkStatus(w);
  const contents='<span class="creatorWorkTitle">'+label+'</span><small>'+detail+' · '+esc(status)+'</small>';
  return w.status==='owned'?'<button type="button" class="secondary creatorWork creatorOwned" data-creator-issue="'+esc(w.key)+'">'+contents+'</button>':'<div class="creatorWork '+(w.status==='wishlist'?'creatorWish':'creatorMissing')+'">'+contents+'</div>';
 }
@@ -813,7 +814,7 @@ function openCreatorPreview(name,role){
  const milestones=(c.milestones||[]).map(m=>'<div class="creatorMilestone"><strong>'+esc(m.ref[0]+' #'+m.ref[2])+'</strong><p>'+esc(m.label)+'</p></div>').join('');
  const sources=[...new Set([...(c.sources||[]),...works.map(w=>w.source).filter(Boolean)])].filter(u=>/^https?:\/\//i.test(u)).map((u,i)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Fuente '+(i+1)+'</a>').join(' · ');
  $('creatorPreviewTitle').textContent=c.name;
- $('creatorPreviewContent').innerHTML='<p class="muted">'+esc(c.years||'')+'</p><p>'+esc(c.bio||'Reseña biográfica todavía pendiente de investigación.')+'</p>'+(first?'<p><strong>'+(role==='artist'?'Primera obra gráfica documentada de mi colección':'Primer guion documentado de mi colección')+(owned.every(w=>w.date)?' (por fecha)':' (orden orientativo)')+':</strong> '+esc(issueLabel(first.issue))+' · '+esc(first.detail)+'</p>':'')+(milestones?'<h3>Hitos editoriales</h3>'+milestones:'')+'<h3>Historietas documentadas</h3>'+(works.length?'<div class="creatorWorks">'+works.map(w=>'<div class="creatorWork '+(w.status==='owned'?'creatorOwned':w.status==='wishlist'?'creatorWish':'creatorMissing')+'"><span class="creatorWorkTitle">'+esc(issueLabel(w.issue))+'</span><small>'+esc(w.detail)+' · '+esc(w.status==='owned'?'En mi colección':w.status==='wishlist'?'Pendiente de compra':'No adquirida')+'</small></div>').join('')+'</div>':'<p class="muted">Sin obras individuales documentadas.</p>')+(sources?'<p class="creatorSources muted">'+sources+'</p>':'');
+ $('creatorPreviewContent').innerHTML='<p class="muted">'+esc(c.years||'')+'</p><p>'+esc(c.bio||'Reseña biográfica todavía pendiente de investigación.')+'</p>'+(first?'<p><strong>'+(role==='artist'?'Primera obra gráfica documentada de mi colección':'Primer guion documentado de mi colección')+(owned.every(w=>w.date)?' (por fecha)':' (orden orientativo)')+':</strong> '+esc(issueLabel(first.issue))+' · '+esc(first.detail)+'</p>':'')+(milestones?'<h3>Hitos editoriales</h3>'+milestones:'')+'<h3>Bibliografía arácnida · '+works.length+' números</h3><p class="muted">'+owned.length+' números en mi colección. Cobertura parcial.</p>'+(works.length?'<div class="creatorWorks">'+works.map(w=>'<div class="creatorWork '+(w.status==='owned'?'creatorOwned':w.status==='wishlist'?'creatorWish':'creatorMissing')+'"><span class="creatorWorkTitle">'+esc(issueLabel(w.issue))+'</span><small>'+esc(w.detail+(w.indexed?' · pendiente de contraste individual':''))+' · '+esc(creatorWorkStatus(w))+'</small></div>').join('')+'</div>':'<p class="muted">Sin obras individuales documentadas.</p>')+(sources?'<p class="creatorSources muted">'+sources+'</p>':'');
  const dlg=$('creatorPreview');if(!dlg.open)dlg.showModal();
 }
 function initCreatorInputs(root){
@@ -833,21 +834,25 @@ function initCreatorInputs(root){
  }
 }
 
+function creatorBibliographyMarkup(works){
+ const series=new Map();for(const w of works){const k=w.issue.series+' ('+w.issue.seriesYear+')';if(!series.has(k))series.set(k,[]);series.get(k).push(w);}
+ return [...series].map(([label,ws])=>'<details><summary>'+esc(label)+' · '+ws.length+' números · '+ws.filter(w=>w.status==='owned').length+' en mi colección</summary><div class="creatorWorks">'+ws.map(creatorWorkMarkup).join('')+'</div></details>').join('');
+}
 function renderCreators(){
  const all=creatorRows();
  for(const [id,role] of [['writers','writer'],['artists','artist']]){
-  const el=$(id+'List');if(!el)continue;const opened=new Set([...el.querySelectorAll('details[open]')].map(x=>x.dataset.creator));const query=norm($(id+'Search').value),only=$(id+'Filter').value==='owned',order=$(id+'Order').value;
+  const el=$(id+'List');if(!el)continue;const opened=new Set([...el.querySelectorAll('.creatorCard[open]')].map(x=>x.dataset.creator));const query=norm($(id+'Search').value),only=$(id+'Filter').value==='owned',order=$(id+'Order').value;
   const rows=all.filter(c=>c.roles.includes(role)).map(c=>({...c,works:c.works.filter(w=>w.role===role)}));
   const count=c=>c.works.filter(w=>w.status==='owned').length;
-  const filtered=rows.filter(c=>(!only||count(c)>0)&&(!query||norm([c.name,c.bio,...c.works.map(w=>issueLabel(w.issue))].join(' ')).includes(query))).sort((a,b)=>(order==='owned'?count(b)-count(a):0)||a.name.localeCompare(b.name,'es'));
-  $(id+'Count').textContent=rows.length+' creadores · '+filtered.length+' resultados';
+  const filtered=rows.filter(c=>(!only||count(c)>0)&&(!query||norm([c.name,c.bio,...c.works.map(w=>issueLabel(w.issue))].join(' ')).includes(query))).sort((a,b)=>(order==='owned'?count(b)-count(a):order==='total'?b.works.length-a.works.length:0)||a.name.localeCompare(b.name,'es'));
+  $(id+'Count').textContent=rows.length+' creadores en el índice · '+filtered.length+' resultados';
   el.innerHTML=filtered.map(c=>{
    const identity=norm(c.name),owned=c.works.filter(w=>w.status==='owned'),first=owned[0],allDates=owned.every(w=>w.date);
    const milestones=(c.milestones||[]).map(m=>{const [series,seriesYear,number,earth]=m.ref;const w=c.works.find(w=>window.AracnotecaNarrative.key(window.AracnotecaNarrative.ref(w.issue))===window.AracnotecaNarrative.key(m.ref));return '<div class="creatorMilestone"><strong>'+esc(series+' #'+number)+'</strong><p>'+esc(m.label)+'</p>'+(w?.status==='owned'?'<button type="button" class="secondary" data-creator-issue="'+esc(w.key)+'">Ver mi historieta</button>':'')+'</div>';}).join('');
    const sourceSet=new Set(c.sources||[]);for(const w of c.works)if(w.source)sourceSet.add(w.source);
    const sources=[...sourceSet].filter(url=>/^https?:\/\//i.test(url)).map((url,i)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Fuente '+(i+1)+'</a>').join(' · ');
    const intro=c.bio||'Créditos de '+creatorRoleName(role).toLowerCase()+' registrados en el catálogo. Reseña biográfica todavía pendiente de investigación.';
-   return '<details class="panel creatorCard" data-creator="'+esc(identity)+'" '+(opened.has(identity)?'open':'')+'><summary><span>'+esc(c.name)+'</span><small>'+owned.length+' de '+c.works.length+' obras documentadas en mi colección</small></summary><p class="muted">'+esc(c.years||'')+'</p><p>'+esc(intro)+'</p>'+(first?'<p class="creatorFirst"><strong>'+(role==='artist'?'Primera obra gráfica documentada de mi colección':'Primer guion documentado de mi colección')+(allDates?' (por fecha)':' (orden orientativo)')+':</strong> <button type="button" class="secondary" data-creator-issue="'+esc(first.key)+'">'+esc(issueLabel(first.issue))+'</button> · '+esc(first.detail)+'</p>':'')+(milestones?'<h3>Hitos editoriales</h3>'+milestones:'')+'<h3>Historietas documentadas</h3>'+(c.works.length?'<div class="creatorWorks">'+c.works.map(creatorWorkMarkup).join('')+'</div>':'<p class="muted">Todavía no hay créditos individuales documentados para esta sección.</p>')+(sources?'<p class="creatorSources muted">'+sources+'</p>':'')+'</details>';
+   return '<details class="panel creatorCard" data-creator="'+esc(identity)+'" '+(opened.has(identity)?'open':'')+'><summary><span>'+esc(c.name)+'</span><small>'+c.works.length+' números indexados · '+owned.length+' en mi colección</small></summary><p class="muted">'+esc(c.years||'')+'</p><p>'+esc(intro)+'</p>'+(first?'<p class="creatorFirst"><strong>'+(role==='artist'?'Primera obra gráfica documentada de mi colección':'Primer guion documentado de mi colección')+(allDates?' (por fecha)':' (orden orientativo)')+':</strong> <button type="button" class="secondary" data-creator-issue="'+esc(first.key)+'">'+esc(issueLabel(first.issue))+'</button> · '+esc(first.detail)+'</p>':'')+(milestones?'<h3>Hitos editoriales</h3>'+milestones:'')+'<h3>Bibliografía arácnida</h3><p class="muted">Índice parcial; los créditos por serie requieren contraste individual.</p>'+(c.works.length?creatorBibliographyMarkup(c.works):'<p class="muted">Todavía no hay créditos individuales documentados para esta sección.</p>')+(sources?'<p class="creatorSources muted">'+sources+'</p>':'')+'</details>';
   }).join('')||'<p class="panel muted">No se encontraron creadores.</p>';
  }
 }

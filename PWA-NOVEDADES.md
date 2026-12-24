@@ -1,1 +1,1 @@
-1.29.14 · Germán Peralta en Aracnopedia: créditos arácnidos documentados, dibujo interior y portadas variantes, sin añadir compras ni lecturas.
+1.30.0 · Aracnopedia independiente de la colección: índice ampliado por serie, bibliografías públicas con fuentes y estados de adquisición separados, sin spoilers.

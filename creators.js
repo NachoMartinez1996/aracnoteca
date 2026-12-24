@@ -3,6 +3,7 @@
 window.AracnotecaCreators=(()=>{
  const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[.,]/g,'').replace(/\s+/g,' ').trim();
  const aliases={'john romita':'John Romita Sr.','john romita sr':'John Romita Sr.','john romita jr':'John Romita Jr.','j michael straczynski':'J. Michael Straczynski','patrick scherberger':'Patrick Scherberger','patric scherberger':'Patrick Scherberger','pat scherberger':'Patrick Scherberger','mike esposito':'Mike Esposito','mickey demeo':'Mike Esposito','stephen ditko':'Steve Ditko','stanley lieber':'Stan Lee'};
+ Object.assign(aliases,{'j m dematteis':'J.M. DeMatteis','jm dematteis':'J.M. DeMatteis','todd dezago':'Todd Dezago','jim owsley':'Christopher Priest','marcos martin':'Marcos Martín','javier rodriguez':'Javier Rodríguez','jorge fornes':'Jorge Fornés','olivier coipel':'Olivier Coipel'});
  const canonical=n=>aliases[norm(n)]||String(n).trim();
  function names(raw){return String(raw||'').split(/;| \/ | & | \+ /).map(x=>canonical(x.replace(/\s*\([^)]*\)/g,'').trim())).filter(x=>x&&!/^(sin verificar|desconocido|no confirmado|varios|various|unknown|[-–—])$/i.test(x));}
  const G='https://www.comics.org/series/1570/details/creators/?display=grid&sort=-issue_count', AF='https://www.comics.org/issue/17099/', ST='https://www.comics.org/issue/17362/', AV='https://www.comics.org/issue/18821/', DD='https://www.comicsvf.com/auteurs/auteur.php?author=John+Romita+Sr.&filter=all&sort=datedown', MK='https://www.comics.org/series/11998/overview/', US='https://comicsalliance.com/ultimate-spider-man-begins-a-new-era/', JR='https://www.johnromitajrjr.com/about', SL='https://icv2.com/articles/news/view/39402/dan-slott-leaving-spider-man';
@@ -29,9 +30,9 @@ window.AracnotecaCreators=(()=>{
  for(let n=39;n<=53;n++)asm(n);
  asm(57,'John Romita Sr.; Don Heck','https://www.comics.org/issue/21658/');
  asm(67,'John Romita Sr.','https://www.comics.org/issue/22393/');
- add('Amazing Fantasy',1961,15,'616',1962,'Stan Lee','Steve Ditko',AF,[{name:'Jack Kirby',role:'artist',detail:'Portada',source:AF}]);
- add('Strange Tales Annual',1962,2,'616',1963,'Stan Lee','Jack Kirby',ST);
- add('Fantastic Four Annual',1963,1,'616',1963,'Stan Lee','Jack Kirby','https://www.comics.org/issue/17360/');
+ add('Amazing Fantasy',1961,15,'616',1962,'Stan Lee','Steve Ditko',AF,[{name:'Jack Kirby',role:'artist',detail:'Portada',source:AF},{name:'Steve Ditko',role:'artist',detail:'Tintas de portada',source:AF}]);
+ add('Strange Tales Annual',1962,2,'616',1963,'Stan Lee','Jack Kirby',ST,[{name:'Steve Ditko',role:'artist',detail:'Tintas interiores',source:ST}]);
+ add('Fantastic Four Annual',1963,1,'616',1963,'Stan Lee','Jack Kirby','https://www.comics.org/issue/17360/',[{name:'Steve Ditko',role:'artist',detail:'Tintas interiores del relato arácnido',source:'https://www.comics.org/issue/414512/?issue_detail=2'}]);
  add('Avengers',1963,11,'616',1964,'Stan Lee','Don Heck',AV,[{name:'Jack Kirby',role:'artist',detail:'Portada atribuida; colaboración de Ditko según GCD',source:AV}]);
  for(const n of [16,17])add('Daredevil',1964,n,'616',1966,'Stan Lee','John Romita Sr.',DD);
  add('Amazing Spider-Man Annual',1964,3,'616',1966,'Stan Lee','John Romita Sr.; Don Heck','https://www.comics.org/series/1635/details/timeline/');
@@ -40,7 +41,7 @@ window.AracnotecaCreators=(()=>{
  for(let n=1;n<=13;n++)add('Ultimate Spider-Man',2000,n,'1610',n<=2?2000:2001,'Brian Michael Bendis','Mark Bagley',US);
  for(const n of [1,2,3,4,6,7,11])add('Marvel Knights Spider-Man',2004,n,'616',n===11?2005:2004,'Mark Millar','Terry Dodson',MK);
  // Bibliografía arácnida parcial de Germán Peralta. Las variantes no son créditos de dibujo interior.
- add('Agents of S.H.I.E.L.D.',2016,5,'616',2016,'Marc Guggenheim','Germán Peralta','https://www.comics.org/issue/1566776/?display=list',[{name:'Germán Peralta',role:'artist',detail:'Lápices y tintas de páginas interiores con Peter Parker',source:'https://www.comics.org/issue/1566776/?display=list'}],'2016-05-11');
+ add('Agents of S.H.I.E.L.D.',2016,5,'616',2016,'Marc Guggenheim','Germán Peralta','https://www.comics.org/issue/1566776/?display=list',[{name:'Germán Peralta',role:'artist',detail:'Lápices y tintas de páginas interiores con Peter Parker',source:'https://www.comics.org/issue/1566776/?display=list'},{name:'Mike Norton',role:'artist',detail:'Portada original (lápices y tintas; color de FCO Plascencia)',source:'https://www.comics.org/issue/1566776/?display=list'}],'2016-05-11');
  add('Spider-Man Noir',2025,2,'90214',2026,'Erik Larsen','Andrea Broccardo','https://my.comics.org/issue/2784182/',[{name:'Germán Peralta',role:'artist',detail:'Portada variante 1:25 (dibujo, tintas y color) · UPC 75960621322100216',source:'https://my.comics.org/issue/2784182/'}],'2025-11-12');
  add('Amazing Spider-Man',2025,31,'616',2026,'Joe Kelly','Patrick Gleason','https://prhcomics.com/book/?isbn=75960621001503117',[{name:'Germán Peralta',role:'artist',detail:'Portada variante 1:25 · Legacy #995 · UPC 75960621001503117',source:'https://prhcomics.com/book/?isbn=75960621001503117'}],'2026-06-17');
  const key=i=>window.AracnotecaNarrative.key(window.AracnotecaNarrative.ref(i));
@@ -53,7 +54,10 @@ window.AracnotecaCreators=(()=>{
    if(localKey&&status==='owned')r.key=localKey;
    if(source)r.source=source;r.extra.push(...extra);
   };
-  for(const s of seed)put(s.issue,'missing',s.source,s.extra);
+  // El índice público existe aunque la biblioteca esté vacía. Los créditos locales no lo reemplazan.
+  const idx=window.AracnotecaCreatorIndex||{sources:[],groups:[]};
+  for(const [series,seriesYear,earth,name,role,src,nums] of idx.groups)for(const number of nums)put({series,seriesYear,number,earth},'missing','',[{name:canonical(name),role,detail:role==='writer'?'Guion (índice por serie)':'Crédito gráfico (índice por serie)',source:idx.sources[src],indexed:true}]);
+  for(const s of seed)put(s.issue,'missing',s.source,[...names(s.issue.writer).map(name=>({name,role:'writer',detail:'Guion',source:s.source})),...names(s.issue.artist).map(name=>({name,role:'artist',detail:'Dibujo interior',source:s.source})),...s.extra]);
   for(const d of documents){const [series,seriesYear,number,earth]=d.ref||[];put({series,seriesYear,number,earth,...d.bibliography},'missing',d.bibliography?.onSaleSource||d.sources?.[0]||'');}
   for(const w of wishlist)put(view(w.issue),'wishlist',w.source||'');
   for(const g of owned)put(view(g.issue),'owned','',[],g.key);
@@ -61,10 +65,10 @@ window.AracnotecaCreators=(()=>{
   const ensure=(name,role)=>{const k=norm(name);if(!creators.has(k))creators.set(k,{name,roles:[],bio:'',sources:[],milestones:[],works:[]});const c=creators.get(k);if(!c.roles.includes(role))c.roles.push(role);return c;};
   for(const r of byIssue.values()){
    const i=r.issue;const credits=[...names(i.writer).map(name=>({name,role:'writer',detail:'Guion'})),...names(i.artist).map(name=>({name,role:'artist',detail:'Dibujo interior'})),...r.extra];
-   const grouped=new Map();for(const cr of credits){const k=norm(cr.name)+'|'+cr.role;if(!grouped.has(k))grouped.set(k,{...cr,details:new Set()});grouped.get(k).details.add(cr.detail);}
-   for(const cr of grouped.values()){const c=ensure(cr.name,cr.role);c.works.push({issue:i,role:cr.role,detail:[...cr.details].join(' · '),status:r.status,key:r.key,read:r.status==='owned'&&read[r.key]===true,date:date(i)||i.onSaleDate||'',source:cr.source||r.source});}
+   const grouped=new Map();for(const cr of credits){const name=canonical(cr.name),k=norm(name)+'|'+cr.role;if(!grouped.has(k))grouped.set(k,{name,role:cr.role,details:new Set(),indexDetails:new Set(),source:'',indexSource:''});const g=grouped.get(k);if(cr.indexed){g.indexDetails.add(cr.detail);if(cr.source)g.indexSource=cr.source;}else{g.details.add(cr.detail);if(cr.source)g.source=cr.source;}}
+   for(const cr of grouped.values()){const c=ensure(cr.name,cr.role);c.works.push({issue:i,role:cr.role,detail:[...(cr.details.size?cr.details:cr.indexDetails)].join(' · '),indexed:!cr.details.size,status:r.status,key:r.key,read:r.status==='owned'&&read[r.key]===true,date:date(i)||i.onSaleDate||'',source:cr.source||cr.indexSource||r.source});}
   }
-  const cmp=(a,b)=>(a.date||((a.issue.year||a.issue.seriesYear||'9999')+'-12-31')).localeCompare(b.date||((b.issue.year||b.issue.seriesYear||'9999')+'-12-31'))||a.issue.series.localeCompare(b.issue.series,'es')||a.issue.number.localeCompare(b.issue.number,'es',{numeric:true});
+  const cmp=(a,b)=>a.issue.series===b.issue.series&&a.issue.seriesYear===b.issue.seriesYear?a.issue.number.localeCompare(b.issue.number,'es',{numeric:true}):(a.date||((a.issue.year||a.issue.seriesYear||'9999')+'-12-31')).localeCompare(b.date||((b.issue.year||b.issue.seriesYear||'9999')+'-12-31'))||a.issue.series.localeCompare(b.issue.series,'es')||a.issue.number.localeCompare(b.issue.number,'es',{numeric:true});
   for(const c of creators.values())c.works.sort(cmp);
   return [...creators.values()].sort((a,b)=>a.name.localeCompare(b.name,'es'));
  }
