@@ -1,1 +1,1 @@
-1.30.0 · Aracnopedia independiente de la colección: índice ampliado por serie, bibliografías públicas con fuentes y estados de adquisición separados, sin spoilers.
+1.30.1 · Los botones de historietas en las fichas de personajes se ajustan al espacio disponible, sin desplazamiento horizontal.
