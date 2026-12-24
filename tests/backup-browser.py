@@ -15,6 +15,30 @@ try:
   ctx.route('**/*',lambda route: route.continue_() if route.request.url.startswith(base) or route.request.url.startswith('data:') else route.abort())
   page=ctx.new_page()
   page.goto(base)
+  # Controles PWA comunes: pie fijo, menú independiente, foco y ajuste móvil/escritorio.
+  for width in (390, 1000):
+   page.set_viewport_size({'width':width,'height':844})
+   dock=page.locator('#pwa-dock')
+   expect(dock).to_be_visible()
+   assert dock.evaluate('(e)=>getComputedStyle(e).position') == 'fixed'
+   assert dock.evaluate('(e)=>Math.abs(e.getBoundingClientRect().bottom-innerHeight)<2')
+   assert dock.evaluate('(e)=>e.scrollWidth<=e.clientWidth+1')
+   assert dock.evaluate("(e)=>parseFloat(getComputedStyle(document.body).paddingBottom)>=e.getBoundingClientRect().height")
+   expect(dock.locator('#pwa-share-open')).to_be_visible()
+   expect(dock.locator('#pwa-update-check')).to_be_visible()
+   expect(page.locator('#pwa-settings-menu')).not_to_be_visible()
+   page.click('#pwa-settings-open')
+   expect(page.locator('#pwa-settings-menu')).to_be_visible()
+   expect(page.locator('#pwa-settings-menu [data-aracnoteca-theme=light]')).to_be_visible()
+   expect(page.locator('#pwa-settings-menu #pwa-offline-readiness')).to_be_visible()
+   page.click('#pwa-settings-close')
+   expect(page.locator('#pwa-settings-open')).to_be_focused()
+   page.click('#pwa-share-open')
+   expect(page.locator('#pwa-share-dialog')).to_be_visible()
+   page.click('#pwa-share-close')
+   expect(page.locator('#pwa-share-dialog')).not_to_be_visible()
+  page.set_viewport_size({'width':390,'height':844})
+
   def open_backup():
    page.locator('nav button[data-page=backup]').evaluate('e=>e.click()')
    expect(page.locator('#cloudStatus')).not_to_have_text('Iniciando almacenamiento local…',timeout=20000)
