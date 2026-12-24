@@ -1,1 +1,1 @@
-1.29.13 · Protección de la biblioteca local: persistencia solicitada al abrir, lecturas de IndexedDB confirmadas, detección de colecciones incompletas y recuperación segura desde Google.
+1.29.14 · Germán Peralta en Aracnopedia: créditos arácnidos documentados, dibujo interior y portadas variantes, sin añadir compras ni lecturas.

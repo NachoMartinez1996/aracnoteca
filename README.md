@@ -212,3 +212,8 @@ GCD y Marvel Database identifican Petey (#5.3) como Tierra-77640. GCD clasifica 
 ## Versión 1.29.13 — Protección de la biblioteca local
 
 Al abrir Aracnoteca se solicita almacenamiento persistente cuando el navegador lo permite. Las lecturas de IndexedDB esperan a que termine la transacción; la app guarda por perfil un control local de recuentos y avisa cuando una lectura devuelve menos registros que el último guardado. No permite exportar una biblioteca detectada como incompleta. Si el perfil de Google presenta esta alerta, se suspende la sincronización normal y solo se recupera desde una copia remota que supera el control de recuentos; los datos locales y remotos se conservan cuando no es posible confirmar una recuperación segura. El navegador puede rechazar el almacenamiento persistente; mantener respaldos externos sigue siendo necesario.
+
+
+## Versión 1.29.14 — Germán Peralta
+
+Aracnopedia → Dibujantes incorpora una biografía rosarina sin spoilers y tres referencias verificadas: Agents of S.H.I.E.L.D. (2016) #5 (dibujo interior y tintas), Spider-Man Noir (2025) #2 y Amazing Spider-Man (2025) #31/LGY #995 (portadas variantes). Se diferencian fecha de venta y año editorial; se documentan los UPC de las variantes y la reedición española de Agents #5. Bibliografía parcial, sin certificar debut absoluto. Venom #255 se menciona como crédito relacionado pendiente de comprobar la presencia gráfica de Spider-Man en la variante. La adquisición del número no implica poseer la variante. No agrega compras, historietas propias ni lecturas; preserva la sincronización y la caché offline.
